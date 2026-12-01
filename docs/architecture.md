@@ -67,6 +67,7 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 - Quick search uses the visible viewport height, pins its field, and sizes the result list to the remaining height so only the list scrolls on mobile or touch layouts
 - Quick search hides keyboard-navigation hints on mobile or touch layouts
 - Quick search spans topics in every discovered course and shows the course code beside each result
+- Quick search uses Fuse.js to rank fuzzy matches on polished topic labels and wraps matched characters in `mark` elements
 - Quick search defaults to the active course when scores tie, and a stronger match in another course still ranks above it
 - Quick search reads status from each course's browser-local progress
 - Selecting a result from another course switches course, returns to Matrix, and opens Details
@@ -96,6 +97,7 @@ The shell uses the Material 3 breakpoint scale.
 - Escape closes only the top layer, stops propagation, and prevents the native dialog or menu default action
 - Docked side panes dismiss one at a time, with the most recently opened pane first
 - Quick search marks the scrollable result edges with sticky 1px `outline-variant` dividers and shows each divider only while content continues in that direction
+- Quick search scrolls a keyboard-selected result into view by the nearest list edge and leaves already visible results in place
 
 ### Presentation
 

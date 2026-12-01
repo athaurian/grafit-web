@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import type { MdDialog } from "@material/web/dialog/dialog.js";
+import Fuse, { type FuseResultMatch } from "fuse.js";
 import {
   getDialogCloseAnimation,
   getDialogOpenAnimation,
@@ -29,17 +31,44 @@ interface Props {
   onSelect: (topicId: string) => void;
 }
 
-function score(query: string, label: string): number {
-  const needle = query.trim().toLowerCase();
-  const text = label.toLowerCase();
-  if (!needle) return 1;
-  if (text.startsWith(needle)) return 3;
-  if (text.includes(needle)) return 2;
-  let index = 0;
-  for (const char of text) {
-    if (index < needle.length && char === needle[index]) index += 1;
+interface Entry {
+  id: string;
+  courseId: string;
+  label: string;
+  courseCode: string;
+  status: Status;
+  courseIndex: number;
+  topicIndex: number;
+  active: boolean;
+}
+
+type MatchIndices = FuseResultMatch["indices"];
+
+function highlightLabel(text: string, indices: MatchIndices): ReactNode {
+  if (indices.length === 0) return text;
+
+  const chunks: ReactNode[] = [];
+  let cursor = 0;
+  for (const [start, end] of indices) {
+    if (end < cursor) continue;
+    if (start > cursor) chunks.push(text.slice(cursor, start));
+    chunks.push(
+      <mark key={start} className="gf-switch-match">
+        {text.slice(start, end + 1)}
+      </mark>,
+    );
+    cursor = end + 1;
   }
-  return index === needle.length ? 1 : 0;
+  if (cursor < text.length) chunks.push(text.slice(cursor));
+  return chunks;
+}
+
+function compareEntries(a: Entry, b: Entry): number {
+  return (
+    Number(b.active) - Number(a.active) ||
+    a.courseIndex - b.courseIndex ||
+    a.topicIndex - b.topicIndex
+  );
 }
 
 // Treat subpixel remainders as the edge so the cue does not linger there.
@@ -171,7 +200,7 @@ export function QuickSwitcher({
     transitionRef.current = transitionRef.current.then(syncDialog, syncDialog);
   }, [open]);
 
-  const entries = useMemo(
+  const entries = useMemo<Entry[]>(
     () =>
       courses.flatMap((course, courseIndex) =>
         course.topic_ids.map((id, topicIndex) => ({
@@ -188,23 +217,40 @@ export function QuickSwitcher({
     [courses, statusesByCourse, activeCourseId],
   );
 
+  const fuse = useMemo(
+    () =>
+      new Fuse(entries, {
+        keys: ["label"],
+        includeMatches: true,
+        includeScore: true,
+        threshold: 0.4,
+        ignoreLocation: true,
+      }),
+    [entries],
+  );
+
   const results = useMemo(() => {
-    const scored = entries.map((entry) => ({
-      ...entry,
-      value: score(query, entry.label),
-    }));
-    const best = Math.max(0, ...scored.map((item) => item.value));
-    return scored
-      .filter((item) => item.value > 0 && (best < 2 || item.value >= 2))
+    const needle = query.trim();
+    if (!needle) {
+      return entries
+        .slice()
+        .sort(compareEntries)
+        .slice(0, 12)
+        .map((entry) => ({ ...entry, indices: [] as MatchIndices }));
+    }
+    return fuse
+      .search(needle)
       .sort(
         (a, b) =>
-          b.value - a.value ||
-          Number(b.active) - Number(a.active) ||
-          a.courseIndex - b.courseIndex ||
-          a.topicIndex - b.topicIndex,
+          (a.score ?? 0) - (b.score ?? 0) || compareEntries(a.item, b.item),
       )
-      .slice(0, 12);
-  }, [entries, query]);
+      .slice(0, 12)
+      .map(({ item, matches }) => ({
+        ...item,
+        indices:
+          matches?.find((match) => match.key === "label")?.indices ?? [],
+      }));
+  }, [entries, fuse, query]);
 
   useEffect(() => {
     const list = listRef.current;
@@ -244,6 +290,21 @@ export function QuickSwitcher({
   useEffect(() => {
     setIndex(0);
   }, [query, activeCourseId]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const row = list.querySelectorAll<HTMLElement>('[role="option"]')[index];
+    if (!row) return;
+
+    const listRect = list.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    if (rowRect.top < listRect.top) {
+      list.scrollTop -= listRect.top - rowRect.top;
+    } else if (rowRect.bottom > listRect.bottom) {
+      list.scrollTop += rowRect.bottom - listRect.bottom;
+    }
+  }, [index, query]);
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLElement>) {
     if (event.key === "ArrowDown" && results.length > 0) {
@@ -295,7 +356,9 @@ export function QuickSwitcher({
               onClick={() => onSelect(result.id)}
             >
               <StatusIcon status={result.status} size={16} />
-              <span className="gf-switch-label">{result.label}</span>
+              <span className="gf-switch-label">
+                {highlightLabel(result.label, result.indices)}
+              </span>
               <span className="gf-switch-course">{result.courseCode}</span>
             </button>
           ))}

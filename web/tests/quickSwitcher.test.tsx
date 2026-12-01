@@ -47,6 +47,22 @@ const statusesByCourse: Record<string, Record<string, Status>> = {
   },
 };
 
+function rect(top: number, bottom: number): DOMRect {
+  return {
+    top,
+    bottom,
+    left: 0,
+    right: 400,
+    width: 400,
+    height: bottom - top,
+    x: 0,
+    y: top,
+    toJSON() {
+      return {};
+    },
+  } as DOMRect;
+}
+
 describe("QuickSwitcher topic labels", () => {
   test("shows polished labels for curated topics and original labels otherwise", () => {
     const markup = renderToStaticMarkup(
@@ -291,6 +307,132 @@ describe("QuickSwitcher topic labels", () => {
           (course) => course.textContent,
         ),
       ).toEqual(["SECOND", "FIRST"]);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("fuzzily matches a topic label with a typo", async () => {
+    const runtime = await createRuntimeDom();
+
+    try {
+      await runtime.render(
+        <QuickSwitcher
+          open={false}
+          courses={[firstCourse, secondCourse]}
+          statusesByCourse={statusesByCourse}
+          onClose={() => {}}
+          onSelect={() => {}}
+        />,
+      );
+      const field = runtime.query<HTMLInputElement>(".gf-switch-field");
+      field.value = "paramter";
+      await act(async () => {
+        field.dispatchEvent(
+          new runtime.window.Event("input", { bubbles: true }),
+        );
+      });
+
+      expect(
+        Array.from(runtime.container.querySelectorAll(".gf-switch-label")).map(
+          (label) => label.textContent,
+        ),
+      ).toEqual(["Functions, parameter passing, and type hints"]);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("marks the matched characters without changing the label text", async () => {
+    const runtime = await createRuntimeDom();
+
+    try {
+      await runtime.render(
+        <QuickSwitcher
+          open={false}
+          courses={[firstCourse]}
+          statusesByCourse={statusesByCourse}
+          onClose={() => {}}
+          onSelect={() => {}}
+        />,
+      );
+      const field = runtime.query<HTMLInputElement>(".gf-switch-field");
+      field.value = "parameter";
+      await act(async () => {
+        field.dispatchEvent(
+          new runtime.window.Event("input", { bubbles: true }),
+        );
+      });
+
+      const label = runtime.query<HTMLElement>(".gf-switch-label");
+      expect(label.innerHTML).toBe(
+        'Functions, <mark class="gf-switch-match">parameter</mark> passing, and type hints',
+      );
+      expect(label.textContent).toBe(
+        "Functions, parameter passing, and type hints",
+      );
+
+      const css = readFileSync(
+        new URL("../src/index.css", import.meta.url),
+        "utf8",
+      );
+      const mark =
+        css.match(/\n\.gf-switch-match \{([\s\S]*?)\n\}/)?.[1] ?? "";
+      expect(mark).toContain("--md-sys-color-tertiary-container");
+      expect(mark).toContain("--md-sys-color-on-tertiary-container");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("scrolls a keyboard-selected result into view by the nearest edge", async () => {
+    const runtime = await createRuntimeDom();
+
+    try {
+      await runtime.render(
+        <QuickSwitcher
+          open={false}
+          courses={[firstCourse, secondCourse]}
+          statusesByCourse={statusesByCourse}
+          onClose={() => {}}
+          onSelect={() => {}}
+        />,
+      );
+      const list = runtime.query<HTMLDivElement>(".gf-switch-list");
+      const rows = Array.from(
+        list.querySelectorAll<HTMLElement>('[role="option"]'),
+      );
+      expect(rows).toHaveLength(3);
+
+      runtime.mockProperty(list, "scrollTop", 0);
+      runtime.mockProperty(list, "getBoundingClientRect", () => rect(0, 100));
+      rows.forEach((row, position) => {
+        runtime.mockProperty(row, "getBoundingClientRect", () => {
+          const top = position * 48 - list.scrollTop;
+          return rect(top, top + 48);
+        });
+      });
+
+      const field = runtime.query<HTMLInputElement>(".gf-switch-field");
+      const press = async (key: string) => {
+        await act(async () => {
+          field.dispatchEvent(
+            new runtime.window.KeyboardEvent("keydown", {
+              key,
+              bubbles: true,
+            }),
+          );
+        });
+      };
+
+      await press("ArrowDown");
+      expect(list.scrollTop).toBe(0);
+
+      await press("ArrowDown");
+      expect(list.scrollTop).toBe(44);
+
+      await press("ArrowDown");
+      expect(list.scrollTop).toBe(0);
     } finally {
       await runtime.cleanup();
     }

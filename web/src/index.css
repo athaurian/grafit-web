@@ -2966,6 +2966,11 @@ md-dialog.gf-confirm-dialog {
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
 }
+.gf-switch-match {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
 .gf-switch-label {
   flex: 1;
   min-width: 0;
