@@ -152,6 +152,7 @@ interface RenderAppOptions {
   failView?: boolean;
   deferView?: Promise<ViewData>;
   deferCourse?: Promise<Course>;
+  failCourses?: boolean;
   hash?: string;
 }
 
@@ -196,6 +197,7 @@ async function renderApp(
   runtime.mockProperty(globalThis, "fetch", async (input: RequestInfo | URL) => {
     const url = String(input);
     if (url === "/api/courses") {
+      if (options.failCourses) throw new Error("Courses unavailable");
       return jsonResponse({ courses: options.courses ?? [courseMeta] });
     }
     if (url === `/api/courses/${course.id}`) {
@@ -1425,6 +1427,54 @@ describe("App shell rulers", () => {
 
     expect(empty).toContain("margin: 0");
     expect(sidebarEmpty).toContain("padding-inline: var(--gf-space-8)");
+  });
+});
+
+describe("boot error page", () => {
+  test("uses the shared error page when the course list cannot load", async () => {
+    const runtime = await renderApp(390, { failCourses: true });
+
+    try {
+      const page = runtime.container.querySelector(
+        ".gf-status-page.is-error",
+      );
+      expect(page).not.toBeNull();
+      expect(page?.textContent).toContain("Grafit could not be loaded.");
+      expect(page?.textContent).toContain(
+        "Something went wrong while loading Grafit.",
+      );
+      expect(page?.textContent).not.toContain("Courses unavailable");
+      expect(runtime.container.querySelector(".gf-boot.is-error")).toBeNull();
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+});
+
+describe("page entrance motion", () => {
+  test("enables scroll transitions only after the shell settles", () => {
+    const css = readFileSync(
+      new URL("../src/index.css", import.meta.url),
+      "utf8",
+    );
+    const app = readFileSync(
+      new URL("../src/App.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(css).toContain(
+      ".gf-app.is-motion-ready .gf-main > .gf-scroll {",
+    );
+    expect(css).not.toMatch(/(^|\n)\.gf-main > \.gf-scroll \{/);
+    expect(css).toContain(
+      "@starting-style {\n  .gf-app.is-motion-ready .gf-main > .gf-scroll:not([hidden]) {",
+    );
+    expect(app).toContain(
+      'className={`gf-app${motionReady ? " is-motion-ready" : ""}`}',
+    );
+    expect(app).toContain(
+      "requestAnimationFrame(() => setMotionReady(true))",
+    );
   });
 });
 

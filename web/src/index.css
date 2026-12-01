@@ -1322,7 +1322,7 @@ md-menu {
 .gf-main .gf-scroll[hidden] {
   display: none;
 }
-.gf-main > .gf-scroll {
+.gf-app.is-motion-ready .gf-main > .gf-scroll {
   opacity: 1;
   translate: 0 0;
   transition:
@@ -1332,18 +1332,18 @@ md-menu {
       var(--md-sys-motion-easing-emphasized-decelerate);
 }
 @starting-style {
-  .gf-main > .gf-scroll:not([hidden]) {
+  .gf-app.is-motion-ready .gf-main > .gf-scroll:not([hidden]) {
     opacity: 0;
     translate: 0 var(--gf-space-8);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gf-main > .gf-scroll {
+  .gf-app.is-motion-ready .gf-main > .gf-scroll {
     translate: none;
     transition-duration: var(--md-sys-motion-duration-short2);
   }
   @starting-style {
-    .gf-main > .gf-scroll:not([hidden]) {
+    .gf-app.is-motion-ready .gf-main > .gf-scroll:not([hidden]) {
       translate: none;
     }
   }
@@ -2878,6 +2878,15 @@ md-dialog.gf-confirm-dialog {
   }
   .gf-command-dialog .gf-modal-foot {
     display: none;
+  }
+}
+@media (max-width: 599px) {
+  md-dialog.gf-command-dialog,
+  .gf-command-dialog .gf-dialog-body {
+    max-height: min(
+      50dvh,
+      calc(var(--gf-visible-height, 100dvh) - var(--gf-space-24))
+    );
   }
 }
 .gf-dialog-head {

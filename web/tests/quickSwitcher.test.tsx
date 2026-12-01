@@ -261,6 +261,20 @@ describe("QuickSwitcher topic labels", () => {
     expect(mobileList).not.toContain("220px");
   });
 
+  test("caps the compact dialog at half the viewport", () => {
+    const css = readFileSync(
+      new URL("../src/index.css", import.meta.url),
+      "utf8",
+    );
+    const capped =
+      css.match(
+        /@media \(max-width: 599px\) \{\n  md-dialog\.gf-command-dialog,\n  \.gf-command-dialog \.gf-dialog-body \{\n    max-height: min\(\n      50dvh,\n      calc\(var\(--gf-visible-height, 100dvh\) - var\(--gf-space-24\)\)\n    \);\n  \}\n\}/,
+      )?.[0] ?? "";
+
+    expect(capped).toContain("50dvh");
+    expect(capped).toContain("var(--gf-visible-height, 100dvh)");
+  });
+
   test("leads with the active course on an empty query", () => {
     const markup = renderToStaticMarkup(
       <QuickSwitcher

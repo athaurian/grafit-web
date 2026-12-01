@@ -124,8 +124,8 @@ export default function App() {
   const [viewError, setViewError] = useState<string | null>(null);
   const [viewPending, setViewPending] = useState(false);
   const [storageError, setStorageError] = useState(false);
+  const [motionReady, setMotionReady] = useState(false);
   const [retryToken, setRetryToken] = useState(0);
-  const [courseListRetryToken, setCourseListRetryToken] = useState(0);
   const [courseRetryToken, setCourseRetryToken] = useState(0);
   const [tabsElement, setTabsElement] = useState<HTMLElement | null>(null);
   const viewRequest = useRef(0);
@@ -191,6 +191,15 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    if (typeof requestAnimationFrame !== "function") {
+      setMotionReady(true);
+      return;
+    }
+    const frame = requestAnimationFrame(() => setMotionReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
     const query = window.matchMedia("(prefers-color-scheme: light)");
     function onChange() {
       if (readStoredTheme() === null) {
@@ -232,7 +241,7 @@ export default function App() {
     return () => {
       alive = false;
     };
-  }, [courseListRetryToken]);
+  }, []);
 
   useEffect(() => {
     if (!courseId) return;
@@ -515,7 +524,7 @@ export default function App() {
 
   return (
     <DismissalProvider>
-      <div className="gf-app">
+      <div className={`gf-app${motionReady ? " is-motion-ready" : ""}`}>
         <div className="gf-workspace">
           <Ribbon
             sidebarOpen={sidebarOpen}
