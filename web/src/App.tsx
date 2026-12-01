@@ -124,7 +124,6 @@ export default function App() {
   const [viewError, setViewError] = useState<string | null>(null);
   const [viewPending, setViewPending] = useState(false);
   const [storageError, setStorageError] = useState(false);
-  const [motionReady, setMotionReady] = useState(false);
   const [retryToken, setRetryToken] = useState(0);
   const [courseRetryToken, setCourseRetryToken] = useState(0);
   const [tabsElement, setTabsElement] = useState<HTMLElement | null>(null);
@@ -189,15 +188,6 @@ export default function App() {
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
-
-  useEffect(() => {
-    if (typeof requestAnimationFrame !== "function") {
-      setMotionReady(true);
-      return;
-    }
-    const frame = requestAnimationFrame(() => setMotionReady(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-color-scheme: light)");
@@ -524,7 +514,7 @@ export default function App() {
 
   return (
     <DismissalProvider>
-      <div className={`gf-app${motionReady ? " is-motion-ready" : ""}`}>
+      <div className="gf-app">
         <div className="gf-workspace">
           <Ribbon
             sidebarOpen={sidebarOpen}

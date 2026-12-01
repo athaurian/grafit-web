@@ -1451,33 +1451,6 @@ describe("boot error page", () => {
   });
 });
 
-describe("page entrance motion", () => {
-  test("enables scroll transitions only after the shell settles", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
-    const app = readFileSync(
-      new URL("../src/App.tsx", import.meta.url),
-      "utf8",
-    );
-
-    expect(css).toContain(
-      ".gf-app.is-motion-ready .gf-main > .gf-scroll {",
-    );
-    expect(css).not.toMatch(/(^|\n)\.gf-main > \.gf-scroll \{/);
-    expect(css).toContain(
-      "@starting-style {\n  .gf-app.is-motion-ready .gf-main > .gf-scroll:not([hidden]) {",
-    );
-    expect(app).toContain(
-      'className={`gf-app${motionReady ? " is-motion-ready" : ""}`}',
-    );
-    expect(app).toContain(
-      "requestAnimationFrame(() => setMotionReady(true))",
-    );
-  });
-});
-
 describe("shared page column", () => {
   test("centers all four reading pages on one width token", () => {
     const css = readFileSync(
