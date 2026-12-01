@@ -9,14 +9,14 @@ This document describes the current runtime.
 | `grafit_engine` | Pure Python domain logic for course loading, graph checks, recommendations, and portable progress documents |
 | `grafit_server` | FastAPI HTTP layer that translates domain results into Pydantic responses and serves the built UI |
 | `web/src` | React and TypeScript client with a weekly matrix, prerequisite graph, Study view, Overview page, and detail panel |
-| `web/dist` | Generated single-file frontend served by FastAPI |
+| `web/dist` | Generated self-contained frontend pages served by FastAPI |
 | `data/courses` | Course JSON files and the authoritative JSON Schema |
 
 ## Request and response flow
 
 | Stage | Operation | Result |
 | :---- | :-------- | :----- |
-| 1. Page load | The SPA catch-all returns the built HTML | The React application starts |
+| 1. Page load | The root route returns the built app HTML | The React application starts |
 | 2. Course list | The client calls `GET /api/courses` | Course summaries populate the sidebar and supply topic labels for search |
 | 3. Course detail | The client calls `GET /api/courses/{id}` | Topics, edges, references, and published Study content load without progress status |
 | 4. View request | A status change or topic selection posts the full status map | The selected topic and current progress reach the API |
@@ -35,7 +35,8 @@ The response contains derived data only. The API does not write progress to disk
 | `POST /api/progress/export` | Build a `2.0` progress document for every discovered course from submitted statuses |
 | `POST /api/progress/import` | Validate a `2.0` progress document and return normalized per-course status maps |
 | `GET /` | Serve the built frontend |
-| `GET /{full_path:path}` | Serve the frontend for unmatched paths and reject unknown `api/` paths with a 404 |
+| `GET /error.html` | Serve the boot error page preview |
+| `GET /{full_path:path}` | Serve the custom 404 page for unmatched paths and reject unknown `api/` paths with a 404 |
 
 Pydantic models in `grafit_server/schema.py` define request and response contracts. Invalid statuses produce a 422 response. Course detail routes return a 404 for unknown course identifiers.
 
@@ -108,7 +109,11 @@ The shell uses the Material 3 breakpoint scale.
 - The app follows the system color scheme until a choice is saved in localStorage, then applies that theme through `:root[data-theme]`
 - M3 color roles and study pill tones have dark and light token values, and About renders a light mode switch with a matching favicon
 - Matrix and graph views share view padding, flex gaps, and stable scrollbar gutters with the course header
+- The shell sets `is-motion-ready` after its first animation frame, and page entrance transitions are scoped to that class
 - Study, About, Help, and Overview share a centered page column driven by the `--gf-page-width` token, which is 880px and widens to 960px above 1600px
+- The 404 page reuses that column with the normal surface roles, centers every element, and links back to the app root
+- Boot failures replace the shell with the same surface, spacing, and centered layout, use a subtle red warning icon, and render a retry link
+- The `/error.html` preview entry renders the boot error page without an API failure
 - Overview presents a portfolio dashboard inside that column
 - The status trigger shares the high surface role with warning cards, menus, and dialogs
 - Covered, Partial, and Missing use dedicated semantic color tokens
@@ -162,6 +167,9 @@ The shell uses the Material 3 breakpoint scale.
 ### Interaction
 
 - Week and break overlays are absent. A 24px dot grid follows panning, wheel input zooms at the pointer, and controls zoom at the viewport center
+- Touch supports single-finger panning, pinch zoom around the gesture midpoint, and double-tap zoom at the tap point
+- A second pointer starts pinch mode instead of replacing the active pan anchor, and gestures suppress node activation
+- Fast pan releases continue with decaying inertia unless reduced motion is requested
 - Outside earlier-topics mode, hover or keyboard focus dims unrelated items and previews the active topic's prerequisite and unlock styles. The selected node stays visible, earlier-topics mode keeps the full ancestor closure visible, and clicked selection remains marked
 - Keyboard focus takes precedence over a stationary pointer, and the zoom percentage is announced as a polite status
 - A compact relationship overlay labels incoming and outgoing edge styles with dashed and solid line samples. Earlier-topics mode labels direct and context links instead
@@ -175,6 +183,7 @@ The shell uses the Material 3 breakpoint scale.
 - If font readiness or canvas measurement fails, the graph stays hidden and shows a measurement error
 - Recentering, zooming, and panning reserve the bottom control gutter so focused labels remain visible
 - Selection and keyboard focus recenter clipped nodes from rendered SVG bounds with layout bounds as fallback
+- A settled viewport resize pans the minimum distance needed to reveal the selected node, so the Details pane cannot crop it
 
 ### Activation
 
@@ -282,9 +291,9 @@ Overview is a rail destination that presents browser-local progress across every
 ## Build and serving
 
 - `bun run build` regenerates icon data, runs TypeScript checking, and runs the Vite production build
-- `vite-plugin-singlefile` inlines the compiled application into one HTML file
-- The production output is `web/dist/index.html`
-- FastAPI serves that file at `/` and for unmatched non-API paths
+- `vite-plugin-singlefile` inlines the compiled application into each HTML entry
+- The production output is `web/dist/index.html` for the app, `web/dist/404.html` for the not-found page, and `web/dist/error.html` for the error preview
+- FastAPI serves the app file at `/`, the error preview at `/error.html`, and the not-found file for unmatched non-API paths with HTTP 404
 - Vite has no development proxy for `/api`
 
 ## Runtime constraints
