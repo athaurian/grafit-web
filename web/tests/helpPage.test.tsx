@@ -85,7 +85,7 @@ describe("HelpPage content", () => {
       "Drag to pan, scroll to zoom, or hover to trace. Prerequisites lead in. Unlocks lead out.",
     );
     expect(views).toContain(
-      "Select a topic in the graph, then use Details to inspect it.",
+      "Drag to pan, pinch or double-tap to zoom, and tap to select a topic.",
     );
     expect(views).toContain("Inspect the selected topic in Details");
     expect(views).toContain(

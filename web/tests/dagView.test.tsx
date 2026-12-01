@@ -10,9 +10,11 @@ import {
   focusGraphFrame,
   groupEdgeSegments,
   recenterGraphOffset,
+  revealGraphOffset,
 } from "../src/components/DagView";
 import {
   layoutNetwork,
+  nodeDisplayBounds,
   type NetworkBounds,
   type NetworkEdgeLayout,
 } from "../src/graph/dagLayout";
@@ -684,6 +686,42 @@ describe("DagView framing", () => {
     );
 
     expect(offset.y).toBeCloseTo(84 - ((90 + 130) / 2) * 1.25);
+  });
+
+  test("reveals clipped bounds with the smallest offset change", () => {
+    const bounds: NetworkBounds = {
+      left: 290,
+      right: 340,
+      top: 110,
+      bottom: 140,
+    };
+
+    expect(
+      revealGraphOffset(bounds, 1, { x: 20, y: 10 }, 360, 300),
+    ).toEqual({ x: -4, y: 10 });
+    expect(
+      revealGraphOffset(
+        { left: 0, right: 40, top: 30, bottom: 60 },
+        1,
+        { x: 10, y: 10 },
+        360,
+        300,
+      ),
+    ).toEqual({ x: 24, y: 10 });
+  });
+
+  test("keeps the offset when bounds are already visible", () => {
+    const current = { x: 20, y: 10 };
+
+    expect(
+      revealGraphOffset(
+        { left: 40, right: 80, top: 30, bottom: 60 },
+        1,
+        current,
+        360,
+        300,
+      ),
+    ).toBe(current);
   });
 });
 
@@ -2201,6 +2239,272 @@ describe("DagView runtime", () => {
       expect(recenteredFrame.offset.x).toBeCloseTo(expectedOffset.x);
       expect(recenteredFrame.offset.y).toBeCloseTo(expectedOffset.y);
       expect(recenteredFrame.offset.y).toBeCloseTo(recentered.y);
+    } finally {
+      await runtime.cleanup();
+    }
+
+    expect(viewportResize.disconnected).toBe(true);
+  });
+
+  test("supports pinch, double-tap, and two-pointer gesture arbitration", async () => {
+    const value = chainCourse();
+    const layout = layoutNetwork(value.topics, value.edges);
+    const runtime = await createRuntimeDom();
+    const viewportResize = mockViewportResize(runtime);
+    const selected: string[] = [];
+
+    try {
+      await runtime.render(
+        <DagView
+          course={value}
+          view={viewFor(value, {})}
+          statuses={{}}
+          selectedTopic="root"
+          chainOnly={false}
+          onSelectTopic={(id) => selected.push(id)}
+        />,
+      );
+      await viewportResize.resize(360, 300);
+
+      const svg = runtime.query<SVGSVGElement>(".gf-dag");
+      runtime.mockProperty(
+        svg,
+        "getBoundingClientRect",
+        () => new runtime.window.DOMRect(0, 0, 360, 300),
+      );
+      const press = (
+        type: "pointerdown" | "pointermove" | "pointerup",
+        pointerId: number,
+        clientX: number,
+        clientY: number,
+      ) => {
+        svg.dispatchEvent(
+          new runtime.window.PointerEvent(type, {
+            bubbles: true,
+            button: 0,
+            pointerId,
+            pointerType: "touch",
+            clientX,
+            clientY,
+          }),
+        );
+      };
+
+      await act(async () => {
+        runtime
+          .query<HTMLElement>(".gf-dag-fit-control")
+          .click();
+      });
+      const fitted = runtimeGraphFrame(runtime.container);
+
+      await act(async () => {
+        press("pointerdown", 1, 140, 150);
+        press("pointerdown", 2, 220, 150);
+        press("pointermove", 1, 120, 150);
+        press("pointermove", 2, 240, 150);
+      });
+
+      const pinched = runtimeGraphFrame(runtime.container);
+      const pinchScale = Math.min(2.5, fitted.scale * 1.5);
+      const pinchRatio = pinchScale / fitted.scale;
+      const expectedPinch = clampGraphOffset({
+        x: 180 - (180 - fitted.offset.x) * pinchRatio,
+        y: 150 - (150 - fitted.offset.y) * pinchRatio,
+        width: layout.width,
+        height: layout.height,
+        scale: pinchScale,
+        viewportWidth: 360,
+        viewportHeight: 300,
+      });
+      expect(pinched.scale).toBeCloseTo(pinchScale);
+      expect(pinched.offset.x).toBeCloseTo(expectedPinch.x);
+      expect(pinched.offset.y).toBeCloseTo(expectedPinch.y);
+
+      await act(async () => {
+        press("pointerup", 1, 120, 150);
+        press("pointerup", 2, 240, 150);
+      });
+      expect(selected).toEqual([]);
+
+      await act(async () => {
+        runtime
+          .query<HTMLElement>(".gf-dag-fit-control")
+          .click();
+      });
+      const beforeDoubleTap = runtimeGraphFrame(runtime.container);
+      const tap = async () => {
+        await act(async () => {
+          press("pointerdown", 3, 180, 150);
+          press("pointerup", 3, 180, 150);
+        });
+      };
+      await tap();
+      await tap();
+
+      const doubleTapped = runtimeGraphFrame(runtime.container);
+      expect(doubleTapped.scale).toBeCloseTo(
+        Math.min(2.5, beforeDoubleTap.scale * 2),
+      );
+      expect(selected).toEqual([]);
+    } finally {
+      await runtime.cleanup();
+    }
+
+    expect(viewportResize.disconnected).toBe(true);
+  });
+
+  test("continues a fast pan after release with inertia", async () => {
+    const value = chainCourse();
+    const runtime = await createRuntimeDom();
+    const viewportResize = mockViewportResize(runtime);
+    const frames: FrameRequestCallback[] = [];
+
+    runtime.mockProperty(globalThis, "requestAnimationFrame", (callback: FrameRequestCallback) => {
+      frames.push(callback);
+      return frames.length;
+    });
+    runtime.mockProperty(globalThis, "cancelAnimationFrame", () => {});
+    runtime.mockProperty(runtime.window, "matchMedia", (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    }));
+
+    try {
+      await runtime.render(
+        <DagView
+          course={value}
+          view={viewFor(value, {})}
+          statuses={{}}
+          selectedTopic="root"
+          chainOnly={false}
+          onSelectTopic={() => {}}
+        />,
+      );
+      await viewportResize.resize(360, 300);
+      const svg = runtime.query<SVGSVGElement>(".gf-dag");
+      runtime.mockProperty(
+        svg,
+        "getBoundingClientRect",
+        () => new runtime.window.DOMRect(0, 0, 360, 300),
+      );
+
+      await act(async () => {
+        svg.dispatchEvent(
+          new runtime.window.PointerEvent("pointerdown", {
+            bubbles: true,
+            button: 0,
+            pointerId: 4,
+            clientX: 180,
+            clientY: 100,
+          }),
+        );
+      });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      await act(async () => {
+        svg.dispatchEvent(
+          new runtime.window.PointerEvent("pointermove", {
+            bubbles: true,
+            pointerId: 4,
+            clientX: 100,
+            clientY: 100,
+          }),
+        );
+      });
+      const released = runtimeGraphFrame(runtime.container);
+      await act(async () => {
+        svg.dispatchEvent(
+          new runtime.window.PointerEvent("pointerup", {
+            bubbles: true,
+            pointerId: 4,
+            clientX: 100,
+            clientY: 100,
+          }),
+        );
+      });
+
+      expect(frames.length).toBeGreaterThan(0);
+      const frame = frames.shift();
+      if (!frame) throw new Error("Missing inertia frame");
+      await act(async () => {
+        frame(performance.now() + 16);
+      });
+      const coasted = runtimeGraphFrame(runtime.container);
+      expect(coasted.offset.x).not.toBeCloseTo(released.offset.x);
+    } finally {
+      await runtime.cleanup();
+    }
+
+    expect(viewportResize.disconnected).toBe(true);
+  });
+
+  test("reveals a clipped selected node after the viewport narrows", async () => {
+    const value = chainCourse();
+    const layout = layoutNetwork(value.topics, value.edges);
+    const runtime = await createRuntimeDom();
+    const viewportResize = mockViewportResize(runtime);
+
+    try {
+      await runtime.render(
+        <DagView
+          course={value}
+          view={viewFor(value, {})}
+          statuses={{}}
+          selectedTopic="missing"
+          chainOnly={false}
+          onSelectTopic={() => {}}
+        />,
+      );
+      await viewportResize.resize(600, 300);
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 180));
+      });
+      const wide = runtimeGraphFrame(runtime.container);
+
+      await viewportResize.resize(320, 300);
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 180));
+      });
+      const revealed = runtimeGraphFrame(runtime.container);
+      const node = layout.nodes.find((item) => item.id === "missing");
+      if (!node) throw new Error("Missing selected node geometry");
+      const margin = 3 / revealed.scale;
+      const bounds = nodeDisplayBounds(node);
+      const expanded = {
+        left: bounds.left - margin,
+        right: bounds.right + margin,
+        top: bounds.top - margin,
+        bottom: bounds.bottom + margin,
+      };
+      const target = revealGraphOffset(
+        expanded,
+        wide.scale,
+        wide.offset,
+        320,
+        300,
+        0,
+        32,
+      );
+      const expected = clampGraphOffset({
+        x: target.x,
+        y: target.y,
+        width: layout.width,
+        height: layout.height,
+        scale: wide.scale,
+        viewportWidth: 320,
+        viewportHeight: 300,
+      });
+
+      expect(revealed.scale).toBeCloseTo(wide.scale);
+      expect(revealed.offset.x).toBeCloseTo(expected.x);
+      expect(revealed.offset.y).toBeCloseTo(expected.y);
+      expect(expanded.left * revealed.scale + revealed.offset.x).toBeGreaterThanOrEqual(23.999);
+      expect(expanded.right * revealed.scale + revealed.offset.x).toBeLessThanOrEqual(296.001);
     } finally {
       await runtime.cleanup();
     }

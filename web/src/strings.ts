@@ -385,7 +385,7 @@ export const HELP_GRAPH_INTERACTIONS =
   "Drag to pan, scroll to zoom, or hover to trace. Prerequisites lead in. Unlocks lead out.";
 export const HELP_GRAPH_COMPACT = "Touch or compact";
 export const HELP_GRAPH_COMPACT_INTERACTIONS =
-  "Select a topic in the graph, then use Details to inspect it.";
+  "Drag to pan, pinch or double-tap to zoom, and tap to select a topic.";
 export const HELP_STATUS_HEADING = "Topic statuses";
 export const HELP_STATUS_COVERED = "the topic is complete";
 export const HELP_STATUS_PARTIAL = "the topic is in progress";
