@@ -1608,6 +1608,110 @@ describe("DagView runtime", () => {
     }
   });
 
+  test("does not recenter a clipped node on pointer focus and still selects it", async () => {
+    const value = chainCourse();
+    const runtime = await createRuntimeDom();
+    const viewportResize = mockViewportResize(runtime);
+    const selected: string[] = [];
+
+    try {
+      await runtime.render(
+        <DagView
+          course={value}
+          view={viewFor(value, {})}
+          statuses={{}}
+          selectedTopic="missing"
+          chainOnly={false}
+          onSelectTopic={(id) => selected.push(id)}
+        />,
+      );
+      await viewportResize.resize(320, 300);
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 180));
+      });
+      const root = runtime.query<SVGGElement>('[data-topic-id="root"]');
+      const display = runtime.query<SVGGElement>(
+        '[data-topic-id="root"] .gf-dag-node-display',
+      );
+      runtime.mockProperty(
+        display,
+        "getBBox",
+        () => new runtime.window.DOMRect(-900, -900, 40, 20),
+      );
+      const matches = root.matches.bind(root);
+      runtime.mockProperty(root, "matches", (selector: string) =>
+        selector === ":focus-visible" ? false : matches(selector),
+      );
+      const before = runtimeGraphFrame(runtime.container);
+
+      await act(async () => {
+        root.focus();
+      });
+      expect(runtime.window.document.activeElement).toBe(root);
+      expectRuntimeFrame(runtimeGraphFrame(runtime.container), before);
+
+      await act(async () => {
+        root.dispatchEvent(
+          new runtime.window.MouseEvent("click", { bubbles: true }),
+        );
+      });
+      expect(selected).toEqual(["root"]);
+    } finally {
+      await runtime.cleanup();
+    }
+
+    expect(viewportResize.disconnected).toBe(true);
+  });
+
+  test("recenters a clipped node on keyboard focus", async () => {
+    const value = chainCourse();
+    const runtime = await createRuntimeDom();
+    const viewportResize = mockViewportResize(runtime);
+
+    try {
+      await runtime.render(
+        <DagView
+          course={value}
+          view={viewFor(value, {})}
+          statuses={{}}
+          selectedTopic="missing"
+          chainOnly={false}
+          onSelectTopic={() => {}}
+        />,
+      );
+      await viewportResize.resize(320, 300);
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 180));
+      });
+      const root = runtime.query<SVGGElement>('[data-topic-id="root"]');
+      const display = runtime.query<SVGGElement>(
+        '[data-topic-id="root"] .gf-dag-node-display',
+      );
+      runtime.mockProperty(
+        display,
+        "getBBox",
+        () => new runtime.window.DOMRect(-900, -900, 40, 20),
+      );
+      const before = runtimeGraphFrame(runtime.container);
+
+      await act(async () => {
+        root.focus();
+      });
+      expect(runtime.window.document.activeElement).toBe(root);
+      const after = runtimeGraphFrame(runtime.container);
+
+      expect(after.scale).toBeCloseTo(before.scale);
+      expect(
+        Math.abs(after.offset.x - before.offset.x) +
+          Math.abs(after.offset.y - before.offset.y),
+      ).toBeGreaterThan(1);
+    } finally {
+      await runtime.cleanup();
+    }
+
+    expect(viewportResize.disconnected).toBe(true);
+  });
+
   test("keeps the chain pill inside the viewport rectangle", async () => {
     const value = chainCourse();
     const runtime = await createRuntimeDom();

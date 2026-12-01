@@ -1317,10 +1317,12 @@ export function DagView({
                   onClick={() => handleNodeClick(topic.id)}
                   onMouseEnter={() => setHoveredTopic(topic.id)}
                   onMouseLeave={() => setHoveredTopic(null)}
-                  onFocus={() => {
+                  onFocus={(event) => {
                     setHoveredTopic(null);
                     setFocusedTopic(topic.id);
-                    recenterTopic(topic.id);
+                    if (event.currentTarget.matches(":focus-visible")) {
+                      recenterTopic(topic.id);
+                    }
                   }}
                   onBlur={() => setFocusedTopic(null)}
                   onKeyDown={(event) => {
