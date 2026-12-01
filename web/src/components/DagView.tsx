@@ -965,7 +965,6 @@ export function DagView({
                     }
                   }}
                 >
-                  <title>{description}</title>
                   <desc id={descriptionId}>{description}</desc>
                   <circle
                     className="gf-dag-node-hit"
@@ -1068,7 +1067,6 @@ export function DagView({
 
         <div className="gf-dag-controls" role="group" aria-label={DAG_ZOOM_ARIA}>
           <md-icon-button
-            title={DAG_ZOOM_OUT}
             aria-label={DAG_ZOOM_OUT}
             disabled={!ready || scale <= zoomFloor}
             onClick={() => zoomBy(1 / 1.25)}
@@ -1083,7 +1081,6 @@ export function DagView({
             {zoomPercent(Math.round(scale * 100))}
           </span>
           <md-icon-button
-            title={DAG_ZOOM_IN}
             aria-label={DAG_ZOOM_IN}
             disabled={!ready}
             onClick={() => zoomBy(1.25)}
@@ -1093,7 +1090,6 @@ export function DagView({
           <span className="gf-dag-control-divider" aria-hidden="true" />
           <md-icon-button
             className="gf-dag-fit-control"
-            title={DAG_ZOOM_FIT}
             aria-label={DAG_ZOOM_FIT}
             disabled={!ready}
             onClick={fit}

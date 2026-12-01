@@ -717,6 +717,8 @@ describe("DagView SSR", () => {
     expect(controls).toHaveLength(3);
     for (const control of controls) {
       expect(control).toContain("disabled");
+      expect(control).toContain("aria-label=");
+      expect(control).not.toContain("title=");
     }
   });
 
@@ -847,7 +849,7 @@ describe("DagView SSR", () => {
     );
   });
 
-  test("keeps the full original title in the title and accessible description", () => {
+  test("keeps the full original title in the accessible description only", () => {
     const longTitle =
       "An intentionally lengthy original topic title that remains complete in accessible metadata while the visible graph label is shortened";
     const markup = renderDag(
@@ -859,12 +861,11 @@ describe("DagView SSR", () => {
     const block = renderedNodeMarkup(markup, "leaf");
     const visibleLabel = labelDetails(markup, "leaf").visibleText;
 
-    const title = block.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     expect(visibleLabel).not.toBe(longTitle);
     expect(visibleLabel.length).toBeLessThan(longTitle.length);
-    expect(title).toContain(longTitle);
-    expect(title).toContain("Week 2, Missing");
+    expect(block).not.toContain("<title>");
     expect(nodeDescription(markup, "leaf")).toContain(longTitle);
+    expect(nodeDescription(markup, "leaf")).toContain("Week 2, Missing");
   });
 
   test("describes incoming prerequisites and outgoing dependents", () => {
