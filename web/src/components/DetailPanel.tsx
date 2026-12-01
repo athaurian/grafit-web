@@ -258,19 +258,20 @@ export function DetailPanel({
           <p className="gf-footnote">{DETAIL_NO_PREREQUISITES}</p>
         ) : (
           prerequisites.map((id, index) => (
-            <div key={`${id}:${index}`} className="gf-line gf-link-line">
+            <button
+              key={`${id}:${index}`}
+              type="button"
+              className="gf-line gf-link-line"
+              onClick={() => onSelectTopic(id)}
+            >
               <Icon name="arrow-back" size={16} />
-              <button
-                type="button"
-                className="gf-link-row"
-                onClick={() => onSelectTopic(id)}
-              >
+              <span className="gf-link-row">
                 {polishedTopicLabel(
                   id,
                   topicTitles.get(id) ?? view.labels[id] ?? id,
                 )}
-              </button>
-            </div>
+              </span>
+            </button>
           ))
         )}
       </Section>
@@ -280,19 +281,20 @@ export function DetailPanel({
           <p className="gf-footnote">{DETAIL_NO_DEPENDENTS}</p>
         ) : (
           dependents.map((id, index) => (
-            <div key={`${id}:${index}`} className="gf-line gf-link-line">
+            <button
+              key={`${id}:${index}`}
+              type="button"
+              className="gf-line gf-link-line"
+              onClick={() => onSelectTopic(id)}
+            >
               <Icon name="arrow-forward" size={16} />
-              <button
-                type="button"
-                className="gf-link-row"
-                onClick={() => onSelectTopic(id)}
-              >
+              <span className="gf-link-row">
                 {polishedTopicLabel(
                   id,
                   topicTitles.get(id) ?? view.labels[id] ?? id,
                 )}
-              </button>
-            </div>
+              </span>
+            </button>
           ))
         )}
       </Section>

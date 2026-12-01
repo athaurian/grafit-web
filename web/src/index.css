@@ -2785,9 +2785,25 @@ a.gf-study-row:focus-visible {
   overflow-wrap: anywhere;
   text-align: left;
 }
-.gf-link-row:hover {
+.gf-link-line {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.gf-link-line svg {
+  color: var(--md-sys-color-primary);
+}
+.gf-link-line:hover .gf-link-row {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.gf-link-line:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
 }
 .gf-footnote {
   margin-top: var(--gf-space-12);

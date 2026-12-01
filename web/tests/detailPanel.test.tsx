@@ -227,12 +227,21 @@ describe("DetailPanel link rows", () => {
         />,
       );
       const link = runtime.query<HTMLButtonElement>(
-        ".gf-section-body .gf-link-row",
+        ".gf-section-body .gf-link-line",
       );
-      expect(link.textContent).toBe("Prior topic");
+      expect(link.tagName).toBe("BUTTON");
+      expect(link.querySelector("svg")).not.toBeNull();
+      expect(link.querySelector(".gf-link-row")?.textContent).toBe(
+        "Prior topic",
+      );
+
+      const icon = link.querySelector("svg");
+      if (!icon) throw new Error("Missing relationship icon");
 
       await act(async () => {
-        link.click();
+        icon.dispatchEvent(
+          new runtime.window.MouseEvent("click", { bubbles: true }),
+        );
       });
       expect(selected).toEqual(["prior"]);
     } finally {
