@@ -47,6 +47,7 @@ const ICON_NAMES = [
   "restart-alt",
   "right-panel-close",
   "right-panel-open",
+  "robot-outline",
   "route",
   "school",
   "science",

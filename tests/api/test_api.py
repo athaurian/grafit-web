@@ -261,12 +261,26 @@ def test_import_invalid_document_is_422_with_readable_detail():
     assert "valid JSON" in response.json()["detail"]
 
 
-def test_root_and_catch_all_serve_html():
-    for path in ("/", "/some/deep/link"):
+def test_root_serves_html():
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/html")
+    assert "Grafit" in response.text
+
+
+def test_catch_all_serves_custom_404():
+    for path in ("/some/deep/link", "/404.html"):
         response = client.get(path)
-        assert response.status_code == 200
+        assert response.status_code == 404
         assert response.headers["content-type"].startswith("text/html")
-        assert "Grafit" in response.text
+        assert 'data-grafit-page="not-found"' in response.text
+
+
+def test_error_preview_serves_html():
+    response = client.get("/error.html")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/html")
+    assert 'data-grafit-page="error"' in response.text
 
 
 def test_cors_allows_only_the_pages_origin():

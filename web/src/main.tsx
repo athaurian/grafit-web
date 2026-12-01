@@ -11,10 +11,19 @@ import "@material/web/tabs/tabs.js";
 import "@material/web/tabs/primary-tab.js";
 import "@material/web/switch/switch.js";
 import App from "./App";
+import { AppStatusPage } from "./components/AppStatusPage";
 import "./index.css";
+
+const page = document.body.dataset.grafitPage;
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    {page === "not-found" ? (
+      <AppStatusPage variant="not-found" />
+    ) : page === "error" ? (
+      <AppStatusPage variant="error" />
+    ) : (
+      <App />
+    )}
   </StrictMode>,
 );

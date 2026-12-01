@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="noindex" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("grafit:theme");
+          var light =
+            stored === "light" ||
+            (stored !== "dark" &&
+              window.matchMedia("(prefers-color-scheme: light)").matches);
+          document.documentElement.dataset.theme = light ? "light" : "dark";
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg?inline" />
+    <title>Page not found - Grafit</title>
+  </head>
+  <body data-grafit-page="not-found">
+    <div id="root"></div>
+    <noscript>Page not found. Enable JavaScript to view Grafit.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

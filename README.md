@@ -40,11 +40,11 @@ cd ..
 uv run uvicorn grafit_server.app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000/>. FastAPI serves the single-file frontend from `web/dist/index.html` at `/` and for unmatched non-API paths. Unknown `api/` paths return 404.
+Open <http://127.0.0.1:8000/>. FastAPI serves the app from `web/dist/index.html` at `/`. Unmatched non-API paths receive the custom page from `web/dist/404.html` with HTTP 404, and unknown `api/` paths return a JSON 404. Preview the boot error page at <http://127.0.0.1:8000/error.html>.
 
 ## Static deployment
 
-The workflow in `.github/workflows/deploy-site.yml` builds `web/dist/index.html` and publishes it to <https://athaurian.github.io/grafit-web/> with GitHub Pages. The build sets `VITE_API_BASE_URL` to the Tailscale Funnel address that serves the FastAPI app. The API validates the Origin header against the Pages origin and rejects other origins.
+The workflow in `.github/workflows/deploy-site.yml` builds the self-contained HTML entries in `web/dist` and publishes them to <https://athaurian.github.io/grafit-web/> with GitHub Pages. The build sets `VITE_API_BASE_URL` to the Tailscale Funnel address that serves the FastAPI app and `VITE_BASE_PATH` to `/grafit-web/`. The API validates the Origin header against the Pages origin and rejects other origins.
 
 ## Current scope
 

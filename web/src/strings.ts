@@ -11,8 +11,16 @@ export function requestFailed(status: number): string {
 // App shell
 export const APP_LOADING = "Loading Grafit…";
 export const APP_LOAD_ERROR = "Grafit could not be loaded.";
+export const APP_ERROR_DESCRIPTION =
+  "Something went wrong while loading Grafit. Check the connection, then try again.";
 export const APP_NO_COURSES = "No course files found.";
 export const APP_RETRY = "Retry";
+
+// Status pages
+export const NOT_FOUND_TITLE = "Page not found";
+export const NOT_FOUND_DESCRIPTION =
+  "The address may be mistyped, or the page may have moved.";
+export const NOT_FOUND_ACTION = "Back to Grafit";
 export const APP_VIEW_ARIA = "Course views";
 export const APP_MATRIX = "Matrix";
 export const APP_GRAPH = "Graph";

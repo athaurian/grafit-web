@@ -38,11 +38,37 @@ from grafit_server.serialize import (
 COURSES = discover_courses()
 
 INDEX_PATH = Path(__file__).resolve().parents[2] / "web" / "dist" / "index.html"
+NOT_FOUND_PATH = (
+    Path(__file__).resolve().parents[2] / "web" / "dist" / "404.html"
+)
+ERROR_PREVIEW_PATH = (
+    Path(__file__).resolve().parents[2] / "web" / "dist" / "error.html"
+)
 
 DIAGNOSTIC_HTML = """<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Grafit</title></head>
 <body>
+<h1>Grafit UI has not been built</h1>
+<p>Run <code>bun run build</code> in <code>web/</code> to build the React app.</p>
+</body>
+</html>
+"""
+
+DIAGNOSTIC_NOT_FOUND_HTML = """<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Page not found - Grafit</title></head>
+<body data-grafit-page="not-found">
+<h1>Page not found</h1>
+<p>The address may be mistyped, or the page may have moved.</p>
+</body>
+</html>
+"""
+
+DIAGNOSTIC_ERROR_PREVIEW_HTML = """<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Error preview - Grafit</title></head>
+<body data-grafit-page="error">
 <h1>Grafit UI has not been built</h1>
 <p>Run <code>bun run build</code> in <code>web/</code> to build the React app.</p>
 </body>
@@ -183,13 +209,30 @@ def _serve_index() -> Any:
     return HTMLResponse(DIAGNOSTIC_HTML)
 
 
+def _serve_not_found() -> Any:
+    if NOT_FOUND_PATH.is_file():
+        return FileResponse(
+            NOT_FOUND_PATH,
+            media_type="text/html",
+            status_code=404,
+        )
+    return HTMLResponse(DIAGNOSTIC_NOT_FOUND_HTML, status_code=404)
+
+
 @app.get("/")
 def index() -> Any:
     return _serve_index()
+
+
+@app.get("/error.html")
+def error_preview() -> Any:
+    if ERROR_PREVIEW_PATH.is_file():
+        return FileResponse(ERROR_PREVIEW_PATH, media_type="text/html")
+    return HTMLResponse(DIAGNOSTIC_ERROR_PREVIEW_HTML)
 
 
 @app.get("/{full_path:path}")
 def catch_all(full_path: str) -> Any:
     if full_path.startswith("api/"):
         raise HTTPException(status_code=404, detail="Unknown API route")
-    return _serve_index()
+    return _serve_not_found()

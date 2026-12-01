@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api } from "./lib/api";
 import { AboutPage } from "./components/AboutPage";
+import { AppStatusPage } from "./components/AppStatusPage";
 import { CourseSidebar } from "./components/CourseSidebar";
 import { DagView } from "./components/DagView";
 import { DetailPanel } from "./components/DetailPanel";
@@ -30,7 +31,6 @@ import {
   ABOUT_TITLE,
   APP_CHAIN_TITLE,
   APP_GRAPH,
-  APP_LOAD_ERROR,
   APP_LOADING,
   APP_MATRIX,
   APP_NO_COURSES,
@@ -484,18 +484,7 @@ export default function App() {
 
   if (!courseId) {
     if (bootError) {
-      return (
-        <div className="gf-boot is-error" role="alert">
-          <span>{APP_LOAD_ERROR}</span>
-          <span>{bootError}</span>
-          <md-text-button
-            className="gf-boot-retry"
-            onClick={() => setCourseListRetryToken((value) => value + 1)}
-          >
-            {APP_RETRY}
-          </md-text-button>
-        </div>
-      );
+      return <AppStatusPage variant="error" />;
     }
 
     return (
