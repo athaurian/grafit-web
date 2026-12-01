@@ -1647,6 +1647,21 @@ describe("App shell rulers", () => {
     expect(empty).toContain("margin: 0");
     expect(sidebarEmpty).toContain("padding-inline: var(--gf-space-8)");
   });
+
+  test("aligns loading copy and keeps compact alert actions tight", () => {
+    const css = readFileSync(
+      new URL("../src/index.css", import.meta.url),
+      "utf8",
+    );
+
+    expect(css).toContain(
+      ".gf-detail-loading .gf-footnote {\n  margin-top: 0;\n}",
+    );
+    expect(css).toContain(
+      "padding: var(--gf-space-6) var(--gf-space-12);",
+    );
+    expect(css).toContain(".gf-mobile-alert .gf-text-link {");
+  });
 });
 
 describe("boot error page", () => {

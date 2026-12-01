@@ -860,9 +860,11 @@ md-tabs.gf-tabs md-primary-tab {
 .gf-view-loading.is-error {
   color: var(--md-sys-color-error);
 }
+.gf-view-loading.is-error > span {
+  color: var(--md-sys-color-error);
+}
 .gf-view-retry {
   align-self: flex-start;
-  --md-text-button-label-text-color: var(--md-sys-color-error);
 }
 .gf-mobile-alert {
   display: none;
@@ -2629,6 +2631,9 @@ a.gf-study-row:focus-visible {
   background: var(--md-sys-color-surface-container-low);
   border-left: 1px solid var(--md-sys-color-outline-variant);
 }
+.gf-detail-loading .gf-footnote {
+  margin-top: 0;
+}
 .gf-detail-top {
   display: flex;
   align-items: flex-start;
@@ -3259,7 +3264,7 @@ md-dialog.gf-confirm-dialog {
     display: flex;
     align-items: center;
     gap: var(--gf-space-8);
-    padding: var(--gf-space-8) var(--gf-space-12);
+    padding: var(--gf-space-6) var(--gf-space-12);
     box-shadow: var(--md-sys-elevation-level2);
     border: 1px solid color-mix(in srgb, var(--md-sys-color-error) 40%, var(--md-sys-color-outline-variant));
     border-radius: var(--md-sys-shape-corner-medium);
@@ -3275,10 +3280,13 @@ md-dialog.gf-confirm-dialog {
     flex: 1;
     min-width: 0;
   }
-  .gf-mobile-alert md-text-button {
+  .gf-mobile-alert .gf-text-link {
     flex: none;
-    --md-text-button-label-text-color: var(--md-sys-color-error);
-    --md-text-button-container-height: var(--gf-control-height-xl);
+    min-height: var(--gf-control-height-sm);
+    padding: 0;
+    color: var(--md-sys-color-error);
+    font-size: 12px;
+    gap: var(--gf-space-4);
   }
   .gf-drawer.is-start {
     bottom: var(--gf-mobile-nav-height);
