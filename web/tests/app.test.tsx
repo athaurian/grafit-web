@@ -817,6 +817,39 @@ describe("App view loading", () => {
   });
 });
 
+describe("App error actions", () => {
+  test("uses a link-styled retry action in the content error pane", async () => {
+    const runtime = await renderApp(1340, { failView: true });
+
+    try {
+      const action = runtime.query<HTMLButtonElement>(
+        ".gf-view-loading.is-error .gf-view-retry",
+      );
+      expect(action.tagName).toBe("BUTTON");
+      expect(action.classList.contains("gf-text-link")).toBe(true);
+      expect(action.querySelector("svg")).not.toBeNull();
+      expect(action.textContent).toContain("Retry");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("uses a link-styled retry action in the compact error banner", async () => {
+    const runtime = await renderApp(390, { failView: true });
+
+    try {
+      const action = runtime.query<HTMLButtonElement>(
+        ".gf-mobile-alert .gf-mobile-alert-retry",
+      );
+      expect(action.tagName).toBe("BUTTON");
+      expect(action.classList.contains("gf-text-link")).toBe(true);
+      expect(action.querySelector("svg")).not.toBeNull();
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+});
+
 describe("App information navigation", () => {
   test("uses a dedicated Help page and toggles it from the rail", async () => {
     const runtime = await renderApp(1340);

@@ -1696,6 +1696,12 @@ md-menu {
 .gf-text-link svg {
   flex: none;
 }
+button.gf-text-link {
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
 
 /* ---------- reference pages ---------- */
 .gf-main.is-about .gf-scroll,

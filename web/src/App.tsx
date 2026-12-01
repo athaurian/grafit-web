@@ -11,6 +11,9 @@ import { Matrix } from "./components/Matrix";
 import { OverviewView } from "./components/OverviewView";
 import { QuickSwitcher } from "./components/QuickSwitcher";
 import { Ribbon } from "./components/Ribbon";
+import { CompactAlert } from "./components/feedback/CompactAlert";
+import { DetailLoading } from "./components/feedback/DetailLoading";
+import { ErrorPane } from "./components/feedback/ErrorPane";
 import { SidePanel } from "./components/SidePanel";
 import type { PanelMode } from "./components/SidePanel";
 import { StatusBar } from "./components/StatusBar";
@@ -35,7 +38,6 @@ import {
   APP_MATRIX,
   APP_NO_COURSES,
   APP_OVERVIEW,
-  APP_RETRY,
   APP_STUDY,
   APP_VIEW_ARIA,
   courseCountLabel,
@@ -599,9 +601,7 @@ export default function App() {
         onOpenStudy={() => changeViewMode("study")}
       />
     ) : (
-      <aside className="gf-detail gf-detail-loading" aria-label={APP_LOADING}>
-        <p className="gf-footnote">{APP_LOADING}</p>
-      </aside>
+      <DetailLoading />
     );
 
   return (
@@ -705,19 +705,18 @@ export default function App() {
             {!aboutOpen &&
               !helpOpen &&
               (storageError || (!overviewOpen && contentError)) && (
-                <div className="gf-mobile-alert" role="alert">
-                  <Icon name="warning" size={16} />
-                  <span>
-                    {overviewOpen
+                <CompactAlert
+                  message={
+                    overviewOpen
                       ? STATUS_NOT_SAVED
-                      : contentError ?? STATUS_NOT_SAVED}
-                  </span>
-                  {!overviewOpen && contentError && (
-                    <md-text-button onClick={handleContentRetry}>
-                      {APP_RETRY}
-                    </md-text-button>
-                  )}
-                </div>
+                      : contentError ?? STATUS_NOT_SAVED
+                  }
+                  onRetry={
+                    !overviewOpen && contentError
+                      ? handleContentRetry
+                      : undefined
+                  }
+                />
               )}
 
             {!aboutOpen && helpOpen ? (
@@ -770,16 +769,10 @@ export default function App() {
               </>
             ) : !aboutOpen && !overviewOpen ? (
               contentError ? (
-                <div className="gf-view-loading is-error" role="alert">
-                  <Icon name="warning" size={20} />
-                  <span>{contentError}</span>
-                  <md-text-button
-                    className="gf-view-retry"
-                    onClick={handleContentRetry}
-                  >
-                    {APP_RETRY}
-                  </md-text-button>
-                </div>
+                <ErrorPane
+                  message={contentError}
+                  onRetry={handleContentRetry}
+                />
               ) : (
                 <CourseViewLoading mode={viewMode} />
               )
