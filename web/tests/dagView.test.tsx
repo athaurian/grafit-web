@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 import { act } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
@@ -10,7 +11,6 @@ import {
   focusGraphFrame,
   groupEdgeSegments,
   recenterGraphOffset,
-  revealGraphOffset,
 } from "../src/components/DagView";
 import {
   layoutNetwork,
@@ -688,40 +688,19 @@ describe("DagView framing", () => {
     expect(offset.y).toBeCloseTo(84 - ((90 + 130) / 2) * 1.25);
   });
 
-  test("reveals clipped bounds with the smallest offset change", () => {
-    const bounds: NetworkBounds = {
-      left: 290,
-      right: 340,
-      top: 110,
-      bottom: 140,
-    };
+  test("animates programmatic pans without delaying direct gestures", () => {
+    const css = readFileSync(
+      new URL("../src/index.css", import.meta.url),
+      "utf8",
+    );
+    const content =
+      css.match(/\n\.gf-dag-content \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const direct =
+      css.match(/\n\.gf-dag-content\.is-direct \{([\s\S]*?)\n\}/)?.[1] ??
+      "";
 
-    expect(
-      revealGraphOffset(bounds, 1, { x: 20, y: 10 }, 360, 300),
-    ).toEqual({ x: -4, y: 10 });
-    expect(
-      revealGraphOffset(
-        { left: 0, right: 40, top: 30, bottom: 60 },
-        1,
-        { x: 10, y: 10 },
-        360,
-        300,
-      ),
-    ).toEqual({ x: 24, y: 10 });
-  });
-
-  test("keeps the offset when bounds are already visible", () => {
-    const current = { x: 20, y: 10 };
-
-    expect(
-      revealGraphOffset(
-        { left: 40, right: 80, top: 30, bottom: 60 },
-        1,
-        current,
-        360,
-        300,
-      ),
-    ).toBe(current);
+    expect(content).toContain("transition: transform");
+    expect(direct).toContain("transition: none");
   });
 });
 
@@ -2443,7 +2422,71 @@ describe("DagView runtime", () => {
     expect(viewportResize.disconnected).toBe(true);
   });
 
-  test("reveals a clipped selected node after the viewport narrows", async () => {
+  test("does not capture the pointer for a node click", async () => {
+    const value = chainCourse();
+    const runtime = await createRuntimeDom();
+    const viewportResize = mockViewportResize(runtime);
+    const selected: string[] = [];
+
+    try {
+      await runtime.render(
+        <DagView
+          course={value}
+          view={viewFor(value, {})}
+          statuses={{}}
+          selectedTopic="root"
+          chainOnly={false}
+          onSelectTopic={(id) => selected.push(id)}
+        />,
+      );
+      await viewportResize.resize(360, 300);
+      const svg = runtime.query<SVGSVGElement>(".gf-dag");
+      const node = runtime.query<SVGGElement>(
+        '[data-topic-id="missing"]',
+      );
+      const hit = runtime.query<SVGCircleElement>(
+        '[data-topic-id="missing"] .gf-dag-node-hit',
+      );
+
+      await act(async () => {
+        hit.dispatchEvent(
+          new runtime.window.PointerEvent("pointerdown", {
+            bubbles: true,
+            button: 0,
+            pointerId: 11,
+            clientX: 180,
+            clientY: 150,
+          }),
+        );
+      });
+      expect(svg.hasPointerCapture(11)).toBe(false);
+
+      await act(async () => {
+        hit.dispatchEvent(
+          new runtime.window.PointerEvent("pointerup", {
+            bubbles: true,
+            button: 0,
+            pointerId: 11,
+            clientX: 180,
+            clientY: 150,
+          }),
+        );
+      });
+      await act(async () => {
+        node.dispatchEvent(
+          new runtime.window.MouseEvent("click", { bubbles: true }),
+        );
+      });
+
+      expect(selected).toEqual(["missing"]);
+    } finally {
+      await runtime.cleanup();
+    }
+
+    expect(viewportResize.disconnected).toBe(true);
+  });
+
+  test("centers a clipped selected node after the viewport narrows", async () => {
     const value = chainCourse();
     const layout = layoutNetwork(value.topics, value.edges);
     const runtime = await createRuntimeDom();
@@ -2470,10 +2513,10 @@ describe("DagView runtime", () => {
       await act(async () => {
         await new Promise((resolve) => setTimeout(resolve, 180));
       });
-      const revealed = runtimeGraphFrame(runtime.container);
+      const centered = runtimeGraphFrame(runtime.container);
       const node = layout.nodes.find((item) => item.id === "missing");
       if (!node) throw new Error("Missing selected node geometry");
-      const margin = 3 / revealed.scale;
+      const margin = 3 / centered.scale;
       const bounds = nodeDisplayBounds(node);
       const expanded = {
         left: bounds.left - margin,
@@ -2481,7 +2524,7 @@ describe("DagView runtime", () => {
         top: bounds.top - margin,
         bottom: bounds.bottom + margin,
       };
-      const target = revealGraphOffset(
+      const target = recenterGraphOffset(
         expanded,
         wide.scale,
         wide.offset,
@@ -2500,11 +2543,11 @@ describe("DagView runtime", () => {
         viewportHeight: 300,
       });
 
-      expect(revealed.scale).toBeCloseTo(wide.scale);
-      expect(revealed.offset.x).toBeCloseTo(expected.x);
-      expect(revealed.offset.y).toBeCloseTo(expected.y);
-      expect(expanded.left * revealed.scale + revealed.offset.x).toBeGreaterThanOrEqual(23.999);
-      expect(expanded.right * revealed.scale + revealed.offset.x).toBeLessThanOrEqual(296.001);
+      expect(centered.scale).toBeCloseTo(wide.scale);
+      expect(centered.offset.x).toBeCloseTo(expected.x);
+      expect(centered.offset.y).toBeCloseTo(expected.y);
+      expect(expanded.left * centered.scale + centered.offset.x).toBeGreaterThanOrEqual(23.999);
+      expect(expanded.right * centered.scale + centered.offset.x).toBeLessThanOrEqual(296.001);
     } finally {
       await runtime.cleanup();
     }

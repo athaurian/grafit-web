@@ -109,7 +109,6 @@ The shell uses the Material 3 breakpoint scale.
 - The app follows the system color scheme until a choice is saved in localStorage, then applies that theme through `:root[data-theme]`
 - M3 color roles and study pill tones have dark and light token values, and About renders a light mode switch with a matching favicon
 - Matrix and graph views share view padding, flex gaps, and stable scrollbar gutters with the course header
-- The shell sets `is-motion-ready` after its first animation frame, and page entrance transitions are scoped to that class
 - Study, About, Help, and Overview share a centered page column driven by the `--gf-page-width` token, which is 880px and widens to 960px above 1600px
 - The 404 page reuses that column with the normal surface roles, centers every element, and links back to the app root
 - Boot failures replace the shell with the same surface, spacing, and centered layout, use a subtle red warning icon, and render a retry link
@@ -170,6 +169,7 @@ The shell uses the Material 3 breakpoint scale.
 - Touch supports single-finger panning, pinch zoom around the gesture midpoint, and double-tap zoom at the tap point
 - A second pointer starts pinch mode instead of replacing the active pan anchor, and gestures suppress node activation
 - Fast pan releases continue with decaying inertia unless reduced motion is requested
+- Programmatic pans, Fit, and zoom controls animate their graph transform, while drag, wheel, pinch, and inertia update directly
 - Outside earlier-topics mode, hover or keyboard focus dims unrelated items and previews the active topic's prerequisite and unlock styles. The selected node stays visible, earlier-topics mode keeps the full ancestor closure visible, and clicked selection remains marked
 - Keyboard focus takes precedence over a stationary pointer, and the zoom percentage is announced as a polite status
 - A compact relationship overlay labels incoming and outgoing edge styles with dashed and solid line samples. Earlier-topics mode labels direct and context links instead
@@ -183,7 +183,7 @@ The shell uses the Material 3 breakpoint scale.
 - If font readiness or canvas measurement fails, the graph stays hidden and shows a measurement error
 - Recentering, zooming, and panning reserve the bottom control gutter so focused labels remain visible
 - Selection and keyboard focus recenter clipped nodes from rendered SVG bounds with layout bounds as fallback
-- A settled viewport resize pans the minimum distance needed to reveal the selected node, so the Details pane cannot crop it
+- A settled viewport resize centers the selected node when it is clipped, so the Details pane cannot crop it
 
 ### Activation
 

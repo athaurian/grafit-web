@@ -1404,6 +1404,20 @@ md-menu {
 .gf-dag.is-ready {
   visibility: visible;
 }
+.gf-dag-content {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform var(--md-sys-motion-duration-medium)
+    var(--md-sys-motion-easing-emphasized-decelerate);
+}
+.gf-dag-content.is-direct {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gf-dag-content {
+    transition: none;
+  }
+}
 .gf-dag-loading {
   display: flex;
   align-items: center;

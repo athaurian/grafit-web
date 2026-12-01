@@ -355,47 +355,6 @@ export function recenterGraphOffset(
   };
 }
 
-function revealAxis(
-  start: number,
-  end: number,
-  minimum: number,
-  maximum: number,
-): number {
-  const size = end - start;
-  if (size >= maximum - minimum) {
-    return (minimum + maximum) / 2 - (start + end) / 2;
-  }
-  if (start < minimum) return minimum - start;
-  if (end > maximum) return maximum - end;
-  return 0;
-}
-
-export function revealGraphOffset(
-  bounds: NetworkBounds,
-  scale: number,
-  offset: { x: number; y: number },
-  viewportWidth: number,
-  viewportHeight: number,
-  topInset = 0,
-  bottomInset = 0,
-): { x: number; y: number } {
-  const left = bounds.left * scale + offset.x;
-  const right = bounds.right * scale + offset.x;
-  const top = bounds.top * scale + offset.y;
-  const bottom = bounds.bottom * scale + offset.y;
-  const minimumTop = Math.max(PAN_PADDING, topInset);
-  const maximumBottom = viewportHeight - PAN_PADDING - bottomInset;
-  const deltaX = revealAxis(
-    left,
-    right,
-    PAN_PADDING,
-    viewportWidth - PAN_PADDING,
-  );
-  const deltaY = revealAxis(top, bottom, minimumTop, maximumBottom);
-  if (deltaX === 0 && deltaY === 0) return offset;
-  return { x: offset.x + deltaX, y: offset.y + deltaY };
-}
-
 function addBoundsMargin(bounds: NetworkBounds, margin: number): NetworkBounds {
   return {
     left: bounds.left - margin,
@@ -515,6 +474,9 @@ export function DagView({
   const [fitScale, setFitScale] = useState(1);
   const zoomFloor = Math.min(MIN_SCALE, fitScale);
   const [panning, setPanning] = useState(false);
+  const [inertiaActive, setInertiaActive] = useState(false);
+  const [wheelDirect, setWheelDirect] = useState(false);
+  const wheelTimerRef = useRef<number | null>(null);
   const frameKey = JSON.stringify([course.id, course.name, graphLayout]);
   const ready =
     measurementReady &&
@@ -543,6 +505,7 @@ export function DagView({
 
   const stopInertia = useCallback(() => {
     if (inertiaRef.current === null) return;
+    setInertiaActive(false);
     if (typeof cancelAnimationFrame === "function") {
       cancelAnimationFrame(inertiaRef.current);
     }
@@ -550,6 +513,15 @@ export function DagView({
   }, []);
 
   useEffect(() => stopInertia, [stopInertia]);
+
+  useEffect(
+    () => () => {
+      if (wheelTimerRef.current !== null) {
+        window.clearTimeout(wheelTimerRef.current);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     if (hidden) stopInertia();
@@ -767,6 +739,14 @@ export function DagView({
     const onWheel = (event: WheelEvent) => {
       if (!ready) return;
       event.preventDefault();
+      setWheelDirect(true);
+      if (wheelTimerRef.current !== null) {
+        window.clearTimeout(wheelTimerRef.current);
+      }
+      wheelTimerRef.current = window.setTimeout(() => {
+        wheelTimerRef.current = null;
+        setWheelDirect(false);
+      }, 80);
       zoomAtPoint(
         event.clientX,
         event.clientY,
@@ -820,59 +800,14 @@ export function DagView({
     recenterTopic(selectedTopic);
   }, [ready, selectedTopic, size, recenterTopic]);
 
-  const revealSelectedTopic = useCallback(() => {
-    if (!ready || hidden || !size.width || !size.height) return;
-    if (!selectedGraphNode) return;
-    stopInertia();
-    const current = viewRef.current;
-    const bounds = nodeRecenterBounds(
-      selectedGraphNode,
-      nodeDisplayRefs.current.get(selectedGraphNode.id),
-      current.scale,
-    );
-    const revealed = revealGraphOffset(
-      bounds,
-      current.scale,
-      current.offset,
-      size.width,
-      size.height,
-      relationshipInset,
-      FIT_BOTTOM_CONTROL_GUTTER,
-    );
-    if (
-      revealed.x === current.offset.x &&
-      revealed.y === current.offset.y
-    ) {
-      return;
-    }
-    updateView({
-      scale: current.scale,
-      offset: clampOffset(
-        revealed.x,
-        revealed.y,
-        current.scale,
-        size.width,
-        size.height,
-      ),
-    });
-  }, [
-    ready,
-    hidden,
-    size,
-    selectedGraphNode,
-    relationshipInset,
-    clampOffset,
-    updateView,
-    stopInertia,
-  ]);
-
-  const revealSelectedTopicRef = useRef(revealSelectedTopic);
-  revealSelectedTopicRef.current = revealSelectedTopic;
+  const recenterSelectedTopicRef = useRef(() => {});
+  recenterSelectedTopicRef.current = () =>
+    recenterTopic(lastSelectedTopicRef.current);
 
   useEffect(() => {
     if (!ready || hidden || !size.width || !size.height) return;
     const timer = window.setTimeout(
-      () => revealSelectedTopicRef.current(),
+      () => recenterSelectedTopicRef.current(),
       120,
     );
     return () => window.clearTimeout(timer);
@@ -920,6 +855,8 @@ export function DagView({
       originX: current.offset.x,
       originY: current.offset.y,
     };
+    svg.setPointerCapture(firstId);
+    svg.setPointerCapture(secondId);
     panRef.current = null;
     panSamplesRef.current = [];
     setPanning(true);
@@ -961,6 +898,7 @@ export function DagView({
         next.y === current.offset.y
       ) {
         inertiaRef.current = null;
+        setInertiaActive(false);
         return;
       }
       updateView({ scale: current.scale, offset: next });
@@ -971,8 +909,10 @@ export function DagView({
         inertiaRef.current = requestAnimationFrame(step);
       } else {
         inertiaRef.current = null;
+        setInertiaActive(false);
       }
     };
+    setInertiaActive(true);
     inertiaRef.current = requestAnimationFrame(step);
   }
 
@@ -1018,7 +958,6 @@ export function DagView({
       moved: false,
       fromNode,
     });
-    svg.setPointerCapture(event.pointerId);
 
     if (pointersRef.current.size === 2) {
       startPinch();
@@ -1029,6 +968,7 @@ export function DagView({
       return;
     }
 
+    svg.setPointerCapture(event.pointerId);
     const current = viewRef.current;
     panRef.current = {
       pointerId: event.pointerId,
@@ -1125,7 +1065,9 @@ export function DagView({
       pan && pan.pointerId === event.pointerId,
     );
     pointersRef.current.delete(event.pointerId);
-    svgRef.current?.releasePointerCapture(event.pointerId);
+    if (svgRef.current?.hasPointerCapture(event.pointerId)) {
+      svgRef.current.releasePointerCapture(event.pointerId);
+    }
     const now = performance.now();
 
     if (wasPinching) {
@@ -1289,7 +1231,13 @@ export function DagView({
             pointerEvents="all"
           />
 
-          <g transform={`translate(${offset.x} ${offset.y}) scale(${scale})`}>
+          <g
+            className={`gf-dag-content${panning || inertiaActive || wheelDirect ? " is-direct" : ""}`}
+            transform={`translate(${offset.x} ${offset.y}) scale(${scale})`}
+            style={{
+              transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
+            }}
+          >
             {renderGroups.map((group) => {
               const indices = group.edges.map((edge) => edge.index);
               return (
