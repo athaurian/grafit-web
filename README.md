@@ -44,7 +44,7 @@ Open <http://127.0.0.1:8000/>. FastAPI serves the single-file frontend from `web
 
 ## Static deployment
 
-The workflow in `.github/workflows/deploy-site.yml` builds `web/dist/index.html` and publishes it to <https://athaurian.github.io/grafit-web/> with GitHub Pages. The published build contains the interface only. Course loading and progress export and import call API paths that static hosting does not serve, so those features need the local server.
+The workflow in `.github/workflows/deploy-site.yml` builds `web/dist/index.html` and publishes it to <https://athaurian.github.io/grafit-web/> with GitHub Pages. The build sets `VITE_API_BASE_URL` to the Tailscale Funnel address that serves the FastAPI app. The API validates the Origin header against the Pages origin and rejects other origins.
 
 ## Current scope
 

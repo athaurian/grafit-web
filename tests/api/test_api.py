@@ -267,3 +267,32 @@ def test_root_and_catch_all_serve_html():
         assert response.status_code == 200
         assert response.headers["content-type"].startswith("text/html")
         assert "Grafit" in response.text
+
+
+def test_cors_allows_only_the_pages_origin():
+    allowed = client.get(
+        "/api/courses",
+        headers={"Origin": "https://athaurian.github.io"},
+    )
+    assert allowed.status_code == 200
+    assert allowed.headers["access-control-allow-origin"] == (
+        "https://athaurian.github.io"
+    )
+
+    rejected = client.get(
+        "/api/courses",
+        headers={"Origin": "https://example.com"},
+    )
+    assert rejected.status_code == 200
+    assert "access-control-allow-origin" not in rejected.headers
+
+    preflight = client.options(
+        "/api/courses/ddp1/view",
+        headers={
+            "Origin": "https://athaurian.github.io",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert preflight.status_code == 200
+    assert preflight.headers["access-control-allow-methods"] == "GET, POST"

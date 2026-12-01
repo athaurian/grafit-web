@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
 
 from grafit_engine import (
@@ -49,6 +50,13 @@ DIAGNOSTIC_HTML = """<!doctype html>
 """
 
 app = FastAPI(title="Grafit API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://athaurian.github.io"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 def _course_or_404(course_id: str):
