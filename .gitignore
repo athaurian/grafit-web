@@ -149,3 +149,6 @@ research/
 # React toolchain output
 web/node_modules/
 web/dist/
+
+# Generated state preview build
+web/states-dist/

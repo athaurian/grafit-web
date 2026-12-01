@@ -10,6 +10,7 @@ Use the [README](../README.md) for the product overview. This page is the single
 | [Architecture](architecture.md) | Understand components, request flow, API endpoints, graph behavior, and stateless progress |
 | [Course data](course-data.md) | Work with the course schema, discovery rules, curation pipeline, dataset caveats, and provenance |
 | [Development](development.md) | Find repository layout, local commands, test coverage, build conventions, and coding rules |
+| [UI states](ui-states.md) | Review loading, error, warning, empty, and fallback states with standalone preview pages |
 
 ## Schema
 

@@ -312,3 +312,4 @@ Overview is a rail destination that presents browser-local progress across every
 - [Getting started](getting-started.md) covers local setup and startup
 - [Course data](course-data.md) covers data structure and curation
 - [Development](development.md) covers repository layout, commands, and build conventions
+- [UI states](ui-states.md) covers preview pages for UI fallback surfaces

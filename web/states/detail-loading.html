@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="noindex" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("grafit:theme");
+          var light =
+            stored === "light" ||
+            (stored !== "dark" &&
+              window.matchMedia("(prefers-color-scheme: light)").matches);
+          document.documentElement.dataset.theme = light ? "light" : "dark";
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <title>Details loading - Grafit state preview</title>
+  </head>
+  <body data-grafit-page="state-preview" data-state="detail-loading">
+    <div id="root"></div>
+    <noscript>Details loading. Enable JavaScript to render this state preview.</noscript>
+    <script type="module" src="../src/statePreview.tsx"></script>
+  </body>
+</html>

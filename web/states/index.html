@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="noindex" />
+    <title>Grafit state previews</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        background: Canvas;
+        color: CanvasText;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 980px;
+        padding: 32px 24px 64px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+      p {
+        margin: 0 0 32px;
+        opacity: 0.75;
+        line-height: 1.5;
+      }
+      section {
+        margin-top: 32px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+      ul {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      a {
+        display: block;
+        padding: 12px 14px;
+        border: 1px solid color-mix(in srgb, CanvasText 18%, Canvas);
+        border-radius: 10px;
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        background: color-mix(in srgb, CanvasText 6%, Canvas);
+      }
+      strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+      span {
+        font-size: 13px;
+        line-height: 1.4;
+        opacity: 0.72;
+      }
+      code {
+        font-family: ui-monospace, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Grafit state previews</h1>
+    <p>Generated review pages for loading, error, warning, and empty states. Run <code>bun run states:generate</code> after editing the manifest.</p>
+    <section>
+      <h2>Full page</h2>
+      <ul>
+        <li><a href="./boot-loading.html"><strong>Boot loading</strong><span>The full viewport loading state before the course list arrives.</span></a></li>
+        <li><a href="./boot-error.html"><strong>Boot error</strong><span>The shared error page shown when the course list cannot load or returns no courses.</span></a></li>
+        <li><a href="./not-found.html"><strong>Page not found</strong><span>The custom 404 page served for unmatched non-API paths.</span></a></li>
+        <li><a href="./error-preview.html"><strong>Error preview route</strong><span>The direct /error.html route, which uses the same error page as a failed boot.</span></a></li>
+        <li><a href="./server-build-missing-index.html"><strong>Server diagnostic: missing app build</strong><span>The plain FastAPI response for / when web/dist/index.html is missing.</span></a></li>
+        <li><a href="./server-build-missing-not-found.html"><strong>Server diagnostic: missing 404 build</strong><span>The plain FastAPI 404 response when web/dist/404.html is missing.</span></a></li>
+        <li><a href="./server-build-missing-error.html"><strong>Server diagnostic: missing error preview build</strong><span>The plain FastAPI response for /error.html when web/dist/error.html is missing.</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Loading</h2>
+      <ul>
+        <li><a href="./header-loading.html"><strong>Header loading fallback</strong><span>The course header while the selected course name is still unavailable.</span></a></li>
+        <li><a href="./view-loading-matrix.html"><strong>Matrix view loading</strong><span>The Matrix skeleton with two shimmer bars and Loading Grafit text.</span></a></li>
+        <li><a href="./view-loading-graph.html"><strong>Graph view loading</strong><span>The graph viewport skeleton before a view response is available.</span></a></li>
+        <li><a href="./view-loading-study.html"><strong>Study view loading</strong><span>The reading-page skeleton with title, meta, and body shimmer bars.</span></a></li>
+        <li><a href="./detail-loading.html"><strong>Details loading</strong><span>The Details panel placeholder while course, topic, view, or statuses are incomplete.</span></a></li>
+        <li><a href="./status-pending.html"><strong>Status bar pending</strong><span>The Updating view status used while a view refresh is in flight.</span></a></li>
+        <li><a href="./graph-measuring.html"><strong>Graph measuring</strong><span>The internal graph skeleton shown while fonts, canvas text, layout, and viewport measurements settle.</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Error</h2>
+      <ul>
+        <li><a href="./content-error.html"><strong>Content error</strong><span>A course load failure with the full pane error, pending status bar, and Details placeholder.</span></a></li>
+        <li><a href="./content-error-compact.html"><strong>Content error banner</strong><span>The compact floating content error banner with Retry over the content error pane.</span></a></li>
+        <li><a href="./content-error-stale.html"><strong>Stale content with error</strong><span>A failed view refresh after a successful view, leaving the old Matrix content visible with a status bar error.</span></a></li>
+        <li><a href="./content-error-stale-compact.html"><strong>Stale content error banner</strong><span>The compact floating content error banner over stale Matrix content.</span></a></li>
+        <li><a href="./storage-error.html"><strong>Storage error</strong><span>The status bar warning when progress cannot be written to localStorage.</span></a></li>
+        <li><a href="./storage-error-compact.html"><strong>Storage error banner</strong><span>The compact floating storage warning when progress cannot be saved.</span></a></li>
+        <li><a href="./graph-measurement-error.html"><strong>Graph measurement error</strong><span>The graph viewport error when text measurement is unavailable.</span></a></li>
+        <li><a href="./overview-data-error.html"><strong>Overview data operation error</strong><span>The inline error notice inside Manage data after an export or import failure.</span></a></li>
+        <li><a href="./view-validation-error.html"><strong>View validation errors</strong><span>Backend validation errors rendered above the Matrix table.</span></a></li>
+        <li><a href="./warning-mixed.html"><strong>Mixed validation errors and warnings</strong><span>Matrix notices with validation errors, a warning group, and the collapsed warning summary.</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Warning</h2>
+      <ul>
+        <li><a href="./warning-single.html"><strong>Single prerequisite warning</strong><span>One standalone warning row with coverage copy and an Inspect action.</span></a></li>
+        <li><a href="./warning-multiple-collapsed.html"><strong>Multiple warnings collapsed</strong><span>The collapsed prerequisite warning group with a Review summary.</span></a></li>
+        <li><a href="./warning-multiple-expanded.html"><strong>Multiple warnings expanded</strong><span>The expanded prerequisite warning list with one bullet row per warning.</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Empty</h2>
+      <ul>
+        <li><a href="./sidebar-no-match.html"><strong>Course list no matches</strong><span>The Course list filter result with no matching courses.</span></a></li>
+        <li><a href="./quick-search-no-match.html"><strong>Quick search no matches</strong><span>The quick search dialog with no fuzzy matches.</span></a></li>
+        <li><a href="./overview-no-courses.html"><strong>Overview no courses</strong><span>The Overview Courses section without course progress entries.</span></a></li>
+        <li><a href="./overview-zero-progress.html"><strong>Overview zero progress</strong><span>The Overview summary and course cards when every topic is Missing.</span></a></li>
+        <li><a href="./detail-no-prerequisites.html"><strong>Details foundational topic</strong><span>The Details prerequisites section with its zero count and Foundational topic copy.</span></a></li>
+        <li><a href="./detail-no-unlocks-collapsed.html"><strong>Details no unlocks collapsed</strong><span>The Details Unlocks section with a zero count and its empty body collapsed.</span></a></li>
+        <li><a href="./detail-no-unlocks-expanded.html"><strong>Details no unlocks expanded</strong><span>The Details Unlocks section expanded to show No unlocked topics.</span></a></li>
+        <li><a href="./study-no-prerequisites.html"><strong>Study foundational topic</strong><span>The Study prerequisites line with its Foundational topic fallback.</span></a></li>
+        <li><a href="./study-empty-readings.html"><strong>Study empty readings</strong><span>The Study Readings section with zero published items.</span></a></li>
+        <li><a href="./study-empty-exercises.html"><strong>Study empty exercises</strong><span>The Study Exercises section with zero published items.</span></a></li>
+        <li><a href="./study-empty-recommended.html"><strong>Study empty recommended resources</strong><span>The Study Recommended resources section with zero published items.</span></a></li>
+        <li><a href="./study-empty-materials.html"><strong>Study empty materials</strong><span>The Study Materials section with zero published items.</span></a></li>
+        <li><a href="./study-empty-bibliography-collapsed.html"><strong>Study empty bibliography collapsed</strong><span>The collapsed course bibliography with a zero count and no empty copy.</span></a></li>
+        <li><a href="./study-empty-bibliography-expanded.html"><strong>Study empty bibliography expanded</strong><span>The expanded course bibliography with its no published sources copy.</span></a></li>
+        <li><a href="./matrix-break-row.html"><strong>Matrix midterm break row</strong><span>The full-width non-teaching week row between topic weeks.</span></a></li>
+      </ul>
+    </section>
+  </body>
+</html>

@@ -8,6 +8,10 @@
     "build": "bun run icons && tsc --noEmit && vite build",
     "icons": "bun scripts/build-icons.mjs",
     "preview": "vite preview",
+    "states:generate": "bun scripts/generate-state-pages.ts",
+    "states:build": "bun run icons && bun run states:generate && tsc --noEmit && vite build --config vite.states.config.ts && bun scripts/copy-state-static-pages.ts",
+    "states:dev": "bun run states:generate && vite --config vite.states.config.ts",
+    "states:serve": "vite preview --config vite.states.config.ts",
     "test": "bun test"
   },
   "dependencies": {
