@@ -1,0 +1,1894 @@
+{
+  "schema_version": "1.0",
+  "course": {
+    "id": "calc1",
+    "code": "CSGE601012",
+    "name": "Calculus 1",
+    "term": "Odd Semester 2026/2027",
+    "reviewed_on": "2026-11-28",
+    "source_scope_label": "Local Calculus 1 syllabus, inventories, and 44-document archive. Topic and material mappings are drafts.",
+    "audit_status": "Not Audited",
+    "publication_status": "pending_confirmation",
+    "data_tier": "development_unverified",
+    "unassigned_materials": [
+      {
+        "key": "practice:calc1-218739-03",
+        "title": "Worksheet 4",
+        "kind": "practice"
+      },
+      {
+        "key": "material:calc1-223108",
+        "title": "Mathematics Around Us",
+        "kind": "material"
+      },
+      {
+        "key": "material:calc1-225276-01",
+        "title": "Lecture Notes: Indefinite Integrals and Integration Techniques",
+        "kind": "material"
+      },
+      {
+        "key": "practice:calc1-223570",
+        "title": "Class G Practice: Limit Definitions Through Trigonometric Limits",
+        "kind": "practice"
+      }
+    ],
+    "bibliography": [
+      {
+        "id": "calc1-openstax-calculus-volume-1",
+        "kind": "open_textbook",
+        "title": "Calculus Volume 1",
+        "authors": [
+          "Gilbert Strang",
+          "Edwin Herman",
+          "Joseph Lakey",
+          "Elaine A. Terry",
+          "Alfred K. Mulzet",
+          "Sheri J. Boyd",
+          "Joyati Debnath",
+          "Michelle Merriweather",
+          "David Smith",
+          "Nicoleta Virginia Bila",
+          "Valeree Falduto",
+          "Kirsten R. Messer",
+          "William Radulovich",
+          "Erica M. Rutter",
+          "David Torain",
+          "Catherine Abbott",
+          "Julie Levandosky",
+          "David McCune"
+        ],
+        "edition": "Web edition updated July 15, 2026",
+        "year": 2016,
+        "publisher": "OpenStax, Rice University",
+        "url": "https://openstax.org/details/books/calculus-volume-1",
+        "publication_ready": true
+      },
+      {
+        "id": "calc1-mit-18-01-fall-2006",
+        "kind": "course_notes",
+        "title": "18.01 Single Variable Calculus, Fall 2006",
+        "authors": [
+          "David Jerison",
+          "Arthur Mattuck"
+        ],
+        "year": 2006,
+        "publisher": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006",
+        "publication_ready": true
+      },
+      {
+        "id": "calc1-mit-18-01sc-fall-2010",
+        "kind": "course_notes",
+        "title": "18.01SC Single Variable Calculus, Fall 2010",
+        "authors": [
+          "David Jerison",
+          "Arthur Mattuck",
+          "Haynes Miller",
+          "Benjamin Brubaker",
+          "Jeremy Orloff",
+          "Heidi Burgiel",
+          "Christine Breiner",
+          "David Jordan",
+          "Joel Lewis"
+        ],
+        "year": 2010,
+        "publisher": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010",
+        "publication_ready": true
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "calc1-w01-real-number-system-and-functions",
+      "week": 1,
+      "sub_cpmk": "Unmapped",
+      "title": "Real Number System and Functions",
+      "prerequisites": [],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "00 The Number System and Functions"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides and Materials",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218729",
+          "practice:calc1-218731-01"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:calc1-218731-01",
+            "title": "Worksheet 1",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w01-read-functions",
+            "title": "Functions, domains, and graphs",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 1.1, Functions through Graphs",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/1-1-review-of-functions",
+            "note": "Review function notation, domain, range, intercepts, and the vertical line test",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w01-read-function-classes",
+            "title": "Basic classes of functions",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 1.2",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/1-2-basic-classes-of-functions",
+            "note": "Recognize linear, polynomial, rational, piecewise, and absolute value functions",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w01-ex-function-fundamentals",
+            "title": "Function and graph fundamentals",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 1.1, Exercises 1-35",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/1-1-review-of-functions",
+            "note": "Determine domains and ranges, evaluate functions, and interpret graphs",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w01-ex-mit-graphing",
+            "title": "MIT graphing practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 1A, exercises 1b, 2b, 3a, 3b, 3e, 6b, and 7b",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/",
+            "note": "Sketch and transform function graphs while explaining domain restrictions",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w01-rec-graphing-notes",
+            "title": "Graphing functions notes",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/g_graphng_fnctns/",
+            "note": "Use the course reader as a graphical checklist for intercepts, symmetry, and asymptotes",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218729",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-218731-01",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w02-function-algebra-and-inverses",
+      "week": 2,
+      "sub_cpmk": "Unmapped",
+      "title": "Function Algebra and Inverse Functions",
+      "prerequisites": [
+        "calc1-w01-real-number-system-and-functions"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "1. Review of Number Systems and Functions"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218730"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w02-read-composition",
+            "title": "Combining and composing functions",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 1.1, Combining Functions and Function Composition",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/1-1-review-of-functions",
+            "note": "Form sums, differences, products, quotients, and compositions with careful domain tracking",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w02-read-inverses",
+            "title": "Inverse functions",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 1.4, Existence of an Inverse Function through Restricting Domains",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/1-4-inverse-functions",
+            "note": "Use one-to-one tests, solve for inverses, and interpret reflection across the line y equals x",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w02-ex-function-algebra",
+            "title": "Function algebra and composition",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 1.1, Exercises 36-48",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/1-1-review-of-functions",
+            "note": "Combine functions and compute compositions in both orders with their domains",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w02-ex-inverse-verification",
+            "title": "Inverse function verification",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 1.4, Exercises 183-206",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/1-4-inverse-functions",
+            "note": "Find inverses, restrict domains, and verify inverse pairs by composition",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w02-rec-inverse-derivatives",
+            "title": "Implicit differentiation and inverse functions",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-b-implicit-differentiation-and-inverse-functions/session-15-implicit-differentiation-and-inverse-functions/",
+            "note": "Connect inverse functions to reflected graphs and reciprocal derivatives before formal differentiation",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218730",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w02-limit-definitions-and-theorems",
+      "week": 2,
+      "sub_cpmk": "Unmapped",
+      "title": "Limit Definitions and Theorems",
+      "prerequisites": [
+        "calc1-w01-real-number-system-and-functions"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "01 Limits and Continuity"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides and Materials",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218733",
+          "material:calc1-218735-02",
+          "practice:calc1-218735-03"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:calc1-218735-02",
+            "title": "Calculus 1 Lecture Notes: Limits",
+            "kind": "material"
+          },
+          {
+            "key": "practice:calc1-218735-03",
+            "title": "Worksheet 2",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w03-read-limit-function",
+            "title": "The limit of a function",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 2.2",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function",
+            "note": "Distinguish two-sided and one-sided limits and recognize when a limit does not exist",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w03-read-precise-limit",
+            "title": "The precise definition of a limit",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 2.5",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit",
+            "note": "Translate epsilon-delta statements into graphical and algebraic proofs",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w03-ex-limit-laws",
+            "title": "Limit laws and the squeeze theorem",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 2.3, Exercises",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+            "note": "Apply limit laws and the squeeze theorem to algebraic and trigonometric expressions",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w03-ex-mit-limits",
+            "title": "MIT limits and continuity practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 1D, exercises 1a, 1c, 1d, 1f, 1g, 3a, 3c, 3d, 3e, 6a, and 8a",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/",
+            "note": "Compute one-sided limits, classify discontinuities, and determine constants for continuity",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w03-rec-limit-intuition",
+            "title": "Lecture 2: Limits",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-2-limits/",
+            "note": "Build numerical and geometric intuition for two-sided limits before formal proofs",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218733",
+            "publication_ready": false
+          },
+          {
+            "key": "material:calc1-218735-02",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-218735-03",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w03-continuity-and-transcendental-limits",
+      "week": 3,
+      "sub_cpmk": "Unmapped",
+      "title": "Continuity and Limits of Transcendental Functions",
+      "prerequisites": [
+        "calc1-w02-function-algebra-and-inverses",
+        "calc1-w02-limit-definitions-and-theorems"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "2. Limits and Continuity"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides and Materials",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218734",
+          "practice:calc1-218735-04"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:calc1-218735-04",
+            "title": "Worksheet 3 (2024)",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w04-read-continuity",
+            "title": "Continuity",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 2.4",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity",
+            "note": "Classify discontinuities and use continuity to extend functions and apply the intermediate value theorem",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w04-read-trig-limits",
+            "title": "Limits of sine and cosine",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Session 8, video excerpts 1-2",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/session-8-limits-of-sine-and-cosine/",
+            "note": "Derive the fundamental trigonometric limits from the unit circle and linear approximation",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w04-ex-continuity",
+            "title": "Continuity and discontinuity",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 2.4, Exercises",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity",
+            "note": "Test continuity at a point, remove discontinuities, and reason with the intermediate value theorem",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w04-ex-trig-limit",
+            "title": "Trigonometric limit practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 1J, exercise 2",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/",
+            "note": "Derive a trigonometric limit by relating it to the derivative of cosine",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w04-rec-sinc-retrieval",
+            "title": "The function sinc as a retrieval check",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex08prb/",
+            "note": "Attempt the worked sinc problem before comparing it with the official solution",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218734",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-218735-04",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w04-infinite-limits-and-asymptotes",
+      "week": 4,
+      "sub_cpmk": "Unmapped",
+      "title": "Infinite Limits and Asymptotes",
+      "prerequisites": [
+        "calc1-w03-continuity-and-transcendental-limits"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Materials",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "material:calc1-218735-01"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:calc1-218735-01",
+            "title": "Calculus 1 Lecture Notes: Infinite Limits, Limits at Infinity, and Asymptotes",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w05-read-limits-infinity",
+            "title": "Limits at infinity and asymptotes",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 4.6",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes",
+            "note": "Analyze end behavior and identify horizontal, vertical, and oblique asymptotes",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w05-read-rational-graphs",
+            "title": "Sketching graphs of polynomials and rational functions",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Session 27",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-a-approximation-and-curve-sketching/session-27-sketching-graphs-i-polynomials-and-rational-functions/",
+            "note": "Use intercepts, sign charts, and vertical asymptotes to organize a rational graph",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w05-ex-asymptotes",
+            "title": "Asymptotes and end behavior",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 4.6, Exercises 251-293",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes",
+            "note": "Evaluate limits at infinity and construct or identify vertical and horizontal asymptotes",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w05-ex-mit-curve-sketching",
+            "title": "MIT curve sketching practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 2B, exercises 2a, 2e, 2h, 4, 6a, 6b, 7a, and 7b",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-a-approximation-and-curve-sketching/problem-set-3/",
+            "note": "Produce complete rational-function sketches that explain asymptotic behavior",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w05-rec-curve-sketching-video",
+            "title": "Lecture 10: Curve Sketching",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-10-curve-sketching/",
+            "note": "Watch a complete graph analysis to connect asymptotes with derivative sign information",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:calc1-218735-01",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w05-derivative-fundamentals",
+      "week": 5,
+      "sub_cpmk": "Unmapped",
+      "title": "Derivative Fundamentals and Differentiation Rules",
+      "prerequisites": [
+        "calc1-w02-limit-definitions-and-theorems",
+        "calc1-w03-continuity-and-transcendental-limits"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "02 The Derivative"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides and Materials",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218737",
+          "material:calc1-218739-01",
+          "practice:calc1-218739-04"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:calc1-218739-01",
+            "title": "Calculus 1 Lecture Notes: Derivatives 1",
+            "kind": "material"
+          },
+          {
+            "key": "practice:calc1-218739-04",
+            "title": "Worksheet 5 (2024)",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w06-read-derivative-definition",
+            "title": "Defining the derivative",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 3.1",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+            "note": "Move from average rate of change to the derivative as a limit and tangent-line slope",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w06-read-differentiation-rules",
+            "title": "Differentiation rules",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 3.3",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+            "note": "Apply the power, constant multiple, sum, product, and quotient rules",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w06-ex-derivative-definition",
+            "title": "Derivatives from the limit definition",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 3.1, Exercises",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+            "note": "Compute derivatives from first principles and interpret tangent-line behavior",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w06-ex-mit-derivative-rules",
+            "title": "MIT slope and differentiation practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Sections 1C and 1E, exercises 1C-1a, 1C-3a, 1C-3b, 1E-1a, 1E-1c, 1E-3, and 1E-4b",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/",
+            "note": "Combine limit-definition reasoning with polynomial, product, and quotient rules",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w06-rec-derivative-video",
+            "title": "Lecture 3: Derivatives",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-3-derivatives/",
+            "note": "See secant lines become tangent lines and connect the limit definition to the power rule",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218737",
+            "publication_ready": false
+          },
+          {
+            "key": "material:calc1-218739-01",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-218739-04",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w06-advanced-derivative-techniques",
+      "week": 6,
+      "sub_cpmk": "Unmapped",
+      "title": "Advanced Derivative Techniques",
+      "prerequisites": [
+        "calc1-w05-derivative-fundamentals"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "3. Derivatives"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides, Materials, and Practice",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218738",
+          "material:calc1-218739-02",
+          "practice:calc1-218739-05",
+          "material:calc1-224488",
+          "material:calc1-224489",
+          "practice:calc1-224598-01",
+          "practice:calc1-224598-02"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:calc1-218739-02",
+            "title": "Calculus 1 Lecture Notes: Derivatives 2",
+            "kind": "material"
+          },
+          {
+            "key": "practice:calc1-218739-05",
+            "title": "Worksheet 6 (2024)",
+            "kind": "practice"
+          },
+          {
+            "key": "material:calc1-224488",
+            "title": "Supplementary Material: Parametric Derivatives",
+            "kind": "material"
+          },
+          {
+            "key": "material:calc1-224489",
+            "title": "Supplementary Material: Partial Derivatives",
+            "kind": "material"
+          },
+          {
+            "key": "practice:calc1-224598-01",
+            "title": "Previous Quiz Practice, Version A",
+            "kind": "practice"
+          },
+          {
+            "key": "practice:calc1-224598-02",
+            "title": "Previous Quiz Practice, Version B",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w07-read-chain-rule",
+            "title": "The chain rule",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 3.6",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+            "note": "Differentiate nested functions and combine the chain rule with product and quotient rules",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w07-read-inverse-derivatives",
+            "title": "Derivatives of inverse functions",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 3.7",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions",
+            "note": "Differentiate inverse trigonometric functions and use the reciprocal derivative relationship",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w07-read-implicit-differentiation",
+            "title": "Implicit differentiation",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 3.8",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/3-8-implicit-differentiation",
+            "note": "Find tangent slopes for curves defined by equations rather than explicit functions",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w07-read-exponential-log-derivatives",
+            "title": "Derivatives of exponential and logarithmic functions",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 3.9",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
+            "note": "Apply logarithmic differentiation and derivative rules for general bases",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w07-ex-chain-rule",
+            "title": "Chain rule practice",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 3.6, Exercises",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+            "note": "Differentiate composite algebraic, trigonometric, exponential, and logarithmic functions",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w07-ex-implicit-differentiation",
+            "title": "Implicit differentiation practice",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 3.8, Exercises",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/3-8-implicit-differentiation",
+            "note": "Compute first and second derivatives for implicitly defined curves",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w07-ex-mit-advanced-derivatives",
+            "title": "MIT advanced differentiation practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Sections 1F and 1I, exercises 1F-3, 1F-5, 1F-8a, 1F-8c, 1I-1c, 1I-1d, 1I-1e, 1I-1f, 1I-1m, and 1I-4a",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-b-implicit-differentiation-and-inverse-functions/problem-set-2/",
+            "note": "Mix chain-rule, implicit, exponential, and logarithmic differentiation in one set",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w07-rec-implicit-video",
+            "title": "Session 13: Implicit differentiation",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-b-implicit-differentiation-and-inverse-functions/session-13-implicit-differentiation/",
+            "note": "Watch worked implicit-curve examples to choose dy/dx steps without solving for y",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218738",
+            "publication_ready": false
+          },
+          {
+            "key": "material:calc1-218739-02",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-218739-05",
+            "publication_ready": false
+          },
+          {
+            "key": "material:calc1-224488",
+            "publication_ready": false
+          },
+          {
+            "key": "material:calc1-224489",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-224598-01",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-224598-02",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w07-applications-of-derivatives",
+      "week": 7,
+      "sub_cpmk": "Unmapped",
+      "title": "Applications of Derivatives",
+      "prerequisites": [
+        "calc1-w06-advanced-derivative-techniques"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "03 Applications of the Derivative",
+          "4. Applications of Derivatives"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides and Materials",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218741",
+          "slide:calc1-218742",
+          "material:calc1-218743-01",
+          "practice:calc1-218743-02"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:calc1-218743-01",
+            "title": "Calculus 1 Lecture Notes: Applications of Derivatives",
+            "kind": "material"
+          },
+          {
+            "key": "practice:calc1-218743-02",
+            "title": "Worksheet 7 (2024)",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w08-read-related-rates",
+            "title": "Related rates",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 4.1",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/4-1-related-rates",
+            "note": "Model changing quantities with implicit equations and differentiate with respect to time",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w08-read-maxima-minima",
+            "title": "Maxima and minima",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 4.3",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima",
+            "note": "Locate local and absolute extrema using critical points and endpoint analysis",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w08-read-optimization",
+            "title": "Applied optimization problems",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 4.7",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems",
+            "note": "Build an objective function, impose constraints, and verify the optimal solution in context",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w08-ex-mit-related-rates",
+            "title": "MIT related rates practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 2E, exercises 2, 3, 5, and 7",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-b-optimization-related-rates-and-newtons-method/problem-set-4/",
+            "note": "Differentiate geometric and physical models and interpret the resulting rates",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w08-ex-mit-max-min",
+            "title": "MIT max-min practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 2C, exercises 1, 2, 4, 10, and 13",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-b-optimization-related-rates-and-newtons-method/problem-set-4/",
+            "note": "Find extrema on closed intervals and justify classifications with derivative tests",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w08-ex-graph-shape",
+            "title": "Derivatives and the shape of a graph",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 4.5, Exercises",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph",
+            "note": "Use first and second derivative tests to identify extrema and inflection points",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w08-rec-related-rates-video",
+            "title": "Lecture 12: Related Rates",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-12-related-rates/",
+            "note": "Watch the full modeling workflow from a geometric relationship to a rate equation",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w08-rec-optimization-video",
+            "title": "Session 29: Optimization Problems",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-b-optimization-related-rates-and-newtons-method/session-29-optimization-problems/",
+            "note": "Practice identifying the objective, constraint, and feasible domain before differentiating",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218741",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:calc1-218742",
+            "publication_ready": false
+          },
+          {
+            "key": "material:calc1-218743-01",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-218743-02",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w09-indefinite-integrals",
+      "week": 9,
+      "sub_cpmk": "Unmapped",
+      "title": "Indefinite Integrals",
+      "prerequisites": [
+        "calc1-w05-derivative-fundamentals"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "5. Indefinite Integrals"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218745"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w09-read-antiderivatives",
+            "title": "Antiderivatives",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 4.10",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives",
+            "note": "Reverse differentiation rules and account for the arbitrary constant in every antiderivative",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w09-read-integration-formulas",
+            "title": "Integration formulas and the net change theorem",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 5.4",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem",
+            "note": "Organize standard antiderivatives and connect rates of change to accumulated change",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w09-ex-antiderivatives",
+            "title": "Indefinite integration practice",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 4.10, Exercises",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives",
+            "note": "Find families of antiderivatives and check results by differentiation",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w09-ex-mit-indefinite",
+            "title": "MIT indefinite integration practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 3A, exercises 1d, 1e, 2a, 2c, 2e, 2g, 2i, 2k, 3a, 3c, 3e, and 3g",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-c-mean-value-theorem-antiderivatives-and-differential-equations/problem-set-5/",
+            "note": "Integrate elementary functions and solve simple initial-value problems",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w09-rec-antiderivative-video",
+            "title": "Lecture 15: Antiderivatives",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-15-antiderivatives/",
+            "note": "Practice reversing derivative rules and checking each antiderivative by differentiation",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218745",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w10-integration-techniques-basic",
+      "week": 10,
+      "sub_cpmk": "Unmapped",
+      "title": "Integration Techniques: Substitution, Parts, and Trigonometric Integrals",
+      "prerequisites": [
+        "calc1-w09-indefinite-integrals"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "05 Techniques of Integration"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides and Materials",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218746",
+          "practice:calc1-225276-02",
+          "practice:calc1-225276-03"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:calc1-225276-02",
+            "title": "Worksheet 8",
+            "kind": "practice"
+          },
+          {
+            "key": "practice:calc1-225276-03",
+            "title": "Worksheet 9",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w10-read-substitution",
+            "title": "Substitution",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 5.5",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution",
+            "note": "Recognize chain-rule patterns and change variables for indefinite and definite integrals",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w10-read-trig-powers",
+            "title": "Trigonometric powers with odd exponents",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Session 68",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/session-68-integral-of-sin-n-x-cos-m-x-odd-exponents/",
+            "note": "Choose a substitution by inspecting the parity of sine and cosine powers",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w10-read-parts",
+            "title": "Integration by parts",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Session 76",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/session-76-integration-by-parts/",
+            "note": "Select u and dv strategically and recognize when repeated parts or reduction formulas help",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w10-ex-substitution",
+            "title": "Substitution practice",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 5.5, Exercises 261-287",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution",
+            "note": "Choose and execute substitutions for algebraic and trigonometric integrands",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w10-ex-mit-trig-substitution",
+            "title": "MIT substitution and trigonometric integrals",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Sections 5B and 5C, exercises 5B-9, 5B-11, 5B-13, 5B-16, 5C-5, 5C-7, 5C-9, and 5C-11",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/problem-set-9/",
+            "note": "Combine direct substitution with parity and power-reduction strategies",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w10-ex-mit-parts",
+            "title": "MIT integration by parts practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 5F, exercises 1a, 2d, 2b, and 3",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/problem-set-10/",
+            "note": "Apply integration by parts and a reduction formula to cyclic integrals",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w10-rec-trig-strategy-video",
+            "title": "Lecture 27: Trig Integrals",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-27-trig-integrals/",
+            "note": "Compare parity and power-reduction strategies before committing to a substitution",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218746",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-225276-02",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-225276-03",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w11-integration-techniques-advanced",
+      "week": 11,
+      "sub_cpmk": "Unmapped",
+      "title": "Integration Techniques: Trigonometric Substitution and Partial Fractions",
+      "prerequisites": [
+        "calc1-w10-integration-techniques-basic"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "6. Integration Techniques"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides and Materials",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218747",
+          "practice:calc1-225276-04"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:calc1-225276-04",
+            "title": "Worksheet 10",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w11-read-trig-substitution",
+            "title": "Trigonometric substitution",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Session 72",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/session-72-trig-substitution/",
+            "note": "Match radical forms to sine, tangent, or secant substitutions and simplify the resulting integral",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w11-read-partial-fractions",
+            "title": "Integration by partial fractions",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Session 74",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/session-74-integration-by-partial-fractions/",
+            "note": "Decompose proper rational functions into linear and irreducible quadratic factors",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w11-ex-mit-inverse-substitution",
+            "title": "MIT inverse substitution practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 5D, exercises 1, 2, 7, and 10",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/problem-set-9/",
+            "note": "Select trigonometric substitutions and rewrite limits when the integrals are definite",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w11-ex-mit-partial-fractions",
+            "title": "MIT partial fractions practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 5E, exercises 2, 3, 5, 6, and 10h",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/problem-set-10/",
+            "note": "Use polynomial division, factor matching, and completing the square before integration",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w11-rec-partial-fractions-video",
+            "title": "Lecture 29: Partial Fractions",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-29-partial-fractions/",
+            "note": "See how factoring and coefficient matching turn a rational integrand into simpler terms",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218747",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-225276-04",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w12-definite-integrals",
+      "week": 12,
+      "sub_cpmk": "Unmapped",
+      "title": "Definite Integrals and the Fundamental Theorem of Calculus",
+      "prerequisites": [
+        "calc1-w09-indefinite-integrals",
+        "calc1-w10-integration-techniques-basic",
+        "calc1-w11-integration-techniques-advanced"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "06 The Definite Integral",
+          "7. Definite Integrals"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides and Materials",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218751",
+          "slide:calc1-218752",
+          "practice:calc1-218750-01"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:calc1-218750-01",
+            "title": "Worksheet 11",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w12-read-riemann-sums",
+            "title": "Approximating areas",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 5.1",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas",
+            "note": "Approximate signed area with left, right, midpoint, and other Riemann sums",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w12-read-definite-integral",
+            "title": "The definite integral",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 5.2",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral",
+            "note": "Define the definite integral as a limit of sums and apply its geometric properties",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w12-read-fundamental-theorem",
+            "title": "The fundamental theorem of calculus",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 5.3",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+            "note": "Connect accumulation functions with antiderivatives and evaluate definite integrals",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w12-ex-definite-integral",
+            "title": "Definite integral properties",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 5.2, Exercises",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral",
+            "note": "Compute signed area and use additivity, comparison, and symmetry properties",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w12-ex-mit-definite",
+            "title": "MIT definite integral practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 3B, exercises 2a, 2b, 3b, 4a, and 5",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-a-definition-of-the-definite-integral-and-first-fundamental-theorem/problem-set-6/",
+            "note": "Evaluate definite integrals from sums, geometry, and antiderivatives",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w12-ex-mit-ftc",
+            "title": "MIT fundamental theorem practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 3C, exercises 1, 2a, 3a, and 5a",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-a-definition-of-the-definite-integral-and-first-fundamental-theorem/problem-set-6/",
+            "note": "Differentiate accumulation functions and apply the second fundamental theorem",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w12-rec-definite-video",
+            "title": "Lecture 18: Definite Integrals",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-18-definite-integrals/",
+            "note": "Connect Riemann sums to signed area before applying antiderivatives",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218751",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:calc1-218752",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-218750-01",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w13-integral-average-value-and-improper-integrals",
+      "week": 13,
+      "sub_cpmk": "Unmapped",
+      "title": "Average Value and Improper Integrals",
+      "prerequisites": [
+        "calc1-w12-definite-integrals"
+      ],
+      "reference": {
+        "availability": "none",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": null,
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with no topic-specific local material mapping",
+        "publication_ready": false,
+        "material_keys": [],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w13-read-average-value",
+            "title": "Average value of a function",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 5.2, Average Value of a Function",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral",
+            "note": "Interpret the average value as total signed area divided by interval length",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w13-read-improper-integrals",
+            "title": "Improper integrals",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Session 91, video excerpts 1-4",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-5-exploring-the-infinite/part-a-lhospitals-rule-and-improper-integrals/session-91-improper-integrals/",
+            "note": "Set convergence tests for infinite intervals and integrable singularities",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w13-read-integral-comparison",
+            "title": "Integral comparison",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Session 92",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-5-exploring-the-infinite/part-a-lhospitals-rule-and-improper-integrals/session-92-integral-comparison/",
+            "note": "Use direct and limit comparison to decide convergence without evaluating the integral",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w13-ex-mit-average-value",
+            "title": "MIT average value practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 4D, exercises 2, 3, and 5",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-c-average-value-probability-and-numerical-integration/problem-set-8/",
+            "note": "Compute average values and locate points guaranteed by the mean value theorem for integrals",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w13-ex-mit-improper",
+            "title": "MIT improper integral convergence practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "locator": "Problem Set 8B, Part II, problem 1b-1e",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/ps8b.pdf",
+            "note": "Use limit comparison and integration by parts to establish convergence and evaluate a family of improper integrals",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w13-rec-average-value-video",
+            "title": "Session 60: Integrals and Averages",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-c-average-value-probability-and-numerical-integration/session-60-integrals-and-averages/",
+            "note": "Interpret average value as a rectangle with the same signed area on the same interval",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w13-rec-improper-video",
+            "title": "Lecture 36: Improper Integrals",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-36-improper-integrals/",
+            "note": "Watch convergence tests applied to infinite intervals and singularities",
+            "publication_ready": true
+          }
+        ],
+        "materials": []
+      }
+    },
+    {
+      "id": "calc1-w13-integral-applications-area-and-volume",
+      "week": 13,
+      "sub_cpmk": "Unmapped",
+      "title": "Integral Applications: Area and Volume",
+      "prerequisites": [
+        "calc1-w12-definite-integrals",
+        "calc1-w07-applications-of-derivatives"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "07 Applications of the Integral"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides, Materials, and Practice",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218753",
+          "practice:calc1-218750-02",
+          "practice:calc1-227486",
+          "practice:calc1-227497"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:calc1-218750-02",
+            "title": "Worksheet 12 (2026)",
+            "kind": "practice"
+          },
+          {
+            "key": "practice:calc1-227486",
+            "title": "Integral Applications Practice, Class E",
+            "kind": "practice"
+          },
+          {
+            "key": "practice:calc1-227497",
+            "title": "Integral Applications Practice, Class C",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w14-read-area-between-curves",
+            "title": "Areas between curves",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 6.1",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves",
+            "note": "Set up integrals for regions bounded by curves in x or y and account for changing boundaries",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w14-read-volumes-slicing",
+            "title": "Determining volumes by slicing",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 6.2",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing",
+            "note": "Integrate cross-sectional areas and distinguish disks from washers",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w14-read-cylindrical-shells",
+            "title": "Volumes of revolution by cylindrical shells",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 6.3",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/6-3-volumes-of-revolution-cylindrical-shells",
+            "note": "Choose shells when they simplify the integral and compare them with slicing methods",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w14-ex-area-between-curves",
+            "title": "Area between curves practice",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 6.1, Exercises",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves",
+            "note": "Find bounded areas and decide when the region must be split at intersection points",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w14-ex-mit-slicing",
+            "title": "MIT slicing and revolution practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 4B, exercise 2 parts 1e and 1g, and exercise 5",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-b-second-fundamental-theorem-areas-volumes/problem-set-7/",
+            "note": "Build cross-sectional models and compute volumes of revolution",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w14-ex-mit-shells",
+            "title": "MIT cylindrical shells practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 4C, exercises 2 and 3",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-b-second-fundamental-theorem-areas-volumes/problem-set-7/",
+            "note": "Set up shell integrals around horizontal and vertical axes",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w14-rec-volume-video",
+            "title": "Lecture 22: Volumes",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-22-volumes/",
+            "note": "Visualize disks, washers, and shells before choosing an integration variable",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218753",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-218750-02",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-227486",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:calc1-227497",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "calc1-w14-curve-length-and-surface-area",
+      "week": 14,
+      "sub_cpmk": "Unmapped",
+      "title": "Curve Length and Surface Area of Revolution",
+      "prerequisites": [
+        "calc1-w12-definite-integrals",
+        "calc1-w13-integral-applications-area-and-volume"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "8. Applications of Integrals"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Calculus 1 / Slides",
+        "question_codes": [],
+        "provenance": "Syllabus weekly matrix with local file and folder metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:calc1-218754"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "calc1-w15-read-arc-length-surface-area",
+            "title": "Arc length of a curve and surface area",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 6.4",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/6-4-arc-length-of-a-curve-and-surface-area",
+            "note": "Derive and apply arc-length and surface-area integrals for smooth curves",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w15-read-mit-arc-length",
+            "title": "Computing the length of a curve",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Session 78",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/session-78-computing-the-length-of-a-curve/",
+            "note": "Connect polygonal approximation to the arc-length integrand",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w15-read-mit-surface-area",
+            "title": "Surface area",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Session 79",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/session-79-surface-area/",
+            "note": "Rotate curve elements to derive the surface-area formula and compare axes of revolution",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "calc1-w15-ex-arc-length-surface-area",
+            "title": "Arc length and surface area practice",
+            "kind": "textbook",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 6.4, Exercises",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/6-4-arc-length-of-a-curve-and-surface-area",
+            "note": "Compute curve lengths and surface areas for functions of x and y",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w15-ex-mit-final-arc-length",
+            "title": "MIT practice final arc length problem",
+            "kind": "past_exam",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "locator": "Practice Final Exam, Problem 11a",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/prfinal.pdf",
+            "note": "Set up the arc-length integral for a parabolic suspension cable",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w15-ex-mit-cap-surface-area",
+            "title": "MIT spherical cap surface area problem",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "locator": "Problem Set 8B, Part II, problem 2b",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/ps8b.pdf",
+            "note": "Derive a surface-area formula and check the empty, hemisphere, and full-sphere cases",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "calc1-w15-rec-parametric-video",
+            "title": "Lecture 31: Parametric Equations",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-31-parametric-equations/",
+            "note": "Watch the parametric perspective to understand the arc-length integrand before rotating a curve",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:calc1-218754",
+            "publication_ready": false
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "calc1-w01-real-number-system-and-functions",
+      "to": "calc1-w02-function-algebra-and-inverses",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w01-real-number-system-and-functions",
+      "to": "calc1-w02-limit-definitions-and-theorems",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w02-function-algebra-and-inverses",
+      "to": "calc1-w03-continuity-and-transcendental-limits",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w02-limit-definitions-and-theorems",
+      "to": "calc1-w03-continuity-and-transcendental-limits",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w03-continuity-and-transcendental-limits",
+      "to": "calc1-w04-infinite-limits-and-asymptotes",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w02-limit-definitions-and-theorems",
+      "to": "calc1-w05-derivative-fundamentals",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w03-continuity-and-transcendental-limits",
+      "to": "calc1-w05-derivative-fundamentals",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w05-derivative-fundamentals",
+      "to": "calc1-w06-advanced-derivative-techniques",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w06-advanced-derivative-techniques",
+      "to": "calc1-w07-applications-of-derivatives",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w05-derivative-fundamentals",
+      "to": "calc1-w09-indefinite-integrals",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w09-indefinite-integrals",
+      "to": "calc1-w10-integration-techniques-basic",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w10-integration-techniques-basic",
+      "to": "calc1-w11-integration-techniques-advanced",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w09-indefinite-integrals",
+      "to": "calc1-w12-definite-integrals",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w10-integration-techniques-basic",
+      "to": "calc1-w12-definite-integrals",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w11-integration-techniques-advanced",
+      "to": "calc1-w12-definite-integrals",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w12-definite-integrals",
+      "to": "calc1-w13-integral-average-value-and-improper-integrals",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w12-definite-integrals",
+      "to": "calc1-w13-integral-applications-area-and-volume",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w07-applications-of-derivatives",
+      "to": "calc1-w13-integral-applications-area-and-volume",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w12-definite-integrals",
+      "to": "calc1-w14-curve-length-and-surface-area",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "calc1-w13-integral-applications-area-and-volume",
+      "to": "calc1-w14-curve-length-and-surface-area",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    }
+  ]
+}

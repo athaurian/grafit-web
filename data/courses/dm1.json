@@ -1,0 +1,2765 @@
+{
+  "schema_version": "1.0",
+  "course": {
+    "id": "dm1",
+    "code": "CSGE601010",
+    "name": "Discrete Mathematics 1",
+    "term": "Odd Semester 2026/2027",
+    "reviewed_on": "2026-11-27",
+    "source_scope_label": "Authorized 2026/2027 lecture plan, curriculum outcomes, reviewed slide sidecars, and current practice inventory.",
+    "audit_status": "Not Audited",
+    "publication_status": "pending_confirmation",
+    "data_tier": "development_unverified",
+    "bibliography": [
+      {
+        "id": "mit-6-042j-f10",
+        "kind": "course_notes",
+        "title": "Mathematics for Computer Science, 6.042J Fall 2010",
+        "authors": [
+          "Eric Lehman",
+          "Tom Leighton",
+          "Albert Meyer"
+        ],
+        "year": 2010,
+        "publisher": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/pages/readings/",
+        "publication_ready": true
+      },
+      {
+        "id": "forallx-calgary",
+        "kind": "open_textbook",
+        "title": "forall x: Calgary",
+        "authors": [
+          "P. D. Magnus",
+          "Tim Button",
+          "Robert Trueman",
+          "Richard Zach"
+        ],
+        "edition": "Fall 2025, revision bb86fe9",
+        "year": 2026,
+        "publisher": "Open Logic Project",
+        "url": "https://forallx.openlogicproject.org/",
+        "publication_ready": true
+      },
+      {
+        "id": "open-logic-sfr",
+        "kind": "open_textbook",
+        "title": "Open Logic Text: Sets, Functions, Relations",
+        "authors": [
+          "Open Logic Project contributors"
+        ],
+        "publisher": "Open Logic Project",
+        "url": "https://builds.openlogicproject.org/",
+        "publication_ready": true
+      },
+      {
+        "id": "levin-dmoi4",
+        "kind": "open_textbook",
+        "title": "Discrete Mathematics: An Open Introduction",
+        "authors": [
+          "Oscar Levin"
+        ],
+        "edition": "4th",
+        "year": 2025,
+        "publisher": "Open Math Books",
+        "url": "https://discrete.openmathbooks.org/dmoi4.html",
+        "publication_ready": true
+      }
+    ],
+    "unassigned_materials": []
+  },
+  "nodes": [
+    {
+      "id": "dm1-w01-propositional-logic",
+      "week": 1,
+      "sub_cpmk": "Sub-CPMK 1",
+      "title": "Propositions, Logical Operators, and Truth Tables",
+      "prerequisites": [],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Introduction to Discrete Mathematics",
+          "Propositional Logic: Propositions",
+          "Propositional Logic: Logical Operators, Part 1",
+          "Propositional Logic: Logical Operators, Part 2",
+          "Truth Tables and Operator Precedence"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-035": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "slide:md1-001": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "slide:md1-002": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "slide:md1-003": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "slide:md1-004": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-035",
+          "slide:md1-001",
+          "slide:md1-002",
+          "slide:md1-003",
+          "slide:md1-004"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w01-read-mit-compound-propositions",
+            "title": "Compound propositions and logical connectives",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 1, sections 1.1.1-1.1.5",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/7853d585044ef21bce5f48ce5fc89d28_MIT6_042JF10_chap01.pdf",
+            "note": "Build precise truth-table definitions for the five connectives",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w01-read-forallx-truth-tables",
+            "title": "Complete truth tables and grouping",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 11, sections 11.1-11.4",
+            "url": "https://forallx.openlogicproject.org/html/Ch11.html",
+            "note": "Practice reading nested formulas without losing grouping",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w01-ex-mit-logic-circuits",
+            "title": "Equivalence and NAND circuit constructions",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Problem Set 1, Problems 2-3",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/52e4d5a499a39c41c129e1eb4e831e20_MIT6_042JF10_assn01.pdf",
+            "note": "Use truth tables to test equivalence and model computation",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w01-ex-forallx-truth-tables",
+            "title": "Complete truth-table drills",
+            "kind": "practice_set",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 11, Practice exercises A-C",
+            "url": "https://forallx.openlogicproject.org/html/Ch11.html#Sx1",
+            "note": "Classify formulas and verify grouping claims mechanically",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w01-rec-forallx-connective-solutions",
+            "title": "Compare connective symbolizations with selected solutions",
+            "bibliography_id": "forallx-calgary",
+            "url": "https://forallx.openlogicproject.org/html/A5.html",
+            "note": "Use worked answers as feedback after attempting Chapter 5",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-035",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-001",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-002",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-003",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-004",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w02-propositional-logic-applications",
+      "week": 2,
+      "sub_cpmk": "Sub-CPMK 2",
+      "title": "Applications of Propositional Logic",
+      "prerequisites": [
+        "dm1-w01-propositional-logic"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Applications of Propositional Logic"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-005": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-005"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w02-read-mit-program-logic",
+            "title": "Propositional logic in computer programs",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 1, section 1.2",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/7853d585044ef21bce5f48ce5fc89d28_MIT6_042JF10_chap01.pdf",
+            "note": "Connect Boolean formulas with program conditions and circuits",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w02-read-forallx-validity",
+            "title": "Consequence, validity, and sound arguments",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 2, sections 2.1-2.4",
+            "url": "https://forallx.openlogicproject.org/html/Ch2.html",
+            "note": "Separate valid argument form from the truth of its premises",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w02-ex-mit-nand",
+            "title": "Build Boolean expressions from NAND",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Problem Set 1, Problem 3",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/52e4d5a499a39c41c129e1eb4e831e20_MIT6_042JF10_assn01.pdf",
+            "note": "Apply logical equivalence to a hardware-oriented constraint",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w02-ex-forallx-arguments",
+            "title": "Symbolize and evaluate arguments",
+            "kind": "practice_set",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 5, Practice exercises G-H",
+            "url": "https://forallx.openlogicproject.org/html/Ch5.html#Sx1",
+            "note": "Translate ordinary-language reasoning before judging validity",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w02-rec-mit-proof-model",
+            "title": "Watch an instructor model logical problem solving",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-1-introduction-and-proofs/",
+            "note": "See how an instructor turns logical constraints into a proof",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-005",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w02-satisfiability-and-equivalence",
+      "week": 2,
+      "sub_cpmk": "Sub-CPMK 3",
+      "title": "Satisfiability and Logical Equivalence",
+      "prerequisites": [
+        "dm1-w01-propositional-logic"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Satisfiability",
+          "Logical Equivalence"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-006": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "slide:md1-007": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-006",
+          "slide:md1-007"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w02-sat-read-mit-semantics",
+            "title": "Validity and satisfiability",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 1, sections 1.4-1.5",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/7853d585044ef21bce5f48ce5fc89d28_MIT6_042JF10_chap01.pdf",
+            "note": "Distinguish truth of one formula from joint consistency",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w02-sat-read-forallx-semantics",
+            "title": "Semantic concepts for truth-functional logic",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 12, sections 12.1-12.6",
+            "url": "https://forallx.openlogicproject.org/html/Ch12.html",
+            "note": "Organize tautology, contradiction, equivalence, and validity",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w02-sat-ex-mit-equivalence",
+            "title": "Truth-table equivalence checks",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Problem Set 1, Problem 2(a)-(b)",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/52e4d5a499a39c41c129e1eb4e831e20_MIT6_042JF10_assn01.pdf",
+            "note": "Prove one equivalence and disprove another by truth table",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w02-sat-ex-forallx-consistency",
+            "title": "Joint satisfiability and equivalence",
+            "kind": "practice_set",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 12, Practice exercises B and E",
+            "url": "https://forallx.openlogicproject.org/html/Ch12.html#Sx1",
+            "note": "Test formula sets and compare semantic equivalence",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w02-sat-rec-forallx-feedback",
+            "title": "Check semantic-concept solutions",
+            "bibliography_id": "forallx-calgary",
+            "url": "https://forallx.openlogicproject.org/html/A12.html",
+            "note": "Compare classifications and counterexamples after practice",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-006",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-007",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w03-predicates-and-quantifiers",
+      "week": 3,
+      "sub_cpmk": "Sub-CPMK 4",
+      "title": "Predicates and Quantifiers",
+      "prerequisites": [
+        "dm1-w02-satisfiability-and-equivalence"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Predicate Logic: Predicates",
+          "Introduction to Quantifiers, Part 1",
+          "Introduction to Quantifiers, Part 2"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-008": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "slide:md1-009": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "slide:md1-010": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides and Practice",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-008",
+          "slide:md1-009",
+          "slide:md1-010",
+          "practice:md1-001"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:md1-001",
+            "title": "Predicate and Quantifier Worksheet",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w03-read-mit-quantifiers",
+            "title": "Predicates and quantifier notation",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 1, sections 1.3.1-1.3.4",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/7853d585044ef21bce5f48ce5fc89d28_MIT6_042JF10_chap01.pdf",
+            "note": "Move from finite truth tables to quantified statements",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w03-read-forallx-one-quantifier",
+            "title": "Sentences with one quantifier",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 24, sections 24.1-24.6",
+            "url": "https://forallx.openlogicproject.org/html/Ch24.html",
+            "note": "Learn precise symbolization for universal and existential claims",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w03-ex-mit-translation",
+            "title": "Translate English into predicate logic",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Problem Set 1, Problem 1(a)-(d)",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/52e4d5a499a39c41c129e1eb4e831e20_MIT6_042JF10_assn01.pdf",
+            "note": "Choose predicates, domains, and quantifiers for course rules",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w03-ex-forallx-syllogisms",
+            "title": "Quantifier symbolization drills",
+            "kind": "practice_set",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 24, Practice exercises A-B",
+            "url": "https://forallx.openlogicproject.org/html/Ch24.html#Sx1",
+            "note": "Symbolize quantified syllogisms and safe combinations",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w03-rec-forallx-quantifier-feedback",
+            "title": "Review selected one-quantifier solutions",
+            "bibliography_id": "forallx-calgary",
+            "url": "https://forallx.openlogicproject.org/html/A24.html",
+            "note": "Use official worked solutions to diagnose translation errors",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-008",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-009",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-010",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:md1-001",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w03-predicate-equivalence-and-translation",
+      "week": 3,
+      "sub_cpmk": "Sub-CPMK 5",
+      "title": "Predicate Equivalence, Negation, and Translation",
+      "prerequisites": [
+        "dm1-w02-satisfiability-and-equivalence"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Negation of Quantified Statements",
+          "Translation of Predicate Logic"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-011": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "slide:md1-012": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-011",
+          "slide:md1-012"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w03-neg-read-mit-negation",
+            "title": "Negating quantified statements",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 1, section 1.3.8",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/7853d585044ef21bce5f48ce5fc89d28_MIT6_042JF10_chap01.pdf",
+            "note": "Derive the dual-quantifier negation rules",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w03-neg-read-forallx-conversion",
+            "title": "Conversion of quantifiers",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 38, sections 38.1-38.3",
+            "url": "https://forallx.openlogicproject.org/html/Ch38.html",
+            "note": "Connect quantifier movement with formal derivations",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w03-neg-ex-levin-negations",
+            "title": "Simplify negated quantified formulas",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 1.3, Additional Exercises 15-17",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-rules.html#exercises-logic-rules",
+            "note": "Push negations inward while preserving meaning",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w03-neg-ex-forallx-conversion",
+            "title": "Quantifier conversion derivations",
+            "kind": "practice_set",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 38, Practice exercises B-C",
+            "url": "https://forallx.openlogicproject.org/html/Ch38.html#Sx1",
+            "note": "Prove interderivability instead of relying on intuition",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w03-neg-rec-forallx-feedback",
+            "title": "Compare quantifier-conversion proofs",
+            "bibliography_id": "forallx-calgary",
+            "url": "https://forallx.openlogicproject.org/html/A38.html",
+            "note": "Check the justification for each quantifier step",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-011",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-012",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w04-nested-quantifiers",
+      "week": 4,
+      "sub_cpmk": "Sub-CPMK 6",
+      "title": "Nested Quantifiers and Translation",
+      "prerequisites": [
+        "dm1-w03-predicates-and-quantifiers",
+        "dm1-w03-predicate-equivalence-and-translation"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Nested Quantifiers",
+          "Advanced Translation, Part 1",
+          "Advanced Translation, Part 2"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-013": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "slide:md1-014": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "slide:md1-015": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides and Practice",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-013",
+          "slide:md1-014",
+          "slide:md1-015",
+          "practice:md1-007"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:md1-007",
+            "title": "Predicate Logic Uniqueness Practice",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w04-read-mit-quantifier-order",
+            "title": "Mixing and ordering quantifiers",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 1, sections 1.3.5-1.3.7",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/7853d585044ef21bce5f48ce5fc89d28_MIT6_042JF10_chap01.pdf",
+            "note": "See why changing quantifier order can change truth",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w04-read-forallx-generality",
+            "title": "Multiple generality",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 25, sections 25.1-25.5",
+            "url": "https://forallx.openlogicproject.org/html/Ch25.html",
+            "note": "Translate nested relations with explicit variable scope",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w04-ex-mit-cabal",
+            "title": "Deduce membership from nested quantifiers",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Recitation 1, Problem 1",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/afcde74688c486d46d3b250326834b04_MIT6_042JF10_rec01.pdf",
+            "note": "Combine translation with logical deduction in a team puzzle",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w04-ex-forallx-generality",
+            "title": "Nested-quantifier translation",
+            "kind": "practice_set",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 25, Practice exercises A-B",
+            "url": "https://forallx.openlogicproject.org/html/Ch25.html#Sx1",
+            "note": "Practice scope-sensitive translations of relational predicates",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w04-rec-forallx-feedback",
+            "title": "Review multiple-generality solutions",
+            "bibliography_id": "forallx-calgary",
+            "url": "https://forallx.openlogicproject.org/html/A25.html",
+            "note": "Compare variable choices and quantifier scope after practice",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-013",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-014",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-015",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:md1-007",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w05-rules-of-inference",
+      "week": 5,
+      "sub_cpmk": "Sub-CPMK 7",
+      "title": "Rules of Inference",
+      "prerequisites": [
+        "dm1-w04-nested-quantifiers"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Rules of Inference"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-016": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides and Practice",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-016",
+          "practice:md1-002"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:md1-002",
+            "title": "Rules of Inference Worksheet",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w05-read-mit-deductions",
+            "title": "Logical deductions and sound inference",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 2, sections 2.1-2.1.2",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/38ca8d7baeedd6aa476010a0cbd041d0_MIT6_042JF10_chap02.pdf",
+            "note": "Understand premises, conclusions, and soundness",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w05-read-forallx-basic-rules",
+            "title": "Basic rules for truth-functional logic",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 17, sections 17.1-17.4",
+            "url": "https://forallx.openlogicproject.org/html/Ch17.html",
+            "note": "Learn introduction and elimination rules with subproofs",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w05-ex-levin-deductions",
+            "title": "Validate and extend deduction rules",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 1.3, Additional Exercises 10 and 12",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-rules.html#exercises-logic-rules",
+            "note": "Test whether conclusions follow from stated premises",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w05-ex-forallx-proofs",
+            "title": "Construct and audit natural-deduction proofs",
+            "kind": "practice_set",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 17, Practice exercises A-C",
+            "url": "https://forallx.openlogicproject.org/html/Ch17.html#Sx1",
+            "note": "Repair incomplete proofs and cite each inference rule",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w05-rec-forallx-rule-feedback",
+            "title": "Check basic-rule proof solutions",
+            "bibliography_id": "forallx-calgary",
+            "url": "https://forallx.openlogicproject.org/html/A17.html",
+            "note": "Compare line-by-line rule citations with official solutions",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-016",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:md1-002",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w06-direct-and-indirect-proofs",
+      "week": 6,
+      "sub_cpmk": "Sub-CPMK 8",
+      "title": "Direct and Indirect Proof Methods",
+      "prerequisites": [
+        "dm1-w02-satisfiability-and-equivalence",
+        "dm1-w05-rules-of-inference"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Proof Methods: Introduction and Direct Proofs",
+          "Proof Methods: Contraposition and Contradiction"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-017": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "slide:md1-018": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides and Practice",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-017",
+          "slide:md1-018",
+          "practice:md1-008"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:md1-008",
+            "title": "Direct Proof Practice",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w06-read-mit-proof-patterns",
+            "title": "Implication, contrapositive, and contradiction proofs",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 2, sections 2.3-2.5",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/38ca8d7baeedd6aa476010a0cbd041d0_MIT6_042JF10_chap02.pdf",
+            "note": "Choose a proof pattern from the logical form of the claim",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w06-read-levin-proof-styles",
+            "title": "Direct, contrapositive, and contradiction proofs",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 1.4, Direct Proof through Proof by Contradiction",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-proofs.html",
+            "note": "Compare worked examples of the three core proof styles",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w06-ex-mit-proof-methods",
+            "title": "Contrapositive and case-based biconditional proofs",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Problem Set 1, Problems 5-6",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/52e4d5a499a39c41c129e1eb4e831e20_MIT6_042JF10_assn01.pdf",
+            "note": "Write complete proofs with explicit method choices",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w06-ex-levin-proofs",
+            "title": "Irrationality and parity proofs",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 1.4, Additional Exercises 7, 9, and 10",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-proofs.html#exercises_logic-proofs",
+            "note": "Practice contradiction and direct reasoning on number claims",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w06-rec-mit-proof-structure",
+            "title": "Watch a direct proof take shape",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-1-introduction-and-proofs/",
+            "note": "Focus on how assumptions are opened and the conclusion is reached",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-017",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-018",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:md1-008",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w07-proof-strategies",
+      "week": 7,
+      "sub_cpmk": "Sub-CPMK 8",
+      "title": "Biconditional Proofs, Proof by Cases, and Counterexamples",
+      "prerequisites": [
+        "dm1-w04-nested-quantifiers",
+        "dm1-w06-direct-and-indirect-proofs"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Proof Methods: Supplementary Lecture"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-019": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides and Practice",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-019",
+          "practice:md1-003",
+          "practice:md1-009"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:md1-003",
+            "title": "Proof Methods Worksheet",
+            "kind": "practice"
+          },
+          {
+            "key": "practice:md1-009",
+            "title": "Proof Strategies Practice",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w07-read-mit-strategy-patterns",
+            "title": "Cases, biconditionals, and good proof practice",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 2, sections 2.2, 2.4, and 2.7",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/38ca8d7baeedd6aa476010a0cbd041d0_MIT6_042JF10_chap02.pdf",
+            "note": "Select exhaustive cases and justify both directions of an iff",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w07-read-levin-strategy-summary",
+            "title": "Summary of proof styles",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 1.4, Summary of Proof Styles",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-proofs.html#subsec-summary-of-proof-styles",
+            "note": "Use a compact checklist when planning a proof",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w07-ex-mit-case-proof",
+            "title": "Prove a biconditional by exhaustive cases",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Problem Set 1, Problem 6",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/52e4d5a499a39c41c129e1eb4e831e20_MIT6_042JF10_assn01.pdf",
+            "note": "Organize parity cases and prove both implications",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w07-ex-levin-proof-audit",
+            "title": "Case reasoning and faulty-proof detection",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 1.4, Additional Exercises 16-17",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-proofs.html#exercises_logic-proofs",
+            "note": "Find a valid strategy and locate an invalid step",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w07-rec-mit-strategy-model",
+            "title": "Compare proof strategies with an instructor model",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-1-introduction-and-proofs/",
+            "note": "Focus on why each case or contradiction is introduced",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-019",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:md1-003",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:md1-009",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w09-sets",
+      "week": 9,
+      "sub_cpmk": "Sub-CPMK 9",
+      "title": "Sets and Set Operations",
+      "prerequisites": [
+        "dm1-w03-predicate-equivalence-and-translation",
+        "dm1-w07-proof-strategies"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Sets and Set Operations"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-022": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides and Practice",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-022",
+          "practice:md1-004"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:md1-004",
+            "title": "Set Practice",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w09-read-olp-set-operations",
+            "title": "Extensionality, unions, and intersections",
+            "bibliography_id": "open-logic-sfr",
+            "locator": "Sets, sections Extensionality and Unions and Intersections",
+            "url": "https://builds.openlogicproject.org/content/sets-functions-relations/sets/sets.pdf",
+            "note": "Ground set operations in membership-based definitions",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w09-read-levin-sets",
+            "title": "Set notation, operations, and Venn diagrams",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 5.1, Notation through Venn Diagrams",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_structures-sets.html",
+            "note": "Connect symbolic operations with visual region models",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w09-ex-olp-set-proofs",
+            "title": "Prove elementary set identities",
+            "kind": "practice_set",
+            "bibliography_id": "open-logic-sfr",
+            "locator": "Sets, Problems set.4-set.7",
+            "url": "https://builds.openlogicproject.org/content/sets-functions-relations/sets/sets.pdf",
+            "note": "Use subset arguments rather than informal intuition",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w09-ex-levin-set-operations",
+            "title": "Compute and construct set operations",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 5.1, Exercises 8-11",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_structures-sets.html#exercises_intro-sets",
+            "note": "Practice intersections, differences, and inverse construction",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w09-rec-mit-set-proofs",
+            "title": "Extend computation to proofs about sets",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/38ca8d7baeedd6aa476010a0cbd041d0_MIT6_042JF10_chap02.pdf",
+            "note": "Read Chapter 2, section 2.6 to learn mutual-inclusion proofs",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-022",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:md1-004",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w10-sets-continued",
+      "week": 10,
+      "sub_cpmk": "Sub-CPMK 9",
+      "title": "Sets: Continued",
+      "prerequisites": [
+        "dm1-w07-proof-strategies",
+        "dm1-w09-sets"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Practice",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "practice:md1-005"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:md1-005",
+            "title": "Set Proof Practice",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w10-set-cont-read-olp-products",
+            "title": "Subsets, power sets, and Cartesian products",
+            "bibliography_id": "open-logic-sfr",
+            "locator": "Sets, sections Subsets and Power Sets and Pairs, Tuples, Cartesian Products",
+            "url": "https://builds.openlogicproject.org/content/sets-functions-relations/sets/sets.pdf",
+            "note": "Develop precise notation for families of sets and ordered pairs",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-set-cont-read-levin-set-proofs",
+            "title": "Proofs about sets",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 1.5, Proofs about Sets",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-structures.html#sec_logic-structures-4",
+            "note": "Apply earlier proof methods to set identities",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w10-set-cont-ex-olp-power-sets",
+            "title": "Power-set cardinality and products",
+            "kind": "practice_set",
+            "bibliography_id": "open-logic-sfr",
+            "locator": "Sets, Problems set.2-set.3",
+            "url": "https://builds.openlogicproject.org/content/sets-functions-relations/sets/sets.pdf",
+            "note": "Move from listing subsets to a general cardinality proof",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-set-cont-ex-levin-set-proofs",
+            "title": "Prove subset and set-operation claims",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 1.5, Additional Exercises 1-6",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-structures.html#exercises-logic-structures",
+            "note": "Write element-wise proofs for set inclusions and equalities",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w10-set-cont-rec-russell",
+            "title": "Explore the boundary of naive set comprehension",
+            "bibliography_id": "open-logic-sfr",
+            "url": "https://builds.openlogicproject.org/content/sets-functions-relations/sets/russells-paradox.pdf",
+            "note": "Use Russell's paradox to understand why set formation needs care",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "practice:md1-005",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w10-relations-and-functions",
+      "week": 10,
+      "sub_cpmk": "Sub-CPMK 10",
+      "title": "Relations and Functions",
+      "prerequisites": [
+        "dm1-w04-nested-quantifiers",
+        "dm1-w09-sets"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Relations and Functions"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-021": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides and Practice",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-021",
+          "practice:md1-010"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:md1-010",
+            "title": "Injective and Surjective Proof Practice",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w10-rel-read-mit-relations",
+            "title": "Binary relations and equivalence relations",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 7, sections 7.1-7.4",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/efac321fdc8d0b27586ca35b04aab808_MIT6_042JF10_chap07.pdf",
+            "note": "Represent relations as sets, graphs, and partitions",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-rel-read-levin-functions",
+            "title": "Functions, injections, surjections, and images",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 5.2, Describing Functions through Image and Inverse Image",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_structures-functions.html",
+            "note": "Classify functions and reason about images and preimages",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w10-rel-ex-mit-equivalence",
+            "title": "Equivalence classes and relation properties",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Recitation 11, Problems 1-2",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fcc8472ce1c1ec54acfa6f4a476ac00d_MIT6_042JF10_rec11.pdf",
+            "note": "Identify classes and test reflexivity, symmetry, and transitivity",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-rel-ex-levin-functions",
+            "title": "Classify finite functions",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 5.2, Exercises 2-6",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_structures-functions.html#exercises_intro-functions",
+            "note": "Distinguish injective, surjective, and bijective mappings",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w10-rel-rec-mit-lecture",
+            "title": "Watch relations become partial orders and schedules",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-11-relations-partial-orders-and-scheduling/",
+            "note": "See relation properties used in a concrete scheduling model",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-021",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:md1-010",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w10-sequences-and-summations",
+      "week": 10,
+      "sub_cpmk": "Sub-CPMK 11",
+      "title": "Sequences, Recurrences, and Summations",
+      "prerequisites": [
+        "dm1-w09-sets"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Sequences, Recurrences, and Summations"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-020": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-020"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w10-seq-read-mit-sums",
+            "title": "Geometric sums, power sums, and approximation",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 9, sections 9.1-9.3",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/c110f2c1483fd57a9c97ebde0be38f75_MIT6_042JF10_chap09.pdf",
+            "note": "Derive closed forms and bounds for finite sums",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-seq-read-mit-recurrences",
+            "title": "Recurrence models and linear solution methods",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 10, sections 10.1-10.3",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf",
+            "note": "Translate recursive processes into solvable recurrences",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-seq-read-levin-descriptions",
+            "title": "Describing sequences and partial sums",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 4.1, Sequences and Formulas through Partial Sums and Differences",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_seq_intro.html",
+            "note": "Move fluently between recursive and closed-form descriptions",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w10-seq-ex-mit-double-sums",
+            "title": "Evaluate and reorder double sums",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Recitation 12, Problem 2",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/8aabc1050ffc9f74ceeea7b361a58b9c_MIT6_042JF10_rec12.pdf",
+            "note": "Practice nested summation and order exchange",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-seq-ex-mit-linear-recurrences",
+            "title": "Solve homogeneous linear recurrences",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Recitation 14, Appendix Linear Recurrences, Problems 1-2",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/9e6b4446a65c81a796f8bdeb7b8c9efa_MIT6_042JF10_rec14.pdf",
+            "note": "Find closed forms including a repeated characteristic root",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w10-seq-rec-mit-recurrence-feedback",
+            "title": "Compare recurrence solutions with worked answers",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/b6c5cecb1804b69a6ad12245303f2af3_MIT6_042JF10_rec14_sol.pdf",
+            "note": "Check characteristic roots and initial-condition handling",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-020",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w11-countability",
+      "week": 11,
+      "sub_cpmk": "Sub-CPMK 11",
+      "title": "Countability of Infinite Sets",
+      "prerequisites": [
+        "dm1-w09-sets",
+        "dm1-w10-relations-and-functions"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Set Cardinality and Countability"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-023": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-023"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w11-count-read-mit-infinite-sets",
+            "title": "Countable and uncountable infinite sets",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 13, sections 13.1-13.3",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/ddbf7b0dec318467d2a3bf1fa9191100_MIT6_042JF10_chap13.pdf",
+            "note": "Use injections, surjections, and diagonal arguments",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w11-count-read-olp-enumerations",
+            "title": "Enumerations, zig-zag, and non-enumerability",
+            "bibliography_id": "open-logic-sfr",
+            "locator": "The Size of Sets, sections 2, 3, and 6",
+            "url": "https://builds.openlogicproject.org/content/sets-functions-relations/size-of-sets/size-of-sets-complete.pdf",
+            "note": "Construct explicit enumerations and diagonal counterexamples",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w11-count-ex-olp-enumerations",
+            "title": "Construct enumerations and pairing arguments",
+            "kind": "practice_set",
+            "bibliography_id": "open-logic-sfr",
+            "locator": "The Size of Sets, Problems siz.6-siz.10",
+            "url": "https://builds.openlogicproject.org/content/sets-functions-relations/size-of-sets/size-of-sets-complete.pdf",
+            "note": "Prove enumerability through explicit functions and codes",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w11-count-ex-olp-diagonal",
+            "title": "Non-enumerability by diagonalization",
+            "kind": "practice_set",
+            "bibliography_id": "open-logic-sfr",
+            "locator": "The Size of Sets, Problems siz.17-siz.18",
+            "url": "https://builds.openlogicproject.org/content/sets-functions-relations/size-of-sets/size-of-sets-complete.pdf",
+            "note": "Apply Cantor's diagonal method to power sets and function spaces",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w11-count-rec-hilberts-hotel",
+            "title": "Build intuition with Hilbert's hotel",
+            "bibliography_id": "open-logic-sfr",
+            "url": "https://builds.openlogicproject.org/content/sets-functions-relations/infinite/hilberts-hotel.pdf",
+            "note": "Use a hotel model to visualize surprising infinite-set bijections",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-023",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w11-mathematical-induction",
+      "week": 11,
+      "sub_cpmk": "Sub-CPMK 12",
+      "title": "Mathematical Induction",
+      "prerequisites": [
+        "dm1-w07-proof-strategies",
+        "dm1-w10-sequences-and-summations"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Mathematical Induction, Part 1"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-024": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides and Practice",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-024",
+          "practice:md1-011"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:md1-011",
+            "title": "Mathematical Induction Practice",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w11-ind-read-mit-induction",
+            "title": "Well ordering and ordinary induction",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 3, sections 3.1-3.2",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/e5079d6e1b0dc66d426df26e05dee250_MIT6_042JF10_chap03.pdf",
+            "note": "Learn the base case, induction hypothesis, and inductive step",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w11-ind-read-levin-induction",
+            "title": "Proof by induction",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 4.5, Recursive Reasoning through Examples",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_seq-induction.html",
+            "note": "Compare recursive reasoning with formal induction writeups",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w11-ind-ex-mit-recitation",
+            "title": "Well-ordering and induction proofs",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Recitation 2, Problems 1-2",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/16227ea7697c16790dd398f480d7ddfa_MIT6_042JF10_rec02.pdf",
+            "note": "Prove a geometric identity and reason through changing states",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w11-ind-ex-levin-identities",
+            "title": "Induction on sums, divisibility, and inequalities",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 4.5, Additional Exercises 2-6",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_seq-induction.html#exercises_seq-induction",
+            "note": "Write complete induction proofs for several claim types",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w11-ind-rec-mit-lecture",
+            "title": "Watch an induction lecture",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-2-induction/",
+            "note": "See the instructor motivate and structure the inductive step",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-024",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:md1-011",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w12-induction-continuation-and-strong-induction",
+      "week": 12,
+      "sub_cpmk": "Sub-CPMK 12",
+      "title": "Mathematical Induction Continuation and Strong Induction",
+      "prerequisites": [
+        "dm1-w10-sequences-and-summations",
+        "dm1-w11-mathematical-induction"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Mathematical Induction, Part 2",
+          "Strong Induction, Part 1",
+          "Strong Induction, Part 2"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-025": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "slide:md1-027": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "slide:md1-028": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-025",
+          "slide:md1-027",
+          "slide:md1-028"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w12-strong-read-mit-strong",
+            "title": "Strong and structural induction",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 3, sections 3.2.7 and 3.4-3.5",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/e5079d6e1b0dc66d426df26e05dee250_MIT6_042JF10_chap03.pdf",
+            "note": "Choose strong induction and extend it to recursive data types",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w12-strong-read-levin-strong",
+            "title": "Strong induction and divide-and-conquer",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 4.6, Divide and Conquer",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_seq-strong-induction.html",
+            "note": "Use all earlier cases when one predecessor is insufficient",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w12-strong-ex-mit-invariants",
+            "title": "Invariant and strengthened-hypothesis proofs",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Problem Set 2, Problems 3 and 7",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/97ea9acefba52424851e51ff82d5a146_MIT6_042JF10_assn02.pdf",
+            "note": "Preserve a state property and formulate a stronger induction claim",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w12-strong-ex-levin-strong",
+            "title": "Strong-induction representation proofs",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 4.6, Additional Exercises 1-4",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_seq-strong-induction.html#exercises_seq-strong-induction",
+            "note": "Prove existence claims using binary and Fibonacci representations",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w12-strong-rec-mit-lecture",
+            "title": "Watch a strong-induction lecture",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-3-strong-induction/",
+            "note": "Compare strong induction with ordinary induction on concrete claims",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-025",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-027",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-028",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w13-basic-counting-rules",
+      "week": 13,
+      "sub_cpmk": "Sub-CPMK 13",
+      "title": "Basic Counting Rules",
+      "prerequisites": [
+        "dm1-w09-sets",
+        "dm1-w10-relations-and-functions",
+        "dm1-w10-sequences-and-summations"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Basic Counting Rules"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-029": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-029"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w13-count-read-mit-rules",
+            "title": "Bijection, product, sum, and generalized product rules",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 11, sections 11.1-11.3",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+            "note": "Count by finding a simpler set with the same size",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w13-count-read-levin-outcomes",
+            "title": "The sum and product principles",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 3.2, The Sum and Product Principles through Combining Principles",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_counting-combine-outcomes.html",
+            "note": "Model independent and disjoint choices explicitly",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w13-count-ex-mit-applications",
+            "title": "Password and graph-counting applications",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Problem Set 9, Problems 2 and 3(d)-(g)",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/634ff37bc1a5139ccdd58dc7494193f9_MIT6_042JF10_assn09.pdf",
+            "note": "Apply product and subset rules to constrained objects",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w13-count-ex-levin-principles",
+            "title": "Sum and multiplicative principle drills",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 3.2, Additional Exercises 1-2",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_counting-combine-outcomes.html#exercises_counting-combine-outcomes",
+            "note": "Explain each count through outcomes and factorization",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w13-count-rec-mit-lecture",
+            "title": "Watch Counting Rules I",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-16-counting-rules-i/",
+            "note": "See bijection and product reasoning developed in lectures",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-029",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w13-pigeonhole-principle",
+      "week": 13,
+      "sub_cpmk": "Sub-CPMK 13",
+      "title": "Pigeonhole Principle",
+      "prerequisites": [
+        "dm1-w11-countability"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Pigeonhole Principle"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-030": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-030"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w13-php-read-mit-principle",
+            "title": "The pigeonhole principle and examples",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 11, section 11.10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+            "note": "Learn the mapping formulation and its standard applications",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w13-php-read-mit-generalized",
+            "title": "Generalized pigeonhole rule",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Recitation 15, Appendix Basic Counting Notions, Rule 2",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/07bf26057bac1ee419e19006909bb9a2_MIT6_042JF10_rec15.pdf",
+            "note": "Extend the basic principle to a guaranteed multiplicity",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w13-php-ex-mit-recitation",
+            "title": "Identify pigeons and pigeonholes",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Recitation 15, Problem 2, Questions 1-3",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/07bf26057bac1ee419e19006909bb9a2_MIT6_042JF10_rec15.pdf",
+            "note": "Justify collisions in birthdays, digit sums, and residues",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w13-php-ex-mit-assignment",
+            "title": "Pigeonhole proofs with number and graph structure",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Problem Set 9, Problem 1(a)-(b)",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/634ff37bc1a5139ccdd58dc7494193f9_MIT6_042JF10_assn09.pdf",
+            "note": "Construct the right partition or degree classes for each claim",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w13-php-rec-mit-feedback",
+            "title": "Compare pigeonhole arguments with worked solutions",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a784497ca2bfa98ecb310214329c9b7e_MIT6_042JF10_rec15_sol.pdf",
+            "note": "Check the choice of pigeons, holes, and assignment map",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-030",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w14-permutations-and-combinations",
+      "week": 14,
+      "sub_cpmk": "Sub-CPMK 13",
+      "title": "Permutations and Combinations",
+      "prerequisites": [
+        "dm1-w10-sequences-and-summations",
+        "dm1-w13-basic-counting-rules"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Permutations and Combinations"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-031": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides and Practice",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-031",
+          "practice:md1-006"
+        ],
+        "supporting_materials": [
+          {
+            "key": "practice:md1-006",
+            "title": "Combinatorics Practice",
+            "kind": "practice"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w14-perm-read-mit-counting",
+            "title": "Permutations, division, subsets, and repetition",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 11, sections 11.3.3-11.6",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+            "note": "Distinguish ordered selections, unordered selections, and repetition",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w14-perm-read-levin-combperm",
+            "title": "Combinations, permutations, and the quotient principle",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 3.4, Counting Sequences through The Quotient Principle",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_counting-combperm.html",
+            "note": "Derive factorial formulas from counting principles",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w14-perm-ex-mit-bookkeeper",
+            "title": "Repeated-letter arrangements and selection counts",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Recitation 15, Problem 1 and Problem 3, Questions 1-3",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/07bf26057bac1ee419e19006909bb9a2_MIT6_042JF10_rec15.pdf",
+            "note": "Use division and bijections to handle repeated objects",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w14-perm-ex-levin-formulas",
+            "title": "Explain permutation and combination formulas",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 3.4, Additional Exercises 1-2",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_counting-combperm.html#exercises_counting-combperm",
+            "note": "Justify formulas through geometric and chip-selection models",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w14-perm-rec-mit-lecture",
+            "title": "Watch Counting Rules II",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-17-counting-rules-ii/",
+            "note": "See ordered and unordered counts introduced through mappings",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-031",
+            "publication_ready": false
+          },
+          {
+            "key": "practice:md1-006",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm1-w15-combinatorial-variants-and-binomial-coefficients",
+      "week": 15,
+      "sub_cpmk": "Sub-CPMK 13",
+      "title": "Permutation and Combination Variants and Binomial Coefficients",
+      "prerequisites": [
+        "dm1-w11-mathematical-induction",
+        "dm1-w13-basic-counting-rules",
+        "dm1-w14-permutations-and-combinations"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Permutation and Combination Variants",
+          "Permutation and Combination Exercises",
+          "Binomial Expressions and Coefficients"
+        ],
+        "slide_numbers_by_key": {
+          "slide:md1-032": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "slide:md1-033": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "slide:md1-034": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        "lab_topic": null,
+        "location_label": "Discrete Mathematics 1 / Slides",
+        "question_codes": [],
+        "provenance": "Sanitized lecture plan and curriculum mapping with local slide inventory, verified page bounds, and current practice metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:md1-032",
+          "slide:md1-033",
+          "slide:md1-034"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "dm1-w15-binom-read-mit-variants",
+            "title": "Division, multisets, and the binomial theorem",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 11, sections 11.4-11.6 and 11.9",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+            "note": "Connect repeated-object counts with binomial identities",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w15-binom-read-levin-multisets",
+            "title": "Counting multisets",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 3.5, Have Some Cookies through Representing Multisets with Bit Strings",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_counting-multisets.html",
+            "note": "Use stars-and-bars models for indistinguishable objects",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w15-binom-read-levin-pascal-proofs",
+            "title": "Patterns and proofs in Pascal's triangle",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 3.6, Patterns in Pascal's Triangle through More Proofs",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_comb-proofs.html",
+            "note": "Interpret binomial coefficients through double counting",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "dm1-w15-binom-ex-mit-combinatorial-proofs",
+            "title": "Double counting and combinatorial identities",
+            "kind": "practice_set",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Recitation 16, Problems 2-4",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/4dd22b09832595a86fd4fcb9388661f1_MIT6_042JF10_rec16.pdf",
+            "note": "Count one set in two ways and prove a binomial identity",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w15-binom-ex-levin-multisets",
+            "title": "Stars-and-bars multiset problems",
+            "kind": "practice_set",
+            "bibliography_id": "levin-dmoi4",
+            "locator": "Section 3.5, Additional Exercises 1-3",
+            "url": "https://discrete.openmathbooks.org/dmoi4/sec_counting-multisets.html#exercises_multisets",
+            "note": "Translate several variants into the same bijection model",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "dm1-w15-binom-rec-mit-feedback",
+            "title": "Review worked combinatorial proofs",
+            "bibliography_id": "mit-6-042j-f10",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/92126efe49394a8564aa0bf70aea3f37_MIT6_042JF10_rec16_sol.pdf",
+            "note": "Compare two-count arguments and identity proofs after practice",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:md1-032",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-033",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:md1-034",
+            "publication_ready": false
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "dm1-w01-propositional-logic",
+      "to": "dm1-w02-propositional-logic-applications",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w01-propositional-logic",
+      "to": "dm1-w02-satisfiability-and-equivalence",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w02-satisfiability-and-equivalence",
+      "to": "dm1-w03-predicates-and-quantifiers",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w02-satisfiability-and-equivalence",
+      "to": "dm1-w03-predicate-equivalence-and-translation",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w03-predicates-and-quantifiers",
+      "to": "dm1-w04-nested-quantifiers",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w03-predicate-equivalence-and-translation",
+      "to": "dm1-w04-nested-quantifiers",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w04-nested-quantifiers",
+      "to": "dm1-w05-rules-of-inference",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w02-satisfiability-and-equivalence",
+      "to": "dm1-w06-direct-and-indirect-proofs",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w05-rules-of-inference",
+      "to": "dm1-w06-direct-and-indirect-proofs",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w04-nested-quantifiers",
+      "to": "dm1-w07-proof-strategies",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w06-direct-and-indirect-proofs",
+      "to": "dm1-w07-proof-strategies",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w03-predicate-equivalence-and-translation",
+      "to": "dm1-w09-sets",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w07-proof-strategies",
+      "to": "dm1-w09-sets",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w07-proof-strategies",
+      "to": "dm1-w10-sets-continued",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w09-sets",
+      "to": "dm1-w10-sets-continued",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w04-nested-quantifiers",
+      "to": "dm1-w10-relations-and-functions",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w09-sets",
+      "to": "dm1-w10-relations-and-functions",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w09-sets",
+      "to": "dm1-w10-sequences-and-summations",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w09-sets",
+      "to": "dm1-w11-countability",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w10-relations-and-functions",
+      "to": "dm1-w11-countability",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w07-proof-strategies",
+      "to": "dm1-w11-mathematical-induction",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w10-sequences-and-summations",
+      "to": "dm1-w11-mathematical-induction",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w10-sequences-and-summations",
+      "to": "dm1-w12-induction-continuation-and-strong-induction",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w11-mathematical-induction",
+      "to": "dm1-w12-induction-continuation-and-strong-induction",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w09-sets",
+      "to": "dm1-w13-basic-counting-rules",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w10-relations-and-functions",
+      "to": "dm1-w13-basic-counting-rules",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w10-sequences-and-summations",
+      "to": "dm1-w13-basic-counting-rules",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w11-countability",
+      "to": "dm1-w13-pigeonhole-principle",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w10-sequences-and-summations",
+      "to": "dm1-w14-permutations-and-combinations",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w13-basic-counting-rules",
+      "to": "dm1-w14-permutations-and-combinations",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w11-mathematical-induction",
+      "to": "dm1-w15-combinatorial-variants-and-binomial-coefficients",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w13-basic-counting-rules",
+      "to": "dm1-w15-combinatorial-variants-and-binomial-coefficients",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "dm1-w14-permutations-and-combinations",
+      "to": "dm1-w15-combinatorial-variants-and-binomial-coefficients",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    }
+  ]
+}

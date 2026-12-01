@@ -1,0 +1,23 @@
+[project]
+name = "grafit"
+version = "0.1.0"
+description = "Curated study navigator for first-year Fasilkom UI courses"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+]
+
+[dependency-groups]
+dev = ["httpx2>=2.16", "jsonschema>=4.0", "pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

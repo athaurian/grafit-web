@@ -1,0 +1,552 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/athaurian/grafit/blob/main/data/courses/course.schema.json",
+  "title": "Grafit course file",
+  "description": "Authoritative definition of a curated course JSON file consumed by grafit_engine and grafit_server.",
+  "type": "object",
+  "required": ["schema_version", "course", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "description": "Version of the course file format."
+    },
+    "course": {
+      "$ref": "#/$defs/course"
+    },
+    "nodes": {
+      "type": "array",
+      "description": "Topic nodes in display order.",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Directed authored learning progression links between topic nodes.",
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    }
+  },
+  "$defs": {
+    "auditStatus": {
+      "type": "string",
+      "enum": ["Not Audited", "Audited"],
+      "description": "Whether a person has reviewed a curated claim."
+    },
+    "availability": {
+      "type": "string",
+      "enum": ["present", "none"],
+      "description": "Whether a topic has curated material in the local archive."
+    },
+    "basis": {
+      "type": "string",
+      "enum": [
+        "team_proposal_illustrative",
+        "scele_schedule",
+        "curriculum_document",
+        "instructor_confirmed"
+      ],
+      "description": "Evidence or editorial basis behind a learning progression edge."
+    },
+    "publicationStatus": {
+      "type": "string",
+      "enum": ["pending_confirmation", "draft", "approved", "published"],
+      "description": "Review state for publishing course metadata. Informational and ignored by the loader."
+    },
+    "dataTier": {
+      "type": "string",
+      "enum": ["development_unverified", "reviewed", "verified", "production"],
+      "description": "Maturity tier of the curated data. Informational and ignored by the loader."
+    },
+    "materialPointer": {
+      "type": "object",
+      "description": "Sanitized course material that is not assigned to a topic.",
+      "required": ["key", "title", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Opaque stable material key."
+        },
+        "title": {
+          "type": "string",
+          "description": "English display title without a source URL or file name."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["slide", "lab", "material", "practice"],
+          "description": "Material category."
+        }
+      }
+    },
+    "bibliographyEntry": {
+      "type": "object",
+      "description": "A course level source cited by Study.",
+      "required": ["id", "kind", "title", "publication_ready"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable bibliography id referenced by Study items."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "book",
+            "open_textbook",
+            "course_notes",
+            "documentation",
+            "video",
+            "website",
+            "tool"
+          ],
+          "description": "Bibliography source category."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "English source title."
+        },
+        "authors": {
+          "type": "array",
+          "description": "Author or creator names.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "edition": {
+          "type": "string",
+          "description": "Edition label."
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100,
+          "description": "Publication year."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher or hosting organization."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Public source URL."
+        },
+        "publication_ready": {
+          "type": "boolean",
+          "description": "Whether Study may publish this entry."
+        }
+      }
+    },
+    "studyItem": {
+      "type": "object",
+      "description": "One published reading pointer.",
+      "required": ["id", "title", "publication_ready"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable study item id."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "English reading title."
+        },
+        "bibliography_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bibliography entry that supplies the citation."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain source label when no bibliography id is used."
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Chapter, section, or page locator."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Public reading URL."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short study note."
+        },
+        "publication_ready": {
+          "type": "boolean",
+          "description": "Whether Study may publish this item."
+        }
+      }
+    },
+    "studyExercise": {
+      "type": "object",
+      "description": "One published exercise set or assessment pointer.",
+      "required": ["id", "title", "kind", "publication_ready"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable study item id."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "English exercise title."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["textbook", "practice_set", "past_exam", "quiz", "lab"],
+          "description": "Exercise category."
+        },
+        "bibliography_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bibliography entry that supplies the citation."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain source label when no bibliography id is used."
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Chapter, section, or exercise locator."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Public exercise URL."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short study note."
+        },
+        "publication_ready": {
+          "type": "boolean",
+          "description": "Whether Study may publish this item."
+        }
+      }
+    },
+    "studyRecommended": {
+      "type": "object",
+      "description": "One published recommended resource.",
+      "required": ["id", "title", "publication_ready"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable study item id."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "English resource title."
+        },
+        "bibliography_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bibliography entry that supplies the citation and URL."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Public resource URL."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short recommendation note."
+        },
+        "publication_ready": {
+          "type": "boolean",
+          "description": "Whether Study may publish this item."
+        }
+      },
+      "anyOf": [
+        {
+          "required": ["bibliography_id"]
+        },
+        {
+          "required": ["url"]
+        }
+      ]
+    },
+    "studyMaterial": {
+      "type": "object",
+      "description": "A published selection from the topic archive material.",
+      "required": ["key", "publication_ready"],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Material key declared by the topic reference."
+        },
+        "publication_ready": {
+          "type": "boolean",
+          "description": "Whether Study may publish this material."
+        }
+      }
+    },
+    "study": {
+      "type": "object",
+      "description": "Published study content for one topic.",
+      "additionalProperties": false,
+      "properties": {
+        "readings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/studyItem"
+          }
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/studyExercise"
+          }
+        },
+        "recommended": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/studyRecommended"
+          }
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/studyMaterial"
+          }
+        }
+      }
+    },
+    "course": {
+      "type": "object",
+      "description": "Course level metadata.",
+      "required": [
+        "id",
+        "code",
+        "name",
+        "term",
+        "reviewed_on",
+        "source_scope_label",
+        "audit_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable course id used as the API path parameter."
+        },
+        "code": {
+          "type": "string",
+          "description": "Curriculum course code."
+        },
+        "name": {
+          "type": "string",
+          "description": "English course name."
+        },
+        "term": {
+          "type": "string",
+          "description": "Teaching term label."
+        },
+        "reviewed_on": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO date of the last metadata review."
+        },
+        "source_scope_label": {
+          "type": "string",
+          "description": "English note describing the source inventory and the review scope."
+        },
+        "audit_status": {
+          "$ref": "#/$defs/auditStatus"
+        },
+        "publication_status": {
+          "$ref": "#/$defs/publicationStatus"
+        },
+        "data_tier": {
+          "$ref": "#/$defs/dataTier"
+        },
+        "unassigned_materials": {
+          "type": "array",
+          "description": "Curated material without a confirmed topic assignment.",
+          "items": {
+            "$ref": "#/$defs/materialPointer"
+          }
+        },
+        "bibliography": {
+          "type": "array",
+          "description": "Course level sources cited by Study.",
+          "items": {
+            "$ref": "#/$defs/bibliographyEntry"
+          }
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "description": "One weekly topic.",
+      "required": ["id", "week", "sub_cpmk", "title", "prerequisites", "reference"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable topic id referenced by edges."
+        },
+        "week": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Teaching week number."
+        },
+        "sub_cpmk": {
+          "type": "string",
+          "description": "Curriculum Sub-CPMK label."
+        },
+        "title": {
+          "type": "string",
+          "description": "English topic title."
+        },
+        "prerequisites": {
+          "type": "array",
+          "description": "Topic ids used as incoming links in the authored learning graph.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference": {
+          "$ref": "#/$defs/reference"
+        },
+        "study": {
+          "$ref": "#/$defs/study"
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "description": "Curated source material for one topic.",
+      "required": [
+        "availability",
+        "audit_status",
+        "slide_file_titles",
+        "slide_numbers_by_key",
+        "question_codes",
+        "provenance",
+        "publication_ready"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "availability": {
+          "$ref": "#/$defs/availability"
+        },
+        "audit_status": {
+          "$ref": "#/$defs/auditStatus",
+          "description": "Recorded review state. The loader does not read this field."
+        },
+        "slide_file_titles": {
+          "type": "array",
+          "description": "Names of the matched slide decks.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "slide_numbers_by_key": {
+          "type": "object",
+          "description": "Matched deck slide indices keyed by stable slide material key.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "lab_topic": {
+          "type": ["string", "null"],
+          "description": "Lab label, or null when no lab is curated."
+        },
+        "location_label": {
+          "type": ["string", "null"],
+          "description": "Human readable source location, or null."
+        },
+        "question_codes": {
+          "type": "array",
+          "description": "Codes of matched past exam questions.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "type": "string",
+          "description": "Short explanation of how the references were found."
+        },
+        "publication_ready": {
+          "type": "boolean",
+          "description": "Whether the references are ready to publish."
+        },
+        "material_keys": {
+          "type": "array",
+          "description": "Opaque stable keys for the curated material pointers.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "supporting_materials": {
+          "type": "array",
+          "description": "Curated material and practice pointers assigned to this topic.",
+          "items": {
+            "$ref": "#/$defs/materialPointer",
+            "properties": {
+              "kind": {
+                "enum": ["material", "practice"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "description": "Directed learning progression from a source topic to a target topic that builds on it.",
+      "required": ["from", "to", "basis", "audit_status"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Source topic id."
+        },
+        "to": {
+          "type": "string",
+          "description": "Target topic id."
+        },
+        "basis": {
+          "$ref": "#/$defs/basis"
+        },
+        "audit_status": {
+          "$ref": "#/$defs/auditStatus"
+        }
+      }
+    }
+  }
+}

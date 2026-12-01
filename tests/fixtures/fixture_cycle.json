@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "course": {
+    "id": "fixture",
+    "code": "TEST",
+    "name": "Fixture",
+    "term": "Test",
+    "reviewed_on": "2026-11-24",
+    "source_scope_label": "Synthetic negative fixture",
+    "audit_status": "Not Audited",
+    "publication_status": "fixture",
+    "data_tier": "test"
+  },
+  "nodes": [
+    {
+      "id": "a",
+      "week": 1,
+      "sub_cpmk": "Sub-CPMK 1",
+      "title": "A",
+      "status": "Missing",
+      "prerequisites": ["b"],
+      "reference": {
+        "availability": "none",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": null,
+        "question_codes": [],
+        "provenance": "synthetic",
+        "publication_ready": false
+      }
+    },
+    {
+      "id": "b",
+      "week": 2,
+      "sub_cpmk": "Sub-CPMK 2",
+      "title": "B",
+      "status": "Missing",
+      "prerequisites": ["a"],
+      "reference": {
+        "availability": "none",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": null,
+        "question_codes": [],
+        "provenance": "synthetic",
+        "publication_ready": false
+      }
+    }
+  ],
+  "edges": [
+    {"from": "a", "to": "b", "basis": "fixture", "audit_status": "Not Audited"},
+    {"from": "b", "to": "a", "basis": "fixture", "audit_status": "Not Audited"}
+  ]
+}

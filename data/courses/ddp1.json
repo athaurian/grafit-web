@@ -1,0 +1,1708 @@
+{
+  "schema_version": "1.0",
+  "course": {
+    "id": "ddp1",
+    "code": "CSGE601020",
+    "name": "Fundamentals of Programming 1",
+    "term": "Odd Semester 2026/2027",
+    "reviewed_on": "2026-11-22",
+    "source_scope_label": "SCELE DDP 1 inventory, DDP1_101 deck metadata, and authored Study sources.",
+    "audit_status": "Not Audited",
+    "publication_status": "pending_confirmation",
+    "data_tier": "development_unverified",
+    "unassigned_materials": [
+      {
+        "key": "slide:226794",
+        "title": "Additional Operator Overloading -AFW",
+        "kind": "slide"
+      }
+    ],
+    "bibliography": [
+      {
+        "id": "think-python-3e",
+        "kind": "open_textbook",
+        "title": "Think Python",
+        "authors": [
+          "Allen B. Downey"
+        ],
+        "edition": "3rd",
+        "year": 2023,
+        "publisher": "Green Tea Press",
+        "url": "https://allendowney.github.io/ThinkPython/",
+        "publication_ready": true
+      },
+      {
+        "id": "python-tutorial",
+        "kind": "documentation",
+        "title": "The Python Tutorial",
+        "authors": [
+          "Python Software Foundation"
+        ],
+        "publisher": "Python Software Foundation",
+        "url": "https://docs.python.org/3/tutorial/",
+        "publication_ready": true
+      },
+      {
+        "id": "python-functional-howto",
+        "kind": "documentation",
+        "title": "Functional Programming HOWTO",
+        "authors": [
+          "A. M. Kuchling"
+        ],
+        "publisher": "Python Software Foundation",
+        "url": "https://docs.python.org/3/howto/functional.html",
+        "publication_ready": true
+      },
+      {
+        "id": "snakify",
+        "kind": "website",
+        "title": "Snakify Python 3 course",
+        "publisher": "Snakify",
+        "url": "https://snakify.org/en/",
+        "publication_ready": true
+      },
+      {
+        "id": "ddp1-mooc",
+        "kind": "video",
+        "title": "DDP 1 MOOC UI video course",
+        "authors": [
+          "Fariz Darari"
+        ],
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/playlist?list=PLvkbIcjwo0qwModeUU2JyUi2RQcI6Nfc-",
+        "publication_ready": true
+      },
+      {
+        "id": "ddp1-classes-practice",
+        "kind": "tool",
+        "title": "DDP 1 Classes and Objects practice",
+        "publisher": "Hugging Face",
+        "url": "https://huggingface.co/spaces/ilma-mannix/latihan-object-classes",
+        "publication_ready": true
+      },
+      {
+        "id": "ddp1-install-guide",
+        "kind": "course_notes",
+        "title": "Python and Visual Studio Code installation guide",
+        "publisher": "DDP 1 teaching team",
+        "publication_ready": false
+      },
+      {
+        "id": "python-setup",
+        "kind": "documentation",
+        "title": "Python Setup and Usage",
+        "authors": [
+          "Python Software Foundation"
+        ],
+        "publisher": "Python Software Foundation",
+        "url": "https://docs.python.org/3/using/index.html",
+        "publication_ready": true
+      },
+      {
+        "id": "python-standard-library",
+        "kind": "documentation",
+        "title": "The Python Standard Library",
+        "authors": [
+          "Python Software Foundation"
+        ],
+        "publisher": "Python Software Foundation",
+        "url": "https://docs.python.org/3/library/index.html",
+        "publication_ready": true
+      },
+      {
+        "id": "py4e",
+        "kind": "open_textbook",
+        "title": "Python for Everybody",
+        "authors": [
+          "Charles R. Severance"
+        ],
+        "publisher": "Python for Everybody",
+        "url": "https://www.py4e.com/",
+        "publication_ready": true
+      },
+      {
+        "id": "runestone-fopp",
+        "kind": "open_textbook",
+        "title": "Foundations of Python Programming",
+        "authors": [
+          "Brad Miller",
+          "Paul Resnick",
+          "Lauren Murphy",
+          "Jeffrey Elkner",
+          "Peter Wentworth",
+          "Allen B. Downey",
+          "Chris Meyers",
+          "Dario Mitchell"
+        ],
+        "year": 2017,
+        "publisher": "Runestone Academy",
+        "url": "https://runestone.academy/ns/books/published/fopp/index.html",
+        "publication_ready": true
+      },
+      {
+        "id": "composing-programs-3e",
+        "kind": "open_textbook",
+        "title": "Composing Programs",
+        "authors": [
+          "John DeNero"
+        ],
+        "edition": "3rd",
+        "publisher": "University of California, Berkeley",
+        "url": "https://www.composingprograms.com/3ed/",
+        "publication_ready": true
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "ddp1-w01-introduction",
+      "week": 1,
+      "sub_cpmk": "Sub-CPMK 1",
+      "title": "Intro. to Programming & Computer Systems",
+      "prerequisites": [],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "01 - Introduction to Programming and Computer System"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 00",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:221212",
+          "lab:222440"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w01-read-think-python-1",
+            "title": "Programming as a way of thinking",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 1",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap01.html"
+          },
+          {
+            "id": "ddp1-w01-read-python-interpreter",
+            "title": "Using the Python interpreter",
+            "bibliography_id": "python-tutorial",
+            "locator": "Chapter 2",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/interpreter.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w01-ex-think-python-1",
+            "title": "Programming and debugging exercises",
+            "kind": "practice_set",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 1, Section 1.9 Exercises",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap01.html#exercises"
+          },
+          {
+            "id": "ddp1-w01-ex-runestone-intro",
+            "title": "Write and test a first program",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 1.12 Chapter Assessment",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/GeneralIntro/Exercises.html"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w01-rec-mooc",
+            "title": "Watch the course overview",
+            "publication_ready": true,
+            "bibliography_id": "ddp1-mooc",
+            "note": "Orient to the course sequence through Fariz Darari's videos."
+          },
+          {
+            "id": "ddp1-w01-rec-install",
+            "title": "Install Python with the official setup guide",
+            "publication_ready": true,
+            "bibliography_id": "python-setup",
+            "url": "https://docs.python.org/3/using/index.html",
+            "note": "Select the setup page for Windows, macOS, or Unix before the first lab."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:221212",
+            "publication_ready": true
+          },
+          {
+            "key": "lab:222440",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w02-variables",
+      "week": 2,
+      "sub_cpmk": "Sub-CPMK 2",
+      "title": "Variables; Data types; Number systems",
+      "prerequisites": [
+        "ddp1-w01-introduction"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "02.1 - Variables and Data Types",
+          "02.2 - Number Systems"
+        ],
+        "slide_numbers_by_key": {
+          "slide:223062": [
+            48
+          ]
+        },
+        "lab_topic": "Lab 01",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:222761",
+          "slide:223062",
+          "lab:223006"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w02-read-think-python-2",
+            "title": "Variables and statements",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 2",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap02.html"
+          },
+          {
+            "id": "ddp1-w02-read-python-numbers",
+            "title": "Numbers",
+            "bibliography_id": "python-tutorial",
+            "locator": "3.1.1",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/introduction.html#numbers"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w02-ex-snakify-1",
+            "title": "Input, print, and numbers",
+            "kind": "practice_set",
+            "bibliography_id": "snakify",
+            "locator": "Lesson 1",
+            "publication_ready": true,
+            "url": "https://snakify.org/en/lessons/print_input_numbers/"
+          },
+          {
+            "id": "ddp1-w02-ex-snakify-2",
+            "title": "Integer and float numbers",
+            "kind": "practice_set",
+            "bibliography_id": "snakify",
+            "locator": "Lesson 2",
+            "publication_ready": true,
+            "url": "https://snakify.org/en/lessons/integer_float_numbers/"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w02-rec-reassignment",
+            "title": "Visualize assignment and reassignment",
+            "publication_ready": true,
+            "bibliography_id": "runestone-fopp",
+            "url": "https://runestone.academy/ns/books/published/fopp/SimplePythonData/Reassignment.html#developing-your-mental-model-of-how-python-evaluates",
+            "note": "Step through reference diagrams to distinguish assignment from equality."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:222761",
+            "publication_ready": true
+          },
+          {
+            "key": "slide:223062",
+            "publication_ready": true
+          },
+          {
+            "key": "lab:223006",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w03-control",
+      "week": 3,
+      "sub_cpmk": "Sub-CPMK 3",
+      "title": "Control Mechanisms: Selection & Repetitions",
+      "prerequisites": [
+        "ddp1-w02-variables"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "03.1 - Conditionals and Selection",
+          "03.2 - Repetition"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 02",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:223063",
+          "slide:223064",
+          "lab:223592"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w03-read-think-python-5",
+            "title": "Conditionals and recursion",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 5",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap05.html"
+          },
+          {
+            "id": "ddp1-w03-read-think-python-7",
+            "title": "Iteration and search",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 7",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap07.html"
+          },
+          {
+            "id": "ddp1-w03-read-python-control",
+            "title": "Control flow tools",
+            "bibliography_id": "python-tutorial",
+            "locator": "4.1 to 4.6",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/controlflow.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w03-ex-snakify-3",
+            "title": "Conditions",
+            "kind": "practice_set",
+            "bibliography_id": "snakify",
+            "locator": "Lesson 3",
+            "publication_ready": true,
+            "url": "https://snakify.org/en/lessons/if_then_else_conditions/"
+          },
+          {
+            "id": "ddp1-w03-ex-snakify-4",
+            "title": "For loop with range",
+            "kind": "practice_set",
+            "bibliography_id": "snakify",
+            "locator": "Lesson 4",
+            "publication_ready": true,
+            "url": "https://snakify.org/en/lessons/for_loop_range/"
+          },
+          {
+            "id": "ddp1-w03-ex-snakify-6",
+            "title": "While loop",
+            "kind": "practice_set",
+            "bibliography_id": "snakify",
+            "locator": "Lesson 6",
+            "publication_ready": true,
+            "url": "https://snakify.org/en/lessons/while_loop/"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w03-rec-loop-visualizer",
+            "title": "Trace the flow of a for loop",
+            "publication_ready": true,
+            "bibliography_id": "runestone-fopp",
+            "url": "https://runestone.academy/ns/books/published/fopp/Iteration/FlowofExecutionoftheforLoop.html",
+            "note": "Use the CodeLens activity to inspect each iteration and loop variable."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:223063",
+            "publication_ready": true
+          },
+          {
+            "key": "slide:223064",
+            "publication_ready": true
+          },
+          {
+            "key": "lab:223592",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w04-strings",
+      "week": 4,
+      "sub_cpmk": "Sub-CPMK 4",
+      "title": "Strings",
+      "prerequisites": [
+        "ddp1-w03-control"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "04.1 - String (Part1)",
+          "04.2 - String (Part 2)"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 03",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:224119",
+          "slide:224120",
+          "lab:223988"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w04-read-think-python-8",
+            "title": "Strings and regular expressions",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 8",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap08.html"
+          },
+          {
+            "id": "ddp1-w04-read-python-strings",
+            "title": "Strings",
+            "bibliography_id": "python-tutorial",
+            "locator": "3.1.2 Strings",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/introduction.html#tut-strings"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w04-ex-snakify-5",
+            "title": "Strings",
+            "kind": "practice_set",
+            "bibliography_id": "snakify",
+            "locator": "Lesson 5",
+            "publication_ready": true,
+            "url": "https://snakify.org/en/lessons/strings_str/"
+          },
+          {
+            "id": "ddp1-w04-ex-think-python-8",
+            "title": "String and regular expression exercises",
+            "kind": "practice_set",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 8, Section 8.12 Exercises",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap08.html#exercises"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w04-rec-split-join",
+            "title": "Practice splitting and joining strings",
+            "publication_ready": true,
+            "bibliography_id": "runestone-fopp",
+            "url": "https://runestone.academy/ns/books/published/fopp/Sequences/SplitandJoin.html",
+            "note": "Use the animated examples to connect delimiters, lists, and separators."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:224119",
+            "publication_ready": true
+          },
+          {
+            "key": "slide:224120",
+            "publication_ready": true
+          },
+          {
+            "key": "lab:223988",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w05-text-files",
+      "week": 5,
+      "sub_cpmk": "Sub-CPMK 5",
+      "title": "Text files & Exceptions",
+      "prerequisites": [
+        "ddp1-w04-strings"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Text Files",
+          "Exception Handling"
+        ],
+        "slide_numbers_by_key": {
+          "slide:224426": [
+            145
+          ],
+          "slide:224428": [
+            191
+          ]
+        },
+        "lab_topic": "Lab 04",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:224426",
+          "slide:224428",
+          "lab:224295"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w05-read-think-python-13",
+            "title": "Files and databases",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 13",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap13.html"
+          },
+          {
+            "id": "ddp1-w05-read-python-files",
+            "title": "Reading and writing files",
+            "bibliography_id": "python-tutorial",
+            "locator": "7.2",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+          },
+          {
+            "id": "ddp1-w05-read-python-errors",
+            "title": "Errors and exceptions",
+            "bibliography_id": "python-tutorial",
+            "locator": "Chapter 8",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/errors.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w05-ex-think-python-13",
+            "title": "File persistence exercises",
+            "kind": "practice_set",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 13, Section 13.10 Exercises",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap13.html#exercises"
+          },
+          {
+            "id": "ddp1-w05-ex-runestone-files",
+            "title": "Read and filter text files",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 10.14 Exercises 1-3",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/Files/Exercises.html#exercises"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w05-rec-context-managers",
+            "title": "Use context managers for file cleanup",
+            "publication_ready": true,
+            "bibliography_id": "runestone-fopp",
+            "url": "https://runestone.academy/ns/books/published/fopp/Files/With.html",
+            "note": "Compare explicit close calls with with blocks for deterministic cleanup."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:224426",
+            "publication_ready": true
+          },
+          {
+            "key": "slide:224428",
+            "publication_ready": true
+          },
+          {
+            "key": "lab:224295",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w06-functions",
+      "week": 6,
+      "sub_cpmk": "Sub-CPMK 6",
+      "title": "Functions & Parameter Passings & Type Hints",
+      "prerequisites": [
+        "ddp1-w02-variables",
+        "ddp1-w03-control"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Function"
+        ],
+        "slide_numbers_by_key": {
+          "slide:224429": [
+            206
+          ]
+        },
+        "lab_topic": "Lab 05",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:224429",
+          "lab:224619"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w06-read-think-python-3",
+            "title": "Functions",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 3",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap03.html"
+          },
+          {
+            "id": "ddp1-w06-read-think-python-6",
+            "title": "Return values",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 6",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap06.html"
+          },
+          {
+            "id": "ddp1-w06-read-python-functions",
+            "title": "Defining functions",
+            "bibliography_id": "python-tutorial",
+            "locator": "4.8 to 4.9",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+          },
+          {
+            "id": "ddp1-w06-read-python-typing",
+            "title": "Support for type hints",
+            "bibliography_id": "python-standard-library",
+            "locator": "typing module introduction",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/library/typing.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w06-ex-snakify-8",
+            "title": "Functions and recursion",
+            "kind": "practice_set",
+            "bibliography_id": "snakify",
+            "locator": "Lesson 8",
+            "publication_ready": true,
+            "url": "https://snakify.org/en/lessons/functions/"
+          },
+          {
+            "id": "ddp1-w06-ex-runestone-functions",
+            "title": "Function definitions, parameters, and returns",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 12.17 Exercises 1-16",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/Functions/Exercises.html#exercises"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w06-rec-function-flow",
+            "title": "Follow nested function calls",
+            "publication_ready": true,
+            "bibliography_id": "runestone-fopp",
+            "url": "https://runestone.academy/ns/books/published/fopp/Functions/FlowofExecutionSummary.html",
+            "note": "Trace call and return order before debugging parameter behavior."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:224429",
+            "publication_ready": true
+          },
+          {
+            "key": "lab:224619",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w07-collections",
+      "week": 7,
+      "sub_cpmk": "Sub-CPMK 7",
+      "title": "Lists, Tuples, Mutability",
+      "prerequisites": [
+        "ddp1-w06-functions"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "List",
+          "Tuples and Mutability"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "SCELE DDP 1 / Slides",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:224430",
+          "slide:224431"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w07-read-think-python-9",
+            "title": "Lists",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 9",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap09.html"
+          },
+          {
+            "id": "ddp1-w07-read-think-python-11",
+            "title": "Tuples",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 11",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap11.html"
+          },
+          {
+            "id": "ddp1-w07-read-python-lists",
+            "title": "Lists and tuples",
+            "bibliography_id": "python-tutorial",
+            "locator": "3.1.3, 5.1, 5.3",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/datastructures.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w07-ex-snakify-7",
+            "title": "Lists",
+            "kind": "practice_set",
+            "bibliography_id": "snakify",
+            "locator": "Lesson 7",
+            "publication_ready": true,
+            "url": "https://snakify.org/en/lessons/lists/"
+          },
+          {
+            "id": "ddp1-w07-ex-think-python-11",
+            "title": "Tuple and immutability exercises",
+            "kind": "practice_set",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 11, Section 11.11 Exercises",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap11.html#exercises"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w07-rec-aliasing",
+            "title": "Inspect aliasing and mutable references",
+            "publication_ready": true,
+            "bibliography_id": "runestone-fopp",
+            "url": "https://runestone.academy/ns/books/published/fopp/TransformingSequences/Aliasing.html",
+            "note": "Use CodeLens to predict when a mutation changes another variable."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:224430",
+            "publication_ready": true
+          },
+          {
+            "key": "slide:224431",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w10-sets-dictionaries",
+      "week": 10,
+      "sub_cpmk": "Sub-CPMK 7",
+      "title": "Sets, Dictionaries, Randomness",
+      "prerequisites": [
+        "ddp1-w07-collections"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Sets, Dictionaries, and Randomness"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 06",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:225558",
+          "lab:225661"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w10-read-think-python-10",
+            "title": "Dictionaries",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 10",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap10.html"
+          },
+          {
+            "id": "ddp1-w10-read-python-sets",
+            "title": "Sets and dictionaries",
+            "bibliography_id": "python-tutorial",
+            "locator": "5.4 to 5.5",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
+          },
+          {
+            "id": "ddp1-w10-read-python-random",
+            "title": "Generate pseudo-random numbers",
+            "bibliography_id": "python-standard-library",
+            "locator": "random module, functions for integers and sequences",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/library/random.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w10-ex-snakify-10",
+            "title": "Sets",
+            "kind": "practice_set",
+            "bibliography_id": "snakify",
+            "locator": "Lesson 10",
+            "publication_ready": true,
+            "url": "https://snakify.org/en/lessons/sets/"
+          },
+          {
+            "id": "ddp1-w10-ex-snakify-11",
+            "title": "Dictionaries",
+            "kind": "practice_set",
+            "bibliography_id": "snakify",
+            "locator": "Lesson 11",
+            "publication_ready": true,
+            "url": "https://snakify.org/en/lessons/dictionaries_dicts/"
+          },
+          {
+            "id": "ddp1-w10-ex-runestone-random",
+            "title": "Generate random values with a module",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 4.5 Exercises 1-2",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/PythonModules/Exercises.html#exercises"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w10-rec-dictionary-accumulation",
+            "title": "Inspect dictionary accumulation",
+            "publication_ready": true,
+            "bibliography_id": "runestone-fopp",
+            "url": "https://runestone.academy/ns/books/published/fopp/Dictionaries/AccumulatingResultsFromaDictionary.html",
+            "note": "Trace how repeated updates build counts and weighted totals."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:225558",
+            "publication_ready": true
+          },
+          {
+            "key": "lab:225661",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w11-recursion",
+      "week": 11,
+      "sub_cpmk": "Sub-CPMK 8",
+      "title": "Recursions",
+      "prerequisites": [
+        "ddp1-w06-functions"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Recursion_AFW"
+        ],
+        "slide_numbers_by_key": {
+          "slide:225778": [
+            291
+          ]
+        },
+        "lab_topic": "Lab 07",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:225778",
+          "lab:226542"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w11-read-think-python-5",
+            "title": "Recursion and stack diagrams",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 5, Sections 5.8 to 5.9",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap05.html#recursion"
+          },
+          {
+            "id": "ddp1-w11-read-composing-recursion",
+            "title": "Recursive functions and base cases",
+            "bibliography_id": "composing-programs-3e",
+            "locator": "Chapter 1.7 Recursive Functions",
+            "publication_ready": true,
+            "url": "https://www.composingprograms.com/3ed/recursive-functions"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w11-ex-snakify-8",
+            "title": "Recursion and stack diagram exercises",
+            "kind": "practice_set",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 5, Section 5.14 Exercises",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap05.html#exercises"
+          },
+          {
+            "id": "ddp1-w11-ex-think-python-6",
+            "title": "Recursive return value exercises",
+            "kind": "practice_set",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 6, Section 6.12 Exercises",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap06.html#exercises"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w11-rec-recursion-diagrams",
+            "title": "Visualize recursive call frames",
+            "publication_ready": true,
+            "bibliography_id": "composing-programs-3e",
+            "url": "https://www.composingprograms.com/3ed/recursive-functions#the-anatomy-of-recursive-functions",
+            "note": "Step through environment diagrams to connect base cases with return values."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:225778",
+            "publication_ready": true
+          },
+          {
+            "key": "lab:226542",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w12-oop-classes",
+      "week": 12,
+      "sub_cpmk": "Sub-CPMK 9",
+      "title": "Intro to OO; classes; namespaces",
+      "prerequisites": [
+        "ddp1-w10-sets-dictionaries"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Intro to OOP (Classes & Objects)",
+          "Additional Classes & Objects -AFW"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 08",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:226273",
+          "slide:226327",
+          "lab:227314"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w12-read-think-python-14",
+            "title": "Classes and functions",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 14",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap14.html"
+          },
+          {
+            "id": "ddp1-w12-read-think-python-15",
+            "title": "Classes and methods",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 15",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap15.html"
+          },
+          {
+            "id": "ddp1-w12-read-think-python-16",
+            "title": "Classes and objects",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 16",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap16.html"
+          },
+          {
+            "id": "ddp1-w12-read-python-classes",
+            "title": "Classes",
+            "bibliography_id": "python-tutorial",
+            "locator": "9.1 to 9.7",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/classes.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w12-ex-classes-practice",
+            "title": "Classes and objects practice",
+            "kind": "practice_set",
+            "bibliography_id": "ddp1-classes-practice",
+            "locator": "Interactive space",
+            "publication_ready": true
+          },
+          {
+            "id": "ddp1-w12-ex-runestone-classes",
+            "title": "Extend and test a Point class",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 20.17 Exercises 2-3",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/Classes/Exercises.html#exercises"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w12-rec-mooc",
+            "title": "Review the OOP video lessons",
+            "publication_ready": true,
+            "bibliography_id": "ddp1-mooc",
+            "note": "Reinforce class and object terminology through instructor demonstrations."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:226273",
+            "publication_ready": true
+          },
+          {
+            "key": "slide:226327",
+            "publication_ready": true
+          },
+          {
+            "key": "lab:227314",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w13-oop-design",
+      "week": 13,
+      "sub_cpmk": "Sub-CPMK 10",
+      "title": "Design of Classes; Modules; GUI*",
+      "prerequisites": [
+        "ddp1-w12-oop-classes"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Additional OOP",
+          "GUI",
+          "Additional GUI -AFW"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 09",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:226795",
+          "slide:226796",
+          "slide:226797",
+          "lab:227596"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w13-read-think-python-16",
+            "title": "Implementing classes and objects",
+            "bibliography_id": "composing-programs-3e",
+            "locator": "Chapter 2.6 Implementing Classes and Objects",
+            "publication_ready": true,
+            "url": "https://www.composingprograms.com/3ed/implementing-classes-and-objects"
+          },
+          {
+            "id": "ddp1-w13-read-think-python-18",
+            "title": "Python extras",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 18",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap18.html"
+          },
+          {
+            "id": "ddp1-w13-read-python-modules",
+            "title": "Modules",
+            "bibliography_id": "python-tutorial",
+            "locator": "Chapter 6",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/modules.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w13-ex-think-python-16",
+            "title": "Design class and object relationships",
+            "kind": "practice_set",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 16, Section 16.10 Exercises",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap16.html#exercises"
+          },
+          {
+            "id": "ddp1-w13-ex-runestone-modules",
+            "title": "Practice importing and using a module",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 4.5 Exercises 1-2",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/PythonModules/Exercises.html#exercises"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w13-rec-dataclasses",
+            "title": "Prototype class state with dataclasses",
+            "publication_ready": true,
+            "bibliography_id": "python-standard-library",
+            "url": "https://docs.python.org/3/library/dataclasses.html",
+            "note": "Compare generated methods with hand-written classes before adding GUI code."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:226795",
+            "publication_ready": true
+          },
+          {
+            "key": "slide:226796",
+            "publication_ready": true
+          },
+          {
+            "key": "slide:226797",
+            "publication_ready": true
+          },
+          {
+            "key": "lab:227596",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w14-inheritance",
+      "week": 14,
+      "sub_cpmk": "Sub-CPMK 10",
+      "title": "Inheritance, Duck Typing, Polymorphisms",
+      "prerequisites": [
+        "ddp1-w13-oop-design"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Additional Inheritance -AFW",
+          "OOP (Inheritance & Polymorphism)"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "SCELE DDP 1 / Slides",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:226790",
+          "slide:226793"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w14-read-think-python-17",
+            "title": "Inheritance",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 17",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap17.html"
+          },
+          {
+            "id": "ddp1-w14-read-python-inheritance",
+            "title": "Inheritance",
+            "bibliography_id": "python-tutorial",
+            "locator": "9.5",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/classes.html#inheritance"
+          },
+          {
+            "id": "ddp1-w14-read-composing-interfaces",
+            "title": "Object interfaces and inheritance",
+            "bibliography_id": "composing-programs-3e",
+            "locator": "Chapter 2.5 Object-Oriented Programming, Interfaces",
+            "publication_ready": true,
+            "url": "https://www.composingprograms.com/3ed/object-oriented-programming"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w14-ex-think-python-17",
+            "title": "Inheritance exercises",
+            "kind": "practice_set",
+            "bibliography_id": "think-python-3e",
+            "locator": "Chapter 17, Section 17.12 Exercises",
+            "publication_ready": true,
+            "url": "https://allendowney.github.io/ThinkPython/chap17.html#exercises"
+          },
+          {
+            "id": "ddp1-w14-ex-runestone-inheritance",
+            "title": "Extend a parent class in a pet simulation",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 22.7 Exercises 1-5",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/Inheritance/Exercises.html#exercises"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w14-rec-object-interfaces",
+            "title": "Compare inheritance with object interfaces",
+            "publication_ready": true,
+            "bibliography_id": "composing-programs-3e",
+            "url": "https://www.composingprograms.com/3ed/object-oriented-programming",
+            "note": "Study attribute-based interfaces to connect duck typing with subclass design."
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:226790",
+            "publication_ready": true
+          },
+          {
+            "key": "slide:226793",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w15-advanced",
+      "week": 15,
+      "sub_cpmk": "Sub-CPMK 12",
+      "title": "Binary Files; More on exceptions",
+      "prerequisites": [
+        "ddp1-w05-text-files"
+      ],
+      "reference": {
+        "availability": "none",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": null,
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w15-read-python-files",
+            "title": "Interpret bytes as packed binary data",
+            "bibliography_id": "python-standard-library",
+            "locator": "struct module, Format Strings",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/library/struct.html"
+          },
+          {
+            "id": "ddp1-w15-read-python-errors",
+            "title": "Raising exceptions",
+            "bibliography_id": "python-tutorial",
+            "locator": "8.4 Raising Exceptions",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/errors.html#raising-exceptions"
+          },
+          {
+            "id": "ddp1-w15-read-pathlib-bytes",
+            "title": "Read and write bytes with pathlib",
+            "bibliography_id": "python-standard-library",
+            "locator": "Path.read_bytes and Path.write_bytes",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.read_bytes"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w15-ex-py4e-files",
+            "title": "File reading and exception handling exercises",
+            "kind": "practice_set",
+            "bibliography_id": "py4e",
+            "locator": "Chapter 7 Files, Exercises 1-3",
+            "publication_ready": true,
+            "url": "https://www.py4e.com/html3/07-files"
+          },
+          {
+            "id": "ddp1-w15-ex-runestone-exceptions",
+            "title": "Add try and except to buggy loops",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 19.5 Exercises 1-2",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/Exceptions/Exercises.html#exercises"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w15-rec-contextlib",
+            "title": "Manage resources with contextlib",
+            "publication_ready": true,
+            "bibliography_id": "python-standard-library",
+            "url": "https://docs.python.org/3/library/contextlib.html#contextlib.AbstractContextManager",
+            "note": "Extend with-block cleanup patterns beyond binary file handling."
+          }
+        ],
+        "materials": []
+      }
+    },
+    {
+      "id": "ddp1-w15-functional",
+      "week": 15,
+      "sub_cpmk": "Sub-CPMK 13",
+      "title": "Lambda; iterator; generator; decorator",
+      "prerequisites": [
+        "ddp1-w06-functions",
+        "ddp1-w07-collections"
+      ],
+      "reference": {
+        "availability": "none",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": null,
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w15-read-python-iterators",
+            "title": "Iterators and generators",
+            "bibliography_id": "python-tutorial",
+            "locator": "9.8 to 9.10",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/classes.html#iterators"
+          },
+          {
+            "id": "ddp1-w15-read-python-functional",
+            "title": "Functional programming",
+            "bibliography_id": "python-functional-howto",
+            "locator": "Functional Programming HOWTO",
+            "publication_ready": true
+          },
+          {
+            "id": "ddp1-w15-read-runestone-lambda",
+            "title": "Anonymous functions with lambda expressions",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 15.3 Anonymous functions",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/AdvancedFunctions/Anonymousfunctionswithlambdaexpressions.html"
+          },
+          {
+            "id": "ddp1-w15-read-runestone-decorators",
+            "title": "Function wrapping and decorators",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 15.6 Function Wrapping and Decorators",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/AdvancedFunctions/FunctionWrappingAndDecorators.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w15-ex-runestone-map-filter",
+            "title": "Map, filter, and comprehension practice",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 23.6 Exercises 1-16",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/AdvancedAccumulation/Exercises.html#exercises"
+          },
+          {
+            "id": "ddp1-w15-ex-runestone-decorators",
+            "title": "Function wrapping and decorator coding examples",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 15.6 compose, addLogging, and @addLogging activities",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/AdvancedFunctions/FunctionWrappingAndDecorators.html#function-wrapping-and-decorators"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w15-rec-higher-order",
+            "title": "Trace higher-order function evaluation",
+            "publication_ready": true,
+            "bibliography_id": "composing-programs-3e",
+            "url": "https://www.composingprograms.com/3ed/higher-order-functions#function-decorators",
+            "note": "Use environment diagrams to connect lambdas, closures, and decorators."
+          }
+        ],
+        "materials": []
+      }
+    },
+    {
+      "id": "ddp1-w16-advanced-topics",
+      "week": 16,
+      "sub_cpmk": "Sub-CPMK 13",
+      "title": "Advanced Topics",
+      "prerequisites": [
+        "ddp1-w15-advanced",
+        "ddp1-w15-functional"
+      ],
+      "reference": {
+        "availability": "none",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": null,
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w16-read-python-stdlib",
+            "title": "Brief tour of the standard library",
+            "bibliography_id": "python-tutorial",
+            "locator": "Chapter 10",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/stdlib.html"
+          },
+          {
+            "id": "ddp1-w16-read-python-venv",
+            "title": "Virtual environments and packages",
+            "bibliography_id": "python-tutorial",
+            "locator": "Chapter 12",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/tutorial/venv.html"
+          },
+          {
+            "id": "ddp1-w16-read-python-json",
+            "title": "JSON encoder and decoder",
+            "bibliography_id": "python-standard-library",
+            "locator": "json module",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/library/json.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w16-ex-runestone-nested-data",
+            "title": "Process nested lists and dictionaries",
+            "kind": "practice_set",
+            "bibliography_id": "runestone-fopp",
+            "locator": "Section 17.8 Exercises 8-11",
+            "publication_ready": true,
+            "url": "https://runestone.academy/ns/books/published/fopp/NestedData/Exercises.html#exercises"
+          },
+          {
+            "id": "ddp1-w16-ex-py4e-network",
+            "title": "Retrieve and parse public web data",
+            "kind": "practice_set",
+            "bibliography_id": "py4e",
+            "locator": "Chapter 12 Networked Programs, Exercises 1-5",
+            "publication_ready": true,
+            "url": "https://www.py4e.com/html3/12-network"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w16-rec-module-index",
+            "title": "Choose a standard library module for a project",
+            "publication_ready": true,
+            "bibliography_id": "python-standard-library",
+            "url": "https://docs.python.org/3/py-modindex.html",
+            "note": "Use the module index to map a project task to an official library module."
+          }
+        ],
+        "materials": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "ddp1-w02-variables",
+      "to": "ddp1-w06-functions",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w03-control",
+      "to": "ddp1-w06-functions",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w06-functions",
+      "to": "ddp1-w11-recursion",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w07-collections",
+      "to": "ddp1-w10-sets-dictionaries",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w01-introduction",
+      "to": "ddp1-w02-variables",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w02-variables",
+      "to": "ddp1-w03-control",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w03-control",
+      "to": "ddp1-w04-strings",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w04-strings",
+      "to": "ddp1-w05-text-files",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w06-functions",
+      "to": "ddp1-w07-collections",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w10-sets-dictionaries",
+      "to": "ddp1-w12-oop-classes",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w12-oop-classes",
+      "to": "ddp1-w13-oop-design",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w13-oop-design",
+      "to": "ddp1-w14-inheritance",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w05-text-files",
+      "to": "ddp1-w15-advanced",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w06-functions",
+      "to": "ddp1-w15-functional",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w07-collections",
+      "to": "ddp1-w15-functional",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w15-advanced",
+      "to": "ddp1-w16-advanced-topics",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w15-functional",
+      "to": "ddp1-w16-advanced-topics",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    }
+  ]
+}

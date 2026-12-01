@@ -1,0 +1,1665 @@
+{
+  "schema_version": "1.0",
+  "course": {
+    "id": "psd",
+    "code": "CSCM601150",
+    "name": "Introduction to Digital Systems",
+    "term": "Odd Semester 2026/2027",
+    "reviewed_on": "2026-11-27",
+    "source_scope_label": "Local 2026/2027 syllabus, inventories, and session decks combined with legacy 2022/2023 chapter decks and mixed-term activity metadata.",
+    "audit_status": "Not Audited",
+    "publication_status": "pending_confirmation",
+    "data_tier": "development_unverified",
+    "unassigned_materials": [],
+    "bibliography": [
+      {
+        "id": "psd-mit-6-004-s17",
+        "kind": "course_notes",
+        "title": "MIT 6.004 Computation Structures, Spring 2017",
+        "authors": [
+          "Chris Terman"
+        ],
+        "year": 2017,
+        "publisher": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+        "publication_ready": true
+      },
+      {
+        "id": "psd-mit-6-004-s09",
+        "kind": "course_notes",
+        "title": "MIT 6.004 Computation Structures, Spring 2009",
+        "authors": [
+          "Steve Ward"
+        ],
+        "year": 2009,
+        "publisher": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/",
+        "publication_ready": true
+      },
+      {
+        "id": "psd-kuphaldt-digital-circuits",
+        "kind": "open_textbook",
+        "title": "Lessons in Electric Circuits, Volume IV: Digital",
+        "authors": [
+          "Tony R. Kuphaldt"
+        ],
+        "year": 2023,
+        "publisher": "ibiblio",
+        "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/",
+        "publication_ready": true
+      },
+      {
+        "id": "psd-mit-18-335j-s19",
+        "kind": "course_notes",
+        "title": "MIT 18.335J Introduction to Numerical Methods, Spring 2019",
+        "authors": [
+          "Per-Olof Persson",
+          "Steven G. Johnson"
+        ],
+        "year": 2019,
+        "publisher": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/",
+        "publication_ready": true
+      },
+      {
+        "id": "psd-mit-6-s096-iap14",
+        "kind": "course_notes",
+        "title": "MIT 6.S096 Effective Programming in C and C++, January IAP 2014",
+        "authors": [
+          "Andre Kessler"
+        ],
+        "year": 2014,
+        "publisher": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/",
+        "publication_ready": true
+      },
+      {
+        "id": "psd-logisim-evolution",
+        "kind": "tool",
+        "title": "Logisim-evolution digital logic designer and simulator",
+        "authors": [
+          "Logisim-evolution developers"
+        ],
+        "publisher": "Logisim-evolution",
+        "url": "https://github.com/logisim-evolution/logisim-evolution#features",
+        "publication_ready": true
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "psd-w01-digital-systems-and-information",
+      "week": 1,
+      "sub_cpmk": "Sub-CPMK 1 and 2",
+      "title": "Digital Systems, Information, and Number Systems",
+      "prerequisites": [],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Introduction to Digital Systems",
+          "Digital Systems and Information",
+          "Digital Systems Introduction",
+          "Binary Arithmetic"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Introduction to Digital Systems / Slides",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:216105",
+          "slide:216106",
+          "slide:psd-session-01",
+          "slide:psd-session-02"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w01-read-information",
+            "title": "Information and uncertainty",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 1, section 1, What is Information?",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c1/c1s1/#1",
+            "note": "Connect bits to the uncertainty resolved by a message",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w01-read-binary-place-value",
+            "title": "Binary place value and bit capacity",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 1, \"Decimal versus binary numeration\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_1.html#xtocid91422",
+            "note": "Practice weighted binary values and the range of an N-bit word",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w01-read-octal-hex",
+            "title": "Octal and hexadecimal notation",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 1, \"Octal and hexadecimal numeration\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_1.html#xtocid91423",
+            "note": "Use bit grouping to move between binary and compact notation",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w01-ex-twos-complement-conversion",
+            "title": "Two's complement and hexadecimal conversion",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Basics of Information Worksheet, Problem 2, parts A through C",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/79ff7fa28d6aec43d3b75fb24f278463_information_worksheet.pdf",
+            "note": "Convert signed decimal values and decode hexadecimal bit patterns",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w01-ex-information-content",
+            "title": "Measuring information content",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Problems for quiz 1, Problem 1, parts A through D",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/8ef531797e54260f68c2a430932d1630_MIT6_004s09_tutor01.pdf",
+            "note": "Compute information gained from partial clues about binary values",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w01-rec-fixed-length-encodings",
+            "title": "Fixed-length Encodings video",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c1/c1s2/c1s2v5/",
+            "note": "Get a visual explanation of code width and random access",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:216105",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:216106",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:psd-session-01",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:psd-session-02",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w02-floating-point-numbers",
+      "week": 2,
+      "sub_cpmk": "Sub-CPMK 2",
+      "title": "Floating-Point Numbers",
+      "prerequisites": [
+        "psd-w01-digital-systems-and-information"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Floating-Point Representation",
+          "Floating-Point Arithmetic"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Introduction to Digital Systems / Slides and Materials",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:psd-session-03",
+          "slide:psd-session-04",
+          "material:216126"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:216126",
+            "title": "Floating-Point Numbers",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w02-read-c-float-layout",
+            "title": "Binary32 layout in C",
+            "bibliography_id": "psd-mit-6-s096-iap14",
+            "locator": "Lecture 2, Floating Point section, PDF pages 11 through 14",
+            "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/3f8f2bc5d4ee804b3bce651a210a940f_MIT6_S096IAP14_Lecture2.pdf",
+            "note": "Relate sign, exponent, and mantissa fields to a 32-bit object",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w02-read-ieee-formats",
+            "title": "Floating-point formats and IEEE single precision",
+            "bibliography_id": "psd-mit-18-335j-s19",
+            "locator": "Lecture 2, slides 2 through 9",
+            "url": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/2f313023ae3404bc217a81a31b227170_MIT18_335JS19_lec2.pdf",
+            "note": "Compare relative precision, exponent range, and special values",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w02-ex-binary32-program",
+            "title": "Binary32 representation program",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-s096-iap14",
+            "locator": "Assignment 1, Problem 1, input and output format",
+            "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/2512aaef17906bb47312b58fc84c19fb_MIT6_S096IAP14_ass1_p1.pdf",
+            "note": "Encode sample values and account for the denormal footnote",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w02-ex-ieee-bit-patterns",
+            "title": "IEEE single-precision encoding drills",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-18-335j-s19",
+            "locator": "Lecture 2, slides 6 through 8, worked bit-pattern examples",
+            "url": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/2f313023ae3404bc217a81a31b227170_MIT18_335JS19_lec2.pdf",
+            "note": "Decode each pattern before checking the quantity printed below it",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w02-rec-float-solution",
+            "title": "Sample solution to the binary32 assignment",
+            "bibliography_id": "psd-mit-6-s096-iap14",
+            "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/pages/assignments/sample-solution-to-assignment-1-problem-1/",
+            "note": "Compare bit extraction and special-value handling after attempting the task",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w02-rec-float-myths",
+            "title": "Some myths about floating-point arithmetic",
+            "bibliography_id": "psd-mit-18-335j-s19",
+            "url": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/881299033165275f3b15ae8b172e6de8_MIT18_335JS19_lec2_supp.pdf",
+            "note": "Extend beyond representation to overflow, cancellation, and rounding myths",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:psd-session-03",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:psd-session-04",
+            "publication_ready": false
+          },
+          {
+            "key": "material:216126",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w03-binary-logic-and-optimization",
+      "week": 3,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Binary Logic, Boolean Algebra, and Circuit Optimization",
+      "prerequisites": [
+        "psd-w01-digital-systems-and-information",
+        "psd-w02-floating-point-numbers"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Combinational Logic Circuits",
+          "Binary Logic and Boolean Algebra",
+          "Boolean Standard Forms and Optimization"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 01",
+        "location_label": "Introduction to Digital Systems / Slides and Labs",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:216151",
+          "slide:psd-session-05",
+          "slide:psd-session-06",
+          "lab:216175"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w03-read-boolean-algebra",
+            "title": "Boolean arithmetic, identities, and simplification",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 7, Boolean arithmetic through Circuit simplification examples",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_7.html#xtocid91961",
+            "note": "Separate Boolean operations from ordinary integer arithmetic",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w03-read-logic-simplification",
+            "title": "Universal gates and logic simplification",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 4, sections 7 through 12",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/#7",
+            "note": "Use NAND, NOR, and DeMorgan's law to reduce gate-level designs",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w03-ex-boolean-equations",
+            "title": "Gates and Boolean equations",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Problems for quiz 1, Problem 2, parts A through F",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/1c5bd09b163f46ce16b929a3413c4892_MIT6_004s09_tutor04.pdf",
+            "note": "Translate circuits, equations, and truth tables in both directions",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w03-ex-circuit-analysis",
+            "title": "Mysterious Circuit X analysis",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Problems for quiz 1, Problem 6, parts A through C",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/1c5bd09b163f46ce16b929a3413c4892_MIT6_004s09_tutor04.pdf",
+            "note": "Recover a gate circuit's function and analyze its timing",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w03-rec-inverting-logic",
+            "title": "Inverting Logic video",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v3/",
+            "note": "Watch bubble cancellation and DeMorgan transformations in circuit form",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:216151",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:psd-session-05",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:psd-session-06",
+            "publication_ready": false
+          },
+          {
+            "key": "lab:216175",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w04-karnaugh-maps-and-additional-gates",
+      "week": 4,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Karnaugh Maps and Additional Logic Gates",
+      "prerequisites": [
+        "psd-w03-binary-logic-and-optimization"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Karnaugh Map Manipulation",
+          "Karnaugh Map Review"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 02",
+        "location_label": "Introduction to Digital Systems / Slides and Labs",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:psd-session-07",
+          "slide:psd-session-08",
+          "lab:216186"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w04-read-kmaps",
+            "title": "Karnaugh maps, implicants, and leniency",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 4, sections 15 through 20",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/#15",
+            "note": "Use Gray-code adjacency and prime implicants to minimize SOP logic",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w04-read-kmap-practice",
+            "title": "Karnaugh-map simplification and don't-cares",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 8, \"Logic simplification with Karnaugh maps\" and \"Don't care cells in the Karnaugh map\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_8.html#xtocid92055",
+            "note": "Work wraparound groups and use unspecified inputs deliberately",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w04-ex-kmap-worksheet",
+            "title": "Minimal SOP and lenient K-map implementations",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Combinational Logic Worksheet, Problems 1 and 3",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/a6ebd5243315913900601c535cdb7a52_combinational_worksheet.pdf",
+            "note": "Minimize functions and decide whether redundant terms remove glitches",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w04-ex-kmap-tutorial",
+            "title": "Karnaugh-map and don't-care tutorial",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Synthesis of combinational logic, Problems 2 and 3",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/3c15245967fff4902e594f0fdf4e8dff_MIT6004s09tutor05.pdf",
+            "note": "Find prime implicants and minimize maps that contain X entries",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w04-rec-kmap-video",
+            "title": "Karnaugh Maps video",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v5/",
+            "note": "Follow a guided map construction before solving the worksheets",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:psd-session-07",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:psd-session-08",
+            "publication_ready": false
+          },
+          {
+            "key": "lab:216186",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w05-combinational-design-and-decoders",
+      "week": 5,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Combinational Circuit Design and Decoders",
+      "prerequisites": [
+        "psd-w03-binary-logic-and-optimization",
+        "psd-w04-karnaugh-maps-and-additional-gates"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Combinational Circuit Design",
+          "Combinational Functional Blocks",
+          "Decoders, Encoders, and Multiplexers"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 03",
+        "location_label": "Introduction to Digital Systems / Slides and Labs",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:216192",
+          "slide:psd-session-09",
+          "slide:psd-session-10",
+          "lab:216200"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w05-read-design-approach",
+            "title": "From functional specification to circuit",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 4, sections 1 through 4",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/#1",
+            "note": "Turn truth tables into SOP equations and gate-level implementations",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w05-read-decoders",
+            "title": "Line decoders",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 9, \"Decoder\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_9.html#xtocid92143",
+            "note": "Relate n select inputs to one active output among 2^n lines",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w05-read-hierarchical-design",
+            "title": "Hierarchical combinational design",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 9, \"Using multiple combinational circuits\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_9.html#xtocid92147",
+            "note": "Compose decoders, encoders, and multiplexers into a larger system",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w05-ex-design-from-spec",
+            "title": "Combinational design from a specification",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Combinational Logic Worksheet, Problems 7 and 8",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/a6ebd5243315913900601c535cdb7a52_combinational_worksheet.pdf",
+            "note": "Derive equations, universality, and truth tables for complete circuits",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w05-ex-rom-decoder",
+            "title": "ROM implementation of a three-input function",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Synthesis of combinational logic, Problem 8, parts A and B",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/3c15245967fff4902e594f0fdf4e8dff_MIT6004s09tutor05.pdf",
+            "note": "Use an address decoder and memory array to implement a truth table",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w05-rec-logisim-decoder",
+            "title": "Logisim-evolution for decoder construction",
+            "bibliography_id": "psd-logisim-evolution",
+            "url": "https://github.com/logisim-evolution/logisim-evolution#getting-started-no-experience-needed",
+            "note": "Build a decoder and exhaustively test every input combination",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:216192",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:psd-session-09",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:psd-session-10",
+            "publication_ready": false
+          },
+          {
+            "key": "lab:216200",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w06-encoding-selection-and-arithmetic",
+      "week": 6,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Encoding, Multiplexers, and Binary Arithmetic",
+      "prerequisites": [
+        "psd-w01-digital-systems-and-information",
+        "psd-w03-binary-logic-and-optimization",
+        "psd-w05-combinational-design-and-decoders"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Signed Binary Numbers",
+          "Binary Adders and Subtractors"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 04",
+        "location_label": "Introduction to Digital Systems / Slides and Labs",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:psd-session-11",
+          "slide:psd-session-12",
+          "lab:216214"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w06-read-encoders",
+            "title": "Encoders and undefined inputs",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 9, \"Encoder\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_9.html#xtocid92144",
+            "note": "Choose a code and an explicit policy for invalid input combinations",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w06-read-multiplexers",
+            "title": "Multiplexer structure",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 9, \"Multiplexers\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_9.html#xtocid92146",
+            "note": "Connect select inputs and data inputs to a one-output truth table",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w06-read-mux-synthesis",
+            "title": "Systematic MUX implementation",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 4, sections 21 and 22",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/#21",
+            "note": "Recognize a MUX inside a minimized Boolean function",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w06-read-signed-arithmetic",
+            "title": "Negative binary numbers and subtraction",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 2, \"Negative binary numbers\" and \"Subtraction\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_2.html#xtocid91512",
+            "note": "Use two's complement to turn subtraction into binary addition",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w06-ex-priority-encoder",
+            "title": "Priority encoder design",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Problems for quiz 1, Problem 3, parts A and B",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/1c5bd09b163f46ce16b929a3413c4892_MIT6_004s09_tutor04.pdf",
+            "note": "Define priority behavior and realize it as a sum of products",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w06-ex-mux-function",
+            "title": "Implement a function with one MUX",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Synthesis of combinational logic, Problem 1, parts A through D",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/3c15245967fff4902e594f0fdf4e8dff_MIT6004s09tutor05.pdf",
+            "note": "Compare SOP, NAND, MUX, and complemented-function implementations",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w06-ex-signed-hex",
+            "title": "Signed hexadecimal arithmetic",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Basics of Information Worksheet, Problem 2, parts E through K",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/79ff7fa28d6aec43d3b75fb24f278463_information_worksheet.pdf",
+            "note": "Track sign, range, overflow, and discarded carry bits",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w06-rec-mux-video",
+            "title": "Multiplexers video",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v6/",
+            "note": "See how a MUX realizes a truth table one selected row at a time",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:psd-session-11",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:psd-session-12",
+            "publication_ready": false
+          },
+          {
+            "key": "lab:216214",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w07-arithmetic-functions-and-review",
+      "week": 7,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Binary Adders, Subtractors, and Arithmetic Functions",
+      "prerequisites": [
+        "psd-w03-binary-logic-and-optimization",
+        "psd-w05-combinational-design-and-decoders",
+        "psd-w06-encoding-selection-and-arithmetic"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Adder-Subtractor and Hierarchical Design",
+          "Combinational Logic Review"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Introduction to Digital Systems / Slides",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:psd-session-13",
+          "slide:psd-session-14"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w07-read-adders",
+            "title": "Half-adders and full-adders",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 9, \"A Half-Adder\" and \"A Full-Adder\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_9.html#xtocid92141",
+            "note": "Build multi-bit addition from sum and carry truth tables",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w07-read-fast-adders",
+            "title": "Carry-select and carry-lookahead adders",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 8, sections 8 through 15",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/#8",
+            "note": "Compare ripple delay with logarithmic carry-generation structures",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w07-read-alu-lut",
+            "title": "Look-up tables and arithmetic logic units",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 16, \"Look-up tables\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_16.html#xtocid92791",
+            "note": "See how memory can implement arithmetic and function selection",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w07-ex-adder-lab",
+            "title": "Four-bit ripple-carry adder lab",
+            "kind": "lab",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Lab 2, mission statement and design tasks 1, 4, and 5",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/1dcbb09e592e1dabbacea66b18ebb842_MIT6_004s09_lab02.pdf",
+            "note": "Complete the paper gate-level design. Legacy JSim checkoff is optional",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w07-ex-full-subtractor",
+            "title": "Full-subtractor design and MUX realization",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Combinational Logic Worksheet, Problem 9, parts A through C",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/a6ebd5243315913900601c535cdb7a52_combinational_worksheet.pdf",
+            "note": "Derive borrow logic and replace it with a single 4-to-1 MUX",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w07-ex-overflow",
+            "title": "Adder range and overflow analysis",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Basics of Information Worksheet, Problem 2, parts I through K",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/79ff7fa28d6aec43d3b75fb24f278463_information_worksheet.pdf",
+            "note": "Predict 8-bit sums and distinguish carry-out from signed overflow",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w07-rec-carry-select",
+            "title": "Carry-select Adders video",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s2/c8s2v2/",
+            "note": "Add a speed-versus-area perspective to the adder designs",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:psd-session-13",
+            "publication_ready": false
+          },
+          {
+            "key": "slide:psd-session-14",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w09-sequential-circuits-and-analysis",
+      "week": 9,
+      "sub_cpmk": "Sub-CPMK 3, 4, 5, 6, 7, 8, 9, and 10",
+      "title": "Sequential Circuits, Latches, Flip-Flops, and Analysis",
+      "prerequisites": [
+        "psd-w04-karnaugh-maps-and-additional-gates",
+        "psd-w07-arithmetic-functions-and-review"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Sequential Circuits"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Introduction to Digital Systems / Slides",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:216238"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w09-read-state-and-latch",
+            "title": "Digital state and the D latch",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 5, sections 2 through 9",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/#2",
+            "note": "Explain why state requires memory and how a latch stores one bit",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w09-read-d-register-timing",
+            "title": "Edge-triggered D register and dynamic discipline",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 5, sections 11 through 19",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/#11",
+            "note": "Relate setup, hold, contamination delay, and propagation delay",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w09-read-sequential-logic",
+            "title": "Sequential logic lecture notes",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Lecture 5, full handout",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/b06d402de9caa103a9229655280b1076_MIT6_004s09_lec05.pdf",
+            "note": "Compare latches, flip-flops, and clocked state transitions",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w09-ex-register-timing",
+            "title": "Clock period and input timing worksheet",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Sequential Logic Worksheet, Problems 1 and 2",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/8dee9b4a1d64daa3651f229739dcbf3a_sequential_worksheet.pdf",
+            "note": "Solve hold, setup, and minimum-clock-period constraints",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w09-ex-latch-proof",
+            "title": "Dynamic discipline proof for a MUX-based latch",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Sequential logic and memory components, Problem 4, parts A through H",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/cd504466b693eab480f82376ef4b6be3_MIT6004s09tutor06.pdf",
+            "note": "Justify latch behavior from lenience and signal stability",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w09-rec-logisim-latch",
+            "title": "Logisim-evolution timing diagrams for latches",
+            "bibliography_id": "psd-logisim-evolution",
+            "url": "https://github.com/logisim-evolution/logisim-evolution#features",
+            "note": "Compare level-sensitive latch and edge-triggered register behavior",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:216238",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w10-sequential-analysis-and-design",
+      "week": 10,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Sequential Circuit Analysis and Design",
+      "prerequisites": [
+        "psd-w09-sequential-circuits-and-analysis"
+      ],
+      "reference": {
+        "availability": "none",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": null,
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w10-read-fsm-abstraction",
+            "title": "Finite state machine abstraction",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 6, sections 3 through 7",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/#3",
+            "note": "Derive state diagrams, transition tables, and output rules",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w10-read-fsm-implementation",
+            "title": "Finite state machine implementation",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 11, \"Finite State Machines\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_11.html#xtocid92324",
+            "note": "Follow state coding, excitation tables, and K-map realization",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w10-ex-fsm-worksheet",
+            "title": "FSM diagrams, tables, and ROM sizing",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Finite State Machines Worksheet, Problems 1 and 2",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/927b51449d7edcb1c7c7319bb22d72a9_fsm_worksheet.pdf",
+            "note": "Check well-formedness and translate between diagrams and tables",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w10-ex-divisible-by-three",
+            "title": "Divisible-by-three sequence detector",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Finite state machines, Problem 2, parts A through C",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/6290bc1cb69781683068d6699f06ac58_MIT6004s09tutor07.pdf",
+            "note": "Design a serial-input FSM and realize its next-state logic",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w10-rec-fsm-worked-examples",
+            "title": "Finite State Machines worked examples",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s2/c6s2v7/",
+            "note": "Check analysis technique against a complete instructor walkthrough",
+            "publication_ready": true
+          }
+        ],
+        "materials": []
+      }
+    },
+    {
+      "id": "psd-w11-sequential-design-project",
+      "week": 11,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Sequential Circuit Design and Project",
+      "prerequisites": [
+        "psd-w09-sequential-circuits-and-analysis",
+        "psd-w10-sequential-analysis-and-design"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 05",
+        "location_label": "Introduction to Digital Systems / Labs",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "lab:216261"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w11-read-roboant",
+            "title": "RoboAnt FSM design and state reduction",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 6, sections 13 through 23",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/#13",
+            "note": "Convert a behavioral specification into a minimal state machine",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w11-read-rom-fsm",
+            "title": "ROM-based finite state machines",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 16, \"Finite-state machines\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_16.html#xtocid92792",
+            "note": "Study feedback through registers as a programmable control method",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w11-ex-padlock-fsm",
+            "title": "P3b padlock FSM completion",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Finite State Machines Worksheet, Problem 5, parts A and B",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/927b51449d7edcb1c7c7319bb22d72a9_fsm_worksheet.pdf",
+            "note": "Recover a combination from clues and finish the state and truth tables",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w11-ex-vending-fsm",
+            "title": "Button-driven FSM and ROM contents",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Finite state machines, Problem 5, parts A through D",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/6290bc1cb69781683068d6699f06ac58_MIT6004s09tutor07.pdf",
+            "note": "Carry a design through states, state encoding, reset, and ROM table",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w11-rec-logisim-project",
+            "title": "Logisim-evolution external project examples",
+            "bibliography_id": "psd-logisim-evolution",
+            "url": "https://github.com/logisim-evolution/logisim-evolution/blob/main/docs/docs.md#external-reads",
+            "note": "Use a public circuit example set as a model for an FSM build",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "lab:216261",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w12-registers-and-register-transfers",
+      "week": 12,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Registers and Register Transfers",
+      "prerequisites": [
+        "psd-w09-sequential-circuits-and-analysis",
+        "psd-w10-sequential-analysis-and-design",
+        "psd-w11-sequential-design-project"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Registers and Register Transfers"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": "Lab 06",
+        "location_label": "Introduction to Digital Systems / Slides and Labs",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:216282",
+          "lab:216276"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w12-read-d-register",
+            "title": "D register construction and timing",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 5, sections 12 through 19",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/#12",
+            "note": "Trace master latch, slave latch, and edge-triggered behavior",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w12-read-register-file",
+            "title": "Multiported register file and timing",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 13, sections 5 and 6",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s1/#5",
+            "note": "Connect read addresses, write address, and write enable to transfers",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w12-read-beta-datapath",
+            "title": "Unpipelined Beta datapath notes",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Lecture 14, full handout",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/1b95818bb8a4cd883622cb827cf30967_MIT6_004s09_lec14.pdf",
+            "note": "Place registers and multiplexers in a complete datapath",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w12-ex-tflipflop-timing",
+            "title": "Toggle flip-flop timing specification",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Sequential Logic Worksheet, Problem 5, parts A and B",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/8dee9b4a1d64daa3651f229739dcbf3a_sequential_worksheet.pdf",
+            "note": "Derive tCD, tPD, setup, hold, and maximum clock rate",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w12-ex-register-transfer",
+            "title": "Register datapath trace",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Beta Implementation Worksheet, Problem 1, SUB and SHLC cases",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/c69095b89507a8e9042ea8bbf5b30aff_beta_worksheet.pdf",
+            "note": "Trace instruction fields through read ports, ALU, and write-back",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w12-rec-logisim-register-file",
+            "title": "Logisim-evolution memory element notes",
+            "bibliography_id": "psd-logisim-evolution",
+            "url": "https://github.com/logisim-evolution/logisim-evolution/blob/main/docs/docs.md#limitations",
+            "note": "Understand initialization assumptions before simulating a register file",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:216282",
+            "publication_ready": false
+          },
+          {
+            "key": "lab:216276",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w13-microoperations-shift-registers-and-counters",
+      "week": 13,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Microoperations, Shift Registers, and Counters",
+      "prerequisites": [
+        "psd-w12-registers-and-register-transfers"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Registers and Counters"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Introduction to Digital Systems / Slides",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:216265"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w13-read-shift-registers",
+            "title": "Shift-register organizations",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 12, serial and parallel input and output sections",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_12.html#xtocid92431",
+            "note": "Compare SISO, PISO, SIPO, and universal shifters",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w13-read-counters",
+            "title": "Asynchronous and synchronous counters",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 11, \"Asynchronous counters\" and \"Synchronous counters\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_11.html#xtocid92321",
+            "note": "Relate divide-by-two stages to ripple delay and common-clock design",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w13-read-fsm-hardware",
+            "title": "FSM transition table implementation",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 6, sections 21 through 23",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/#21",
+            "note": "Apply state encoding and K-maps to counter-like control logic",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w13-ex-down-counter",
+            "title": "Loadable down-counter timing",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Sequential Logic Worksheet, Problem 3, parts A through C",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/8dee9b4a1d64daa3651f229739dcbf3a_sequential_worksheet.pdf",
+            "note": "Analyze a ripple decrementer and its register constraints",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w13-ex-shifter-lab",
+            "title": "Barrel shifter design task",
+            "kind": "lab",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Lab 3, ALU Design, part D",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/3c6bca5f331b2a89e120e8ca0b2c48d9_MIT6_004s09_lab03.pdf",
+            "note": "Complete the paper shifter design. Legacy JSim checkoff is optional",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w13-ex-counter-timing",
+            "title": "Toggle flip-flop and ripple counter",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Sequential Logic Worksheet, Problem 5, parts A through D",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/8dee9b4a1d64daa3651f229739dcbf3a_sequential_worksheet.pdf",
+            "note": "Compute toggle rates and the minimum period of a four-bit counter",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w13-rec-logisim-sequences",
+            "title": "Logisim-evolution chronogram simulation",
+            "bibliography_id": "psd-logisim-evolution",
+            "url": "https://github.com/logisim-evolution/logisim-evolution#features",
+            "note": "Observe shift and counter bit sequences in a clocked timing diagram",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:216265",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd-w14-counters-register-cells-and-buses",
+      "week": 14,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Counters, Register Cells, and Bus-Based Transfers",
+      "prerequisites": [
+        "psd-w12-registers-and-register-transfers",
+        "psd-w13-microoperations-shift-registers-and-counters"
+      ],
+      "reference": {
+        "availability": "none",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": null,
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w14-read-synchronous-counter",
+            "title": "Synchronous counter design",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 11, \"Synchronous counters\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_11.html#xtocid92322",
+            "note": "Use shared clocks and conditional toggle enables to avoid ripple",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w14-read-bus-transaction",
+            "title": "Backplane bus and transaction timing",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 20, sections 9 through 11",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c20/c20s1/#9",
+            "note": "Identify address, data, control, master, and slave signals",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w14-read-digital-communication",
+            "title": "Networks, busses, and data flow",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 14, \"Networks and busses\" and \"Data flow\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_14.html#xtocid92611",
+            "note": "Compare shared wiring, parallel transfer, and serial transfer",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w14-ex-state-reduction",
+            "title": "Four-state machine reduction and table completion",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Finite State Machines Worksheet, Problem 6, parts A and B",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/927b51449d7edcb1c7c7319bb22d72a9_fsm_worksheet.pdf",
+            "note": "Merge equivalent states and complete a binary transition table",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w14-ex-bus-transfer-trace",
+            "title": "Register and memory transfer trace",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Beta Implementation Worksheet, Problem 1, LD, ST, JMP, and BEQ cases",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/c69095b89507a8e9042ea8bbf5b30aff_beta_worksheet.pdf",
+            "note": "Trace bus values, memory control, and PC updates across instructions",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w14-rec-bus-videos",
+            "title": "System-level Interfaces video",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c20/c20s2/",
+            "note": "Extend the shared-bus model to modern point-to-point interfaces",
+            "publication_ready": true
+          }
+        ],
+        "materials": []
+      }
+    },
+    {
+      "id": "psd-w15-memory-basics",
+      "week": 15,
+      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "title": "Memory Basics",
+      "prerequisites": [
+        "psd-w05-combinational-design-and-decoders",
+        "psd-w12-registers-and-register-transfers",
+        "psd-w14-counters-register-cells-and-buses"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "Memory Basics"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "Introduction to Digital Systems / Slides",
+        "question_codes": [],
+        "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:216314"
+        ],
+        "supporting_materials": []
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "psd-w15-read-memory-technology",
+            "title": "SRAM, DRAM, and non-volatile storage",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Chapter 14, sections 3 through 14",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/#3",
+            "note": "Contrast bistable cells, charge storage, refresh, and flash storage",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w15-read-memory-concepts",
+            "title": "Digital memory terms and modern memory",
+            "bibliography_id": "psd-kuphaldt-digital-circuits",
+            "locator": "Chapter 15, \"Digital memory terms and concepts\" and \"Modern nonmechanical memory\"",
+            "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_15.html#xtocid92701",
+            "note": "Separate address, data, volatility, and random-access concepts",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "psd-w15-ex-cache-timing",
+            "title": "Cache timing and address fields",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "locator": "Memory Hierarchy and Caches Worksheet, Problem 1, parts A through C",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/e3780374f88b6201126fccda717635f7_caches_worksheet.pdf",
+            "note": "Compute hit ratio, block-field changes, and a tagged address",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w15-ex-reference-traces",
+            "title": "Memory reference trace analysis",
+            "kind": "practice_set",
+            "bibliography_id": "psd-mit-6-004-s09",
+            "locator": "Memory hierarchy, Problem 1, parts A and B",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/8373c266c9ccfe7b758981f76be247c1_MIT6_004s09_tutor15.pdf",
+            "note": "Trace hits and misses for fully associative cache organizations",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "psd-w15-rec-logisim-ram",
+            "title": "Logisim-evolution RAM simulation",
+            "bibliography_id": "psd-logisim-evolution",
+            "url": "https://github.com/logisim-evolution/logisim-evolution/blob/main/docs/docs.md#limitations",
+            "note": "Test read, write, and initial-value behavior of a small memory array",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "slide:216314",
+            "publication_ready": false
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "psd-w01-digital-systems-and-information",
+      "to": "psd-w02-floating-point-numbers",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w01-digital-systems-and-information",
+      "to": "psd-w03-binary-logic-and-optimization",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w01-digital-systems-and-information",
+      "to": "psd-w06-encoding-selection-and-arithmetic",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w02-floating-point-numbers",
+      "to": "psd-w03-binary-logic-and-optimization",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w03-binary-logic-and-optimization",
+      "to": "psd-w04-karnaugh-maps-and-additional-gates",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w03-binary-logic-and-optimization",
+      "to": "psd-w05-combinational-design-and-decoders",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w03-binary-logic-and-optimization",
+      "to": "psd-w06-encoding-selection-and-arithmetic",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w03-binary-logic-and-optimization",
+      "to": "psd-w07-arithmetic-functions-and-review",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w04-karnaugh-maps-and-additional-gates",
+      "to": "psd-w05-combinational-design-and-decoders",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w04-karnaugh-maps-and-additional-gates",
+      "to": "psd-w09-sequential-circuits-and-analysis",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w05-combinational-design-and-decoders",
+      "to": "psd-w06-encoding-selection-and-arithmetic",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w05-combinational-design-and-decoders",
+      "to": "psd-w07-arithmetic-functions-and-review",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w05-combinational-design-and-decoders",
+      "to": "psd-w15-memory-basics",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w06-encoding-selection-and-arithmetic",
+      "to": "psd-w07-arithmetic-functions-and-review",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w07-arithmetic-functions-and-review",
+      "to": "psd-w09-sequential-circuits-and-analysis",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w09-sequential-circuits-and-analysis",
+      "to": "psd-w10-sequential-analysis-and-design",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w09-sequential-circuits-and-analysis",
+      "to": "psd-w11-sequential-design-project",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w09-sequential-circuits-and-analysis",
+      "to": "psd-w12-registers-and-register-transfers",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w10-sequential-analysis-and-design",
+      "to": "psd-w11-sequential-design-project",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w10-sequential-analysis-and-design",
+      "to": "psd-w12-registers-and-register-transfers",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w11-sequential-design-project",
+      "to": "psd-w12-registers-and-register-transfers",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w12-registers-and-register-transfers",
+      "to": "psd-w13-microoperations-shift-registers-and-counters",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w12-registers-and-register-transfers",
+      "to": "psd-w14-counters-register-cells-and-buses",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w12-registers-and-register-transfers",
+      "to": "psd-w15-memory-basics",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w13-microoperations-shift-registers-and-counters",
+      "to": "psd-w14-counters-register-cells-and-buses",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "psd-w14-counters-register-cells-and-buses",
+      "to": "psd-w15-memory-basics",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    }
+  ]
+}

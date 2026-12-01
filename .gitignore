@@ -1,0 +1,150 @@
+# Standard Python .gitignore Template.
+# Core entries derived from the official GitHub gitignore repository.
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+# (Built distributions, source distributions, wheels, egg info)
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+# (Usually these files are written by a python script, local to the machine)
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit testing / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff
+instance/
+.webassets-cache
+
+# Scrapy stuff
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+# (Local python version configurations.)
+.python-version
+
+# pipenv
+# (According to Pipenv's documentation, Pipfile.lock contains the explicit 
+# requirements. If you choose to use it, you can leave it tracked.)
+#Pipfile.lock
+
+# poetry
+# (Poetry coordinates dependencies via poetry.lock. Like Pipenv, track it 
+# if you want lockfile consistency.)
+#poetry.lock
+
+# pdm
+# (PDM uses pdm.lock for deterministic builds.)
+#pdm.lock
+.pdm-plugins/
+.pdm-build/
+
+# Virtual environments
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Static type checkers
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pyrightPycache/
+
+# Code linters and formatters
+.ruff_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+.secrets
+*.pem
+
+# Editor/IDE configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local research archive (course material, never commit)
+research/
+
+# Local working notes (never commit)
+/notes/
+
+# React toolchain output
+web/node_modules/
+web/dist/
