@@ -7,6 +7,10 @@ import { createRuntimeDom } from "./runtimeDom";
 
 type Runtime = Awaited<ReturnType<typeof createRuntimeDom>>;
 
+interface AppRuntime extends Runtime {
+  setWidth(width: number): Promise<void>;
+}
+
 function topic(id: string, week: number, title: string, prerequisites: string[]): Topic {
   return {
     id,
@@ -159,8 +163,19 @@ interface RenderAppOptions {
 async function renderApp(
   width: number,
   options: RenderAppOptions = {},
-): Promise<Runtime> {
+): Promise<AppRuntime> {
   const runtime = await createRuntimeDom();
+  let currentWidth = width;
+  const mediaListeners = new Map<string, Set<() => void>>();
+  const mediaMatches = (query: string) => {
+    const minWidth = query.match(/min-width:\s*(\d+)px/);
+    const maxWidth = query.match(/max-width:\s*(\d+)px/);
+    return minWidth
+      ? currentWidth >= Number(minWidth[1])
+      : maxWidth
+        ? currentWidth <= Number(maxWidth[1])
+        : false;
+  };
   runtime.mockProperty(globalThis, "localStorage", runtime.window.localStorage);
   for (const [courseId, saved] of Object.entries(options.savedProgress ?? {})) {
     runtime.window.localStorage.setItem(
@@ -176,21 +191,28 @@ async function renderApp(
   runtime.mockProperty(runtime.window.HTMLElement.prototype, "close", () => {});
   runtime.mockProperty(runtime.window, "innerWidth", width);
   runtime.mockProperty(runtime.window, "matchMedia", (query: string) => {
-    const minWidth = query.match(/min-width:\s*(\d+)px/);
-    const maxWidth = query.match(/max-width:\s*(\d+)px/);
-    const matches = minWidth
-      ? width >= Number(minWidth[1])
-      : maxWidth
-        ? width <= Number(maxWidth[1])
-        : false;
+    const addListener = (listener: () => void) => {
+      const listeners = mediaListeners.get(query) ?? new Set();
+      listeners.add(listener);
+      mediaListeners.set(query, listeners);
+    };
+    const removeListener = (listener: () => void) => {
+      mediaListeners.get(query)?.delete(listener);
+    };
     return {
-      matches,
+      get matches() {
+        return mediaMatches(query);
+      },
       media: query,
       onchange: null,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      addListener: () => {},
-      removeListener: () => {},
+      addEventListener: (type: string, listener: () => void) => {
+        if (type === "change") addListener(listener);
+      },
+      removeEventListener: (type: string, listener: () => void) => {
+        if (type === "change") removeListener(listener);
+      },
+      addListener,
+      removeListener,
       dispatchEvent: () => false,
     };
   });
@@ -226,7 +248,18 @@ async function renderApp(
   await runtime.render(<App />);
   await settle(runtime);
   await settle(runtime);
-  return runtime;
+  return {
+    ...runtime,
+    async setWidth(nextWidth: number) {
+      await act(async () => {
+        currentWidth = nextWidth;
+        for (const listeners of mediaListeners.values()) {
+          for (const listener of [...listeners]) listener();
+        }
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+    },
+  };
 }
 
 async function selectView(runtime: Runtime, index: number): Promise<void> {
@@ -1169,6 +1202,159 @@ describe("App Study navigation", () => {
       expect(detailDock.classList.contains("is-open")).toBe(false);
       expect(detailDock.hasAttribute("inert")).toBe(true);
       expect(runtime.query(".gf-reading-page")).not.toBeNull();
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("restores the Details pane after leaving Study", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      const detailDock = runtime.query(".gf-dock.is-end");
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+
+      await selectView(runtime, 2);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+
+      await selectView(runtime, 0);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("keeps a manually opened Details pane after leaving Study", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      const detailDock = runtime.query(".gf-dock.is-end");
+      const details = runtime.query<HTMLButtonElement>(
+        "button[aria-label='Details']",
+      );
+
+      await selectView(runtime, 2);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+
+      await click(runtime, details);
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+
+      await selectView(runtime, 0);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+
+      await selectView(runtime, 2);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+
+      await click(runtime, details);
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+      await click(runtime, details);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+
+      await selectView(runtime, 0);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+});
+
+describe("App panel state restoration", () => {
+  test("restores Details after closing Overview, Help, and About", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      const detailDock = runtime.query(".gf-dock.is-end");
+      const overview = runtime.query<HTMLButtonElement>(
+        "button[aria-label='Overview']",
+      );
+      const help = runtime.query<HTMLButtonElement>(
+        "button[aria-label='Help']",
+      );
+
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+
+      await click(runtime, overview);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+      await click(runtime, overview);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+
+      await click(runtime, help);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+      await click(runtime, help);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+
+      await click(runtime, help);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+      await click(runtime, runtime.query(".gf-help-about"));
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+      await click(runtime, runtime.query(".gf-about-back"));
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("uses desktop pane defaults after a compact start with no manual choice", async () => {
+    const runtime = await renderApp(800);
+
+    try {
+      await runtime.setWidth(1200);
+      expect(
+        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
+      ).toBe(true);
+      expect(
+        runtime.query(".gf-dock.is-start").classList.contains("is-open"),
+      ).toBe(true);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("preserves manually toggled panes across breakpoint changes", async () => {
+    const runtime = await renderApp(1200);
+
+    try {
+      const details = runtime.query<HTMLButtonElement>(
+        "button[aria-label='Details']",
+      );
+      const courses = runtime.query<HTMLButtonElement>(
+        "button[aria-label='Courses']",
+      );
+      const detailDock = () => runtime.query(".gf-dock.is-end");
+      const sidebarDock = () => runtime.query(".gf-dock.is-start");
+
+      await click(runtime, details);
+      await click(runtime, courses);
+      expect(detailDock().classList.contains("is-open")).toBe(false);
+      expect(sidebarDock().classList.contains("is-open")).toBe(false);
+
+      await runtime.setWidth(800);
+      await runtime.setWidth(1200);
+      expect(detailDock().classList.contains("is-open")).toBe(false);
+      expect(sidebarDock().classList.contains("is-open")).toBe(false);
+
+      await click(runtime, details);
+      await click(runtime, courses);
+      expect(detailDock().classList.contains("is-open")).toBe(true);
+      expect(sidebarDock().classList.contains("is-open")).toBe(true);
+
+      await runtime.setWidth(800);
+      await runtime.setWidth(1200);
+      expect(detailDock().classList.contains("is-open")).toBe(true);
+      expect(sidebarDock().classList.contains("is-open")).toBe(true);
     } finally {
       await runtime.cleanup();
     }

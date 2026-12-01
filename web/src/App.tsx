@@ -134,15 +134,64 @@ export default function App() {
   const detailMode: PanelMode = isExpanded ? "docked" : "overlay";
   const previousSidebarMode = useRef(sidebarMode);
   const previousDetailMode = useRef(detailMode);
+  const sidebarPreference = useRef<boolean | null>(null);
+  const detailPreference = useRef<boolean | null>(null);
+  const studyDetailDesired = useRef(false);
+  const studyReturnOpen = useRef(false);
+  const viewModeRef = useRef(viewMode);
+  const detailOpenRef = useRef(detailOpen);
+  viewModeRef.current = viewMode;
+  detailOpenRef.current = detailOpen;
 
-  if (previousSidebarMode.current !== sidebarMode) {
+  function desiredDetailOpen(view: ViewMode): boolean {
+    if (view === "study") return studyDetailDesired.current;
+    return detailPreference.current ?? detailMode === "docked";
+  }
+
+  function applyDetailOpen(open: boolean) {
+    detailOpenRef.current = open;
+    setDetailOpen(open);
+  }
+
+  function changeViewMode(next: ViewMode) {
+    const current = viewModeRef.current;
+    if (current === next) {
+      setViewMode(next);
+      return;
+    }
+    if (next === "study") {
+      studyReturnOpen.current = detailOpenRef.current;
+      studyDetailDesired.current = false;
+      applyDetailOpen(false);
+    } else if (current === "study") {
+      applyDetailOpen(studyReturnOpen.current);
+    }
+    viewModeRef.current = next;
+    setViewMode(next);
+  }
+
+  useLayoutEffect(() => {
+    if (previousSidebarMode.current === sidebarMode) return;
     previousSidebarMode.current = sidebarMode;
-    setSidebarOpen(sidebarMode === "docked");
-  }
-  if (previousDetailMode.current !== detailMode) {
+    setSidebarOpen(
+      sidebarMode === "docked" ? (sidebarPreference.current ?? true) : false,
+    );
+  }, [sidebarMode]);
+
+  useLayoutEffect(() => {
+    if (previousDetailMode.current === detailMode) return;
     previousDetailMode.current = detailMode;
-    setDetailOpen(detailMode === "docked" && viewMode !== "study");
-  }
+    if (detailMode === "overlay") {
+      applyDetailOpen(false);
+      return;
+    }
+    applyDetailOpen(
+      !overviewOpen &&
+        !helpOpen &&
+        !aboutOpen &&
+        desiredDetailOpen(viewModeRef.current),
+    );
+  }, [detailMode, overviewOpen, helpOpen, aboutOpen]);
 
   useLayoutEffect(() => {
     if (aboutOpen || !focusReturnOnAboutClose.current) return;
@@ -164,7 +213,7 @@ export default function App() {
         (tabsElement as HTMLElement & { activeTabIndex?: number })
           .activeTabIndex ?? 0;
       setOverviewOpen(false);
-      setViewMode(VIEW_MODES[index] ?? "matrix");
+      changeViewMode(VIEW_MODES[index] ?? "matrix");
     }
     tabsElement.addEventListener("change", onChange);
     return () => tabsElement.removeEventListener("change", onChange);
@@ -178,12 +227,6 @@ export default function App() {
       tabs.activeTabIndex = index;
     }
   }, [tabsElement, viewMode]);
-
-  useEffect(() => {
-    if (viewMode === "study") {
-      setDetailOpen(false);
-    }
-  }, [viewMode]);
 
   useEffect(() => {
     applyTheme(theme);
@@ -330,19 +373,20 @@ export default function App() {
         setHelpOpen(false);
         if (returningToMatrix) {
           setOverviewOpen(false);
-          setViewMode("matrix");
+          changeViewMode("matrix");
+          applyDetailOpen(desiredDetailOpen("matrix"));
           return;
         }
-        setViewMode((value) => {
-          const index = VIEW_MODES.indexOf(value);
-          return VIEW_MODES[(index + 1) % VIEW_MODES.length];
-        });
+        const index = VIEW_MODES.indexOf(viewModeRef.current);
+        changeViewMode(
+          VIEW_MODES[(index + 1) % VIEW_MODES.length] ?? "matrix",
+        );
         return;
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [helpOpen, aboutOpen, overviewOpen]);
+  }, [helpOpen, aboutOpen, overviewOpen, detailMode]);
 
   function handleStatus(topicId: string, status: Status) {
     if (!courseId) return;
@@ -382,11 +426,12 @@ export default function App() {
     setSelectedTopic(topicId);
     if (overviewOpen) {
       setOverviewOpen(false);
-      setViewMode("matrix");
-      setDetailOpen(true);
-    } else if (viewMode !== "study") {
-      setDetailOpen(true);
+      changeViewMode("matrix");
+    } else if (viewModeRef.current === "study") {
+      return;
     }
+    detailPreference.current = true;
+    applyDetailOpen(true);
   }
 
   function handleMatrixSelect(topicId: string) {
@@ -394,7 +439,8 @@ export default function App() {
     setHelpOpen(false);
     setSelectedTopic(topicId);
     if (detailMode === "docked") {
-      setDetailOpen(true);
+      detailPreference.current = true;
+      applyDetailOpen(true);
     }
   }
 
@@ -403,7 +449,8 @@ export default function App() {
     setHelpOpen(false);
     setSelectedTopic(topicId);
     if (detailMode === "docked") {
-      setDetailOpen(true);
+      detailPreference.current = true;
+      applyDetailOpen(true);
     }
   }
 
@@ -413,8 +460,8 @@ export default function App() {
     setOverviewOpen(false);
     setHelpOpen(false);
     setCourseId(id);
-    setViewMode("matrix");
-    if (window.matchMedia("(max-width: 1199px)").matches) {
+    changeViewMode("matrix");
+    if (sidebarMode === "overlay") {
       setSidebarOpen(false);
     }
   }
@@ -425,9 +472,10 @@ export default function App() {
     setHelpOpen(false);
     setAboutOpen(false);
     setOverviewOpen(false);
-    setViewMode("matrix");
-    setDetailOpen(true);
-    if (window.matchMedia("(max-width: 1199px)").matches) {
+    changeViewMode("matrix");
+    detailPreference.current = true;
+    applyDetailOpen(true);
+    if (sidebarMode === "overlay") {
       setSidebarOpen(false);
     }
     if (!match) return;
@@ -445,17 +493,29 @@ export default function App() {
   }
 
   function handleToggleOverview() {
+    const next = !overviewOpen;
     setAboutOpen(false);
     setHelpOpen(false);
-    setOverviewOpen((value) => !value);
-    setDetailOpen(false);
+    setOverviewOpen(next);
+    applyDetailOpen(next ? false : desiredDetailOpen(viewModeRef.current));
   }
 
   function handleToggleHelp() {
+    const next = !helpOpen;
     setAboutOpen(false);
     setOverviewOpen(false);
-    setHelpOpen((value) => !value);
-    setDetailOpen(false);
+    setHelpOpen(next);
+    applyDetailOpen(next ? false : desiredDetailOpen(viewModeRef.current));
+  }
+
+  function handleCloseOverview() {
+    setOverviewOpen(false);
+    applyDetailOpen(desiredDetailOpen(viewModeRef.current));
+  }
+
+  function handleCloseHelp() {
+    setHelpOpen(false);
+    applyDetailOpen(desiredDetailOpen(viewModeRef.current));
   }
 
   function handleOpenAbout() {
@@ -463,12 +523,44 @@ export default function App() {
     setAboutOpen(true);
     setOverviewOpen(false);
     setSidebarOpen(false);
-    setDetailOpen(false);
+    applyDetailOpen(false);
   }
 
   function handleCloseAbout() {
     focusReturnOnAboutClose.current = true;
     setAboutOpen(false);
+    applyDetailOpen(desiredDetailOpen(viewModeRef.current));
+  }
+
+  function handleToggleSidebar() {
+    const next = !sidebarOpen;
+    sidebarPreference.current = next;
+    setSidebarOpen(next);
+  }
+
+  function handleSidebarClose() {
+    sidebarPreference.current = false;
+    setSidebarOpen(false);
+  }
+
+  function handleToggleDetail() {
+    if (overviewOpen || aboutOpen || helpOpen) return;
+    const next = !detailOpenRef.current;
+    detailPreference.current = next;
+    if (viewModeRef.current === "study") {
+      studyDetailDesired.current = next;
+      studyReturnOpen.current = next;
+    }
+    applyDetailOpen(next);
+  }
+
+  function handleDetailClose() {
+    detailPreference.current = false;
+    if (viewModeRef.current === "study") {
+      studyDetailDesired.current = false;
+      studyReturnOpen.current = false;
+    }
+    applyDetailOpen(false);
   }
 
   function handleToggleTheme(next: Theme) {
@@ -503,8 +595,8 @@ export default function App() {
         statuses={statuses}
         onSelectTopic={setSelectedTopic}
         onStatusChange={handleStatus}
-        onClose={() => setDetailOpen(false)}
-        onOpenStudy={() => setViewMode("study")}
+        onClose={handleDetailClose}
+        onOpenStudy={() => changeViewMode("study")}
       />
     ) : (
       <aside className="gf-detail gf-detail-loading" aria-label={APP_LOADING}>
@@ -522,14 +614,10 @@ export default function App() {
             overviewOpen={overviewOpen}
             helpOpen={helpOpen}
             aboutOpen={aboutOpen}
-            onToggleSidebar={() => setSidebarOpen((value) => !value)}
+            onToggleSidebar={handleToggleSidebar}
             onOpenSwitcher={() => setSwitcherOpen(true)}
             onToggleOverview={handleToggleOverview}
-            onToggleDetail={() => {
-              if (!overviewOpen && !aboutOpen && !helpOpen) {
-                setDetailOpen((value) => !value);
-              }
-            }}
+            onToggleDetail={handleToggleDetail}
             onToggleHelp={handleToggleHelp}
           />
 
@@ -539,7 +627,7 @@ export default function App() {
             open={sidebarOpen}
             label={SIDEBAR_ARIA}
             fallbackFocus="button[aria-label='Courses']"
-            onClose={() => setSidebarOpen(false)}
+            onClose={handleSidebarClose}
           >
             <CourseSidebar
               courses={courses}
@@ -635,7 +723,7 @@ export default function App() {
             {!aboutOpen && helpOpen ? (
               <HelpPage
                 onOpenAbout={handleOpenAbout}
-                onClose={() => setHelpOpen(false)}
+                onClose={handleCloseHelp}
               />
             ) : !aboutOpen && overviewOpen && selectedCourse ? (
               <OverviewView
@@ -645,7 +733,7 @@ export default function App() {
                 onOpenCourse={handleCourseSelect}
                 onImported={handleImported}
                 onReset={handleReset}
-                onClose={() => setOverviewOpen(false)}
+                onClose={handleCloseOverview}
               />
             ) : activeCourse && view && statuses ? (
               <>
@@ -711,7 +799,7 @@ export default function App() {
             open={detailOpen}
             label={RIBBON_DETAILS}
             fallbackFocus="button[aria-label='Details']"
-            onClose={() => setDetailOpen(false)}
+            onClose={handleDetailClose}
           >
             {detailContent}
           </SidePanel>

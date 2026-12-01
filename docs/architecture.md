@@ -87,6 +87,7 @@ The shell uses the Material 3 breakpoint scale.
 - Docked panes keep their content at a fixed inline size, animate the dock width and content opacity, set `inert` while closed, and stay mounted so the close transition can finish and the Course list filter state persists across a toggle
 - Panels below their dock thresholds use native `<dialog>` elements that stay mounted, animate opacity, translate, and the scrim on both entry and exit, delay native `close()` until the close transition ends, and restore focus to the opener or a stable fallback
 - The rail toggles both panes at every width and reflects the current open state, and Details stays disabled on Help, About, and Overview
+- Manual pane toggles persist across breakpoint changes. Entering overlay mode closes open panes without changing the explicit choice, and docked panes use the last explicit choice or the desktop default when none was made
 - The rail width follows its widest destination label, keeps a minimum width, and supplies the drawer offset
 - Extra-large layouts keep both panes docked and widen the content measures
 - Page gutters use 16px on compact, 24px on medium, and 32px on expanded or larger windows
@@ -215,7 +216,7 @@ The Study tab uses the `menu-book` icon. It centers the selected topic and shows
 - Every topic has at least two published readings, two published exercises, and one published recommendation
 - Public study sources are link-only. Archive materials stay unpublished except DDP 1 slide and lab titles
 
-Entering Study collapses the Details panel, and selecting a prerequisite stays in Study.
+Entering Study collapses the Details panel for the reading measure. Leaving Study restores the state from before entry, and a manual Details toggle in Study takes precedence. Selecting a prerequisite stays in Study.
 
 ## Overview
 
@@ -251,6 +252,7 @@ Overview is a rail destination that presents browser-local progress across every
 - Download and Load share the first action row, and Reset spans the second row
 - The action group spans the page measure at every width
 - Entering Overview collapses Details and hides the earlier-topics toggle
+- Closing Overview, Help, or About restores the Details state that was suspended when the destination opened
 - Selecting a search result while Overview is active returns to Matrix, opens Details, and switches course when the topic belongs elsewhere
 
 ## About
