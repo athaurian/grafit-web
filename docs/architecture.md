@@ -115,6 +115,7 @@ The shell uses the Material 3 breakpoint scale.
 - Study, About, Help, and Overview share a centered page column driven by the `--gf-page-width` token, which is 880px and widens to 960px above 1600px
 - The 404 page reuses that column with the normal surface roles, centers every element, and links back to the app root
 - Boot failures replace the shell with the same surface, spacing, and centered layout, use a subtle red warning icon, and render a retry link
+- Status page descriptions cap at 52ch and narrow to 34ch below 600px
 - The `/error.html` preview entry renders the boot error page without an API failure
 - Overview presents a portfolio dashboard inside that column
 - The status trigger shares the high surface role with warning cards, menus, and dialogs

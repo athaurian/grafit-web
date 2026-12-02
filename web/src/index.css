@@ -3525,3 +3525,9 @@ md-dialog.gf-confirm-dialog {
 .gf-status-action {
   margin-top: var(--gf-space-4);
 }
+
+@media (max-width: 599px) {
+  .gf-status-description {
+    max-width: 34ch;
+  }
+}

@@ -5,6 +5,20 @@ import { AppStatusPage } from "../src/components/AppStatusPage";
 import { createRuntimeDom } from "./runtimeDom";
 
 describe("AppStatusPage", () => {
+  test("keeps the description to a readable mobile measure", () => {
+    const css = readFileSync(
+      new URL("../src/index.css", import.meta.url),
+      "utf8",
+    );
+    const description =
+      css.match(/\n\.gf-status-description \{([\s\S]*?)\n\}/)?.[1] ?? "";
+
+    expect(description).toContain("max-width: 52ch");
+    expect(css).toMatch(
+      /@media \(max-width: 599px\) \{\n  \.gf-status-description \{\n    max-width: 34ch;/,
+    );
+  });
+
   test("renders the not-found page with a home action", () => {
     const markup = renderToStaticMarkup(
       <AppStatusPage variant="not-found" />,
