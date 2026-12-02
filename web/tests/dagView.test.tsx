@@ -1396,6 +1396,7 @@ describe("DagView runtime", () => {
           onSelectTopic={() => {}}
         />,
       );
+      const svg = runtime.query<SVGSVGElement>(".gf-dag");
       const root = runtime.query<SVGGElement>('[data-topic-id="root"]');
       const branch = runtime.query<SVGGElement>('[data-topic-id="branch"]');
       const left = runtime.query<SVGGElement>('[data-topic-id="left"]');
@@ -1449,6 +1450,22 @@ describe("DagView runtime", () => {
       expect(outside.classList.contains("is-dimmed")).toBe(false);
       expect(left.classList.contains("is-dimmed")).toBe(true);
       expect(right.classList.contains("is-dimmed")).toBe(true);
+
+      await act(async () => {
+        svg.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
+      });
+      expect(root.classList.contains("is-selected")).toBe(true);
+      expect(left.classList.contains("is-dimmed")).toBe(false);
+      expect(right.classList.contains("is-dimmed")).toBe(false);
+      expect(outside.classList.contains("is-dimmed")).toBe(false);
+
+      await act(async () => {
+        root.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
+      });
+      expect(root.classList.contains("is-selected")).toBe(true);
+      expect(left.classList.contains("is-dimmed")).toBe(true);
+      expect(right.classList.contains("is-dimmed")).toBe(true);
+      expect(outside.classList.contains("is-dimmed")).toBe(false);
     } finally {
       await runtime.cleanup();
     }
@@ -1885,6 +1902,12 @@ describe("DagView runtime", () => {
       )) {
         expect(control.hasAttribute("disabled")).toBe(false);
       }
+      const rootNode = runtime.query<SVGGElement>('[data-topic-id="root"]');
+      const internalNode = runtime.query<SVGGElement>('[data-topic-id="internal"]');
+      const leafNode = runtime.query<SVGGElement>('[data-topic-id="leaf"]');
+      expect(rootNode.classList.contains("is-dimmed")).toBe(true);
+      expect(internalNode.classList.contains("is-dimmed")).toBe(false);
+      expect(leafNode.classList.contains("is-dimmed")).toBe(false);
 
       await act(async () => {
         svg.dispatchEvent(
@@ -1934,6 +1957,9 @@ describe("DagView runtime", () => {
       });
       expect(viewport.classList.contains("is-panning")).toBe(false);
       expect(svg.hasPointerCapture(7)).toBe(false);
+      expect(rootNode.classList.contains("is-dimmed")).toBe(true);
+      expect(internalNode.classList.contains("is-dimmed")).toBe(false);
+      expect(leafNode.classList.contains("is-dimmed")).toBe(false);
 
       const fitControl = runtime.query<HTMLElement>(".gf-dag-fit-control");
       await act(async () => {

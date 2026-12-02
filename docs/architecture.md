@@ -190,6 +190,7 @@ The shell uses the Material 3 breakpoint scale.
 - Fast pan releases continue with decaying inertia unless reduced motion is requested
 - Programmatic pans, Fit, and zoom controls animate their graph transform, while drag, wheel, pinch, and inertia update directly
 - Outside earlier-topics mode, the selected topic keeps its neighborhood emphasized at rest, hover or keyboard focus previews another topic without clearing it, earlier-topics mode keeps the full ancestor closure visible, and clicked selection remains marked
+- Panning preserves the current focus and selection, while a click on empty graph background clears the focus without changing the selected topic
 - Keyboard focus takes precedence over a stationary pointer, and the zoom percentage is announced as a polite status
 - A compact relationship overlay labels incoming and outgoing edge styles with dashed and solid line samples. Earlier-topics mode labels direct and context links instead
 - The overlay shell matches the Earlier topics indicator. Edge color is explained in Help

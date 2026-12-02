@@ -411,8 +411,11 @@ export function DagView({
 
   const [hoveredTopic, setHoveredTopic] = useState<string | null>(null);
   const [focusedTopic, setFocusedTopic] = useState<string | null>(null);
+  const [focusCleared, setFocusCleared] = useState(false);
+  const previousSelectedTopicRef = useRef(selectedTopic);
   const activeTopic = hoveredTopic ?? focusedTopic;
-  const focusTopic = activeTopic ?? (selectedGraphNode ? selectedTopic : null);
+  const focusTopic =
+    activeTopic ?? (!focusCleared && selectedGraphNode ? selectedTopic : null);
   const focusTopicIds = useMemo(() => {
     if (focusTopic === null) return null;
     const ids = new Set([focusTopic]);
@@ -422,6 +425,12 @@ export function DagView({
     }
     return ids;
   }, [focusTopic, course.edges]);
+
+  useLayoutEffect(() => {
+    if (previousSelectedTopicRef.current === selectedTopic) return;
+    previousSelectedTopicRef.current = selectedTopic;
+    setFocusCleared(false);
+  }, [selectedTopic]);
 
   const chain = useMemo(() => new Set(Object.keys(view.chain)), [view.chain]);
 
@@ -1054,7 +1063,14 @@ export function DagView({
 
   function handleNodeClick(topicId: string) {
     if (performance.now() < suppressClickUntilRef.current) return;
+    setFocusCleared(false);
     onSelectTopic(topicId);
+  }
+
+  function handleGraphClick(event: React.MouseEvent<SVGSVGElement>) {
+    if (performance.now() < suppressClickUntilRef.current) return;
+    if ((event.target as Element).closest(".gf-dag-node")) return;
+    setFocusCleared(true);
   }
 
   function edgeInChain(edge: (typeof graphLayout.edges)[number]): boolean {
@@ -1150,6 +1166,7 @@ export function DagView({
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
+          onClick={handleGraphClick}
         >
           <defs>
             <pattern
@@ -1261,7 +1278,7 @@ export function DagView({
                   onKeyDown={(event) => {
                     if (event.key === "Enter" || event.key === " ") {
                       event.preventDefault();
-                      onSelectTopic(topic.id);
+                      handleNodeClick(topic.id);
                     }
                   }}
                 >
