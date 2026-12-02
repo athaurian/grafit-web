@@ -145,7 +145,7 @@ describe("AboutPage references", () => {
     expect(courseMap).not.toContain("is-fallback");
     expect(courseMap).not.toContain("account-tree");
     expect(courseMap).toContain(
-      '<span class="gf-about-reference-name">CourseViz</span><span class="gf-about-reference-description">Interactive curriculum map with course prerequisites</span>',
+      '<span class="gf-about-reference-name">CourseViz</span><span class="gf-about-reference-description">Fasilkom curriculum map</span>',
     );
     expect(markup).toContain(
       'class="gf-about-card gf-about-reference" href="https://algebrica.org" target="_blank" rel="noreferrer"',

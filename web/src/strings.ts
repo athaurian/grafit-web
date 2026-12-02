@@ -317,8 +317,7 @@ export const ABOUT_ATTRIBUTIONS_TITLE = "Attributions";
 export const ABOUT_ATTRIBUTIONS_INTRO =
   "Grafit takes cues from these projects. Credit goes to their authors.";
 export const ABOUT_REFERENCE_CS_UI = "CourseViz";
-export const ABOUT_REFERENCE_CS_UI_DESCRIPTION =
-  "Interactive curriculum map with course prerequisites";
+export const ABOUT_REFERENCE_CS_UI_DESCRIPTION = "Fasilkom curriculum map";
 export const ABOUT_REFERENCE_ALGEBRICA = "Algebrica";
 export const ABOUT_REFERENCE_ALGEBRICA_DESCRIPTION = "Open mathematical knowledge base";
 export const ABOUT_REFERENCE_OBSIDIAN = "Obsidian";
