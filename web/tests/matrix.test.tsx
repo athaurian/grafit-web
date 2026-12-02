@@ -184,7 +184,7 @@ describe("Matrix highlight styling", () => {
     expect(week).toContain("font-family: var(--font-sans)");
     expect(week).toContain("font-variant-numeric: tabular-nums");
     expect(week).not.toContain("--font-mono");
-    expect(weekAlignment).toContain("text-align: right");
+    expect(weekAlignment).toContain("text-align: center");
     expect(statusAlignment).toContain("text-align: center");
     expect(hover).toContain("var(--md-sys-color-on-surface) 8%");
     expect(selected).toContain(

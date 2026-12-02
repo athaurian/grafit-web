@@ -126,7 +126,7 @@ The shell uses the Material 3 breakpoint scale.
 - Table header cells use inherited letter spacing without an override
 - Course progress is not shown in the matrix. The Overview page holds combined and per-course coverage
 - Each status cell shows only a centered status icon with an accessible label
-- Week numbers use Adwaita Sans with tabular numerals and right alignment
+- Week numbers use Adwaita Sans with tabular numerals and center alignment
 - Selected rows use the primary-container fill and on-primary-container text without a leading rail
 - Row hover uses the shared 8% on-surface state layer
 - Mobile keeps the title and hint header with compact gutters

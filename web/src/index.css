@@ -1147,7 +1147,7 @@ md-text-button.gf-warning-action {
 }
 .gf-table thead th:first-child,
 .gf-table tbody td:first-child {
-  text-align: right;
+  text-align: center;
 }
 .gf-table thead th:last-child,
 .gf-table tbody td:last-child {
