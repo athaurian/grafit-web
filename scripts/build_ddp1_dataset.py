@@ -17,7 +17,7 @@ SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 
-from _study_items import (  # noqa: E402
+from _study_items import (
     exercise as _exercise,
     reading as _reading,
     recommended as _recommended,
@@ -161,8 +161,7 @@ BIBLIOGRAPHY = (
         "authors": ["Fariz Darari"],
         "publisher": "YouTube",
         "url": (
-            "https://www.youtube.com/playlist"
-            "?list=PLvkbIcjwo0qwModeUU2JyUi2RQcI6Nfc-"
+            "https://www.youtube.com/playlist?list=PLvkbIcjwo0qwModeUU2JyUi2RQcI6Nfc-"
         ),
         "publication_ready": True,
     },
@@ -171,10 +170,7 @@ BIBLIOGRAPHY = (
         "kind": "tool",
         "title": "DDP 1 Classes and Objects practice",
         "publisher": "Hugging Face",
-        "url": (
-            "https://huggingface.co/spaces/"
-            "ilma-mannix/latihan-object-classes"
-        ),
+        "url": ("https://huggingface.co/spaces/ilma-mannix/latihan-object-classes"),
         "publication_ready": True,
     },
     {
@@ -505,10 +501,7 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "ddp1-w05-rec-context-managers",
                 "Use context managers for file cleanup",
                 "runestone-fopp",
-                (
-                    "https://runestone.academy/ns/books/published/fopp/"
-                    "Files/With.html"
-                ),
+                ("https://runestone.academy/ns/books/published/fopp/Files/With.html"),
                 note="Compare explicit close calls with with blocks for deterministic cleanup.",
             ),
         ],
@@ -1094,9 +1087,7 @@ STUDY_BY_TOPIC: dict[str, dict] = {
     },
 }
 
-WEEK_LINE = re.compile(
-    r"Pekan\s+(\d+)\s+\d{1,2}-[A-Z][a-z]{2}-\d{2}\s+\S+\s+(.+)$"
-)
+WEEK_LINE = re.compile(r"Pekan\s+(\d+)\s+\d{1,2}-[A-Z][a-z]{2}-\d{2}\s+\S+\s+(.+)$")
 
 
 def read_week_titles() -> dict[int, list[str]]:
@@ -1110,7 +1101,10 @@ def read_week_titles() -> dict[int, list[str]]:
         if not topic:
             continue
         lowered = topic.lower()
-        if any(word in lowered for word in ("periode uts", "periode uas", "reserved space", "tutorial")):
+        if any(
+            word in lowered
+            for word in ("periode uts", "periode uas", "reserved space", "tutorial")
+        ):
             continue
         week_titles = titles.setdefault(week, [])
         if topic not in week_titles:
@@ -1187,14 +1181,10 @@ def build() -> dict:
     week_titles = read_week_titles()
     slide_materials = read_slide_materials()
     lab_materials = read_lab_materials()
-    lab_assignments = {
-        week: (key,) for week, key in LAB_KEYS_BY_WEEK.items()
-    }
+    lab_assignments = {week: (key,) for week, key in LAB_KEYS_BY_WEEK.items()}
     validate_material_keys(SLIDE_KEYS_BY_WEEK, slide_materials, "slide")
     validate_material_keys(lab_assignments, lab_materials, "lab")
-    assigned_slides = {
-        key for keys in SLIDE_KEYS_BY_WEEK.values() for key in keys
-    }
+    assigned_slides = {key for keys in SLIDE_KEYS_BY_WEEK.values() for key in keys}
     assigned_labs = set(LAB_KEYS_BY_WEEK.values())
     unassigned_materials = [
         {
@@ -1258,8 +1248,7 @@ def build() -> dict:
             "exercises": study_content.get("exercises", []),
             "recommended": study_content.get("recommended", []),
             "materials": [
-                {"key": key, "publication_ready": True}
-                for key in material_keys
+                {"key": key, "publication_ready": True} for key in material_keys
             ],
         }
         node = {

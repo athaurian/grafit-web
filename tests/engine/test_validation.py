@@ -47,9 +47,7 @@ def test_missing_prerequisites_are_rejected(tmp_path: Path):
 @pytest.mark.parametrize("value", [True, 1.5, "145"])
 def test_slide_indices_require_integers(tmp_path: Path, value: object):
     raw = json.loads(DATASET.read_text(encoding="utf-8"))
-    raw["nodes"][0]["reference"]["slide_numbers_by_key"] = {
-        "slide:221212": [value]
-    }
+    raw["nodes"][0]["reference"]["slide_numbers_by_key"] = {"slide:221212": [value]}
     path = tmp_path / "invalid-slide-index.json"
     path.write_text(json.dumps(raw), encoding="utf-8")
     with pytest.raises(CourseError, match="slide_numbers_by_key"):
@@ -137,7 +135,9 @@ def test_status_for_unknown_topic_is_rejected():
 def test_duplicate_identity_is_rejected():
     original = load_course(DATASET)
     duplicate = replace(original.topics[1], id=original.topics[0].id)
-    altered = replace(original, topics=(original.topics[0], duplicate, *original.topics[2:]))
+    altered = replace(
+        original, topics=(original.topics[0], duplicate, *original.topics[2:])
+    )
     assert any("duplicate topic id" in error for error in validate(altered, {}))
 
 
@@ -146,8 +146,7 @@ def test_unregistered_edge_target_is_rejected():
     broken = replace(original.edges[0], target="not-declared")
     altered = replace(original, edges=(broken, *original.edges[1:]))
     assert any(
-        "edge references an unknown topic" in error
-        for error in validate(altered, {})
+        "edge references an unknown topic" in error for error in validate(altered, {})
     )
 
 
@@ -155,7 +154,9 @@ def test_declared_prerequisite_without_incoming_edge_is_rejected():
     original = load_course(DATASET)
     target = next(item for item in original.topics if item.prerequisites)
     changed = replace(target, prerequisites=("ghost",))
-    topics = tuple(changed if item.id == target.id else item for item in original.topics)
+    topics = tuple(
+        changed if item.id == target.id else item for item in original.topics
+    )
     edges = tuple(item for item in original.edges if item.target != target.id)
     altered = replace(original, topics=topics, edges=edges)
     assert any(
@@ -168,7 +169,9 @@ def test_declared_prerequisite_must_match_an_incoming_edge():
     original = load_course(DATASET)
     target = next(item for item in original.topics if item.prerequisites)
     changed = replace(target, prerequisites=(*target.prerequisites, "ghost"))
-    topics = tuple(changed if item.id == target.id else item for item in original.topics)
+    topics = tuple(
+        changed if item.id == target.id else item for item in original.topics
+    )
     altered = replace(original, topics=topics)
     assert any(
         "prerequisites do not match incoming edges" in error

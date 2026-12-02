@@ -30,9 +30,7 @@ def test_list_courses():
     }
     assert entry["topic_count"] == len(COURSE.topics)
     assert entry["topic_ids"] == [topic.id for topic in COURSE.topics]
-    assert entry["topic_labels"] == {
-        topic.id: topic.title for topic in COURSE.topics
-    }
+    assert entry["topic_labels"] == {topic.id: topic.title for topic in COURSE.topics}
     for item in body["courses"]:
         assert isinstance(item["topic_labels"], dict)
         assert set(item["topic_labels"]) == set(item["topic_ids"])
@@ -127,7 +125,9 @@ def test_export_all_progress():
         "/api/progress/export",
         json={
             "courses": {
-                course_id: {"statuses": {FIRST: "Partial"} if course_id == "ddp1" else {}}
+                course_id: {
+                    "statuses": {FIRST: "Partial"} if course_id == "ddp1" else {}
+                }
                 for course_id in discover_courses()
             }
         },
@@ -170,7 +170,9 @@ def test_export_unknown_topic_is_422():
         json={
             "courses": {
                 course_id: {
-                    "statuses": {"not-a-topic": "Partial"} if course_id == "ddp1" else {}
+                    "statuses": {"not-a-topic": "Partial"}
+                    if course_id == "ddp1"
+                    else {}
                 }
                 for course_id in discover_courses()
             }

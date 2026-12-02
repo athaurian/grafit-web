@@ -29,21 +29,13 @@ from grafit_engine import (
 from grafit_server import schema
 from grafit_server.serialize import (
     _course_detail,
-    _published_study_items,
-    _reference_out,
-    _study_material_out,
-    _study_out,
 )
 
 COURSES = discover_courses()
 
 INDEX_PATH = Path(__file__).resolve().parents[2] / "web" / "dist" / "index.html"
-NOT_FOUND_PATH = (
-    Path(__file__).resolve().parents[2] / "web" / "dist" / "404.html"
-)
-ERROR_PREVIEW_PATH = (
-    Path(__file__).resolve().parents[2] / "web" / "dist" / "error.html"
-)
+NOT_FOUND_PATH = Path(__file__).resolve().parents[2] / "web" / "dist" / "404.html"
+ERROR_PREVIEW_PATH = Path(__file__).resolve().parents[2] / "web" / "dist" / "error.html"
 
 DIAGNOSTIC_HTML = """<!doctype html>
 <html lang="en">
@@ -103,9 +95,7 @@ def list_courses() -> dict[str, Any]:
                 "term": course.term,
                 "topic_count": len(course.topics),
                 "topic_ids": [topic.id for topic in course.topics],
-                "topic_labels": {
-                    topic.id: topic.title for topic in course.topics
-                },
+                "topic_labels": {topic.id: topic.title for topic in course.topics},
                 "audit_status": course.audit_status,
             }
             for course in COURSES.values()
@@ -123,14 +113,17 @@ def view_course(course_id: str, payload: schema.ViewRequest) -> dict[str, Any]:
     course = _course_or_404(course_id)
     errors = list(validate(course, payload.statuses))
     statuses = {
-        topic.id: payload.statuses.get(topic.id, DEFAULT_STATUS) for topic in course.topics
+        topic.id: payload.statuses.get(topic.id, DEFAULT_STATUS)
+        for topic in course.topics
     }
     selected = payload.selected_topic
     chain = ancestors(course, selected) if selected in statuses else {}
     recommendation = recommend(course, statuses)
     return {
         "labels": labels(course),
-        "prerequisites": {key: list(value) for key, value in prerequisites(course).items()},
+        "prerequisites": {
+            key: list(value) for key, value in prerequisites(course).items()
+        },
         "dependents": {key: list(value) for key, value in dependents(course).items()},
         "chain": chain,
         "statuses": statuses,

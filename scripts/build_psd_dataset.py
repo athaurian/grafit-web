@@ -22,7 +22,7 @@ SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 
-from _study_items import (  # noqa: E402
+from _study_items import (
     exercise as _exercise,
     reading as _reading,
     recommended as _recommended,
@@ -33,9 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
 ARCHIVE = RESEARCH / "scele" / "pengantar-sistem-digital"
 FILES_CSV = RESEARCH / "inventories" / "pengantar-sistem-digital-files.csv"
-COURSE_LINKS = (
-    RESEARCH / "inventories" / "pengantar-sistem-digital-course-links.json"
-)
+COURSE_LINKS = RESEARCH / "inventories" / "pengantar-sistem-digital-course-links.json"
 SYLLABUS = ARCHIVE / "admin" / "225466-silabus-psd-2026-revised.txt"
 OUTPUT = ROOT / "data" / "courses" / "psd.json"
 
@@ -91,9 +89,7 @@ SUPPORTING_KEYS_BY_WEEK: dict[int, tuple[str, ...]] = {
     2: ("material:216126",),
 }
 
-WEEK_META: tuple[
-    tuple[int, str, str, str, tuple[str, ...], str | None], ...
-] = (
+WEEK_META: tuple[tuple[int, str, str, str, tuple[str, ...], str | None], ...] = (
     (
         1,
         "digital-systems-and-information",
@@ -237,8 +233,7 @@ VERIFIED_ON = "2026-11-30"
 MIT_17 = "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017"
 MIT_09 = "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009"
 MIT_335 = (
-    "https://ocw.mit.edu/courses/"
-    "18-335j-introduction-to-numerical-methods-spring-2019"
+    "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019"
 )
 MIT_S096 = (
     "https://ocw.mit.edu/courses/"
@@ -247,57 +242,29 @@ MIT_S096 = (
 KU_4 = "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital"
 LOGISIM = "https://github.com/logisim-evolution/logisim-evolution"
 
-INFO_PDF = (
-    f"{MIT_17}/79ff7fa28d6aec43d3b75fb24f278463_information_worksheet.pdf"
-)
+INFO_PDF = f"{MIT_17}/79ff7fa28d6aec43d3b75fb24f278463_information_worksheet.pdf"
 COMBINATIONAL_PDF = (
     f"{MIT_17}/a6ebd5243315913900601c535cdb7a52_combinational_worksheet.pdf"
 )
-SEQUENTIAL_PDF = (
-    f"{MIT_17}/8dee9b4a1d64daa3651f229739dcbf3a_sequential_worksheet.pdf"
-)
+SEQUENTIAL_PDF = f"{MIT_17}/8dee9b4a1d64daa3651f229739dcbf3a_sequential_worksheet.pdf"
 FSM_PDF = f"{MIT_17}/927b51449d7edcb1c7c7319bb22d72a9_fsm_worksheet.pdf"
 BETA_PDF = f"{MIT_17}/c69095b89507a8e9042ea8bbf5b30aff_beta_worksheet.pdf"
 CACHES_PDF = f"{MIT_17}/e3780374f88b6201126fccda717635f7_caches_worksheet.pdf"
-TUTOR01_PDF = (
-    f"{MIT_09}/8ef531797e54260f68c2a430932d1630_MIT6_004s09_tutor01.pdf"
-)
-TUTOR04_PDF = (
-    f"{MIT_09}/1c5bd09b163f46ce16b929a3413c4892_MIT6_004s09_tutor04.pdf"
-)
-TUTOR05_PDF = (
-    f"{MIT_09}/3c15245967fff4902e594f0fdf4e8dff_MIT6004s09tutor05.pdf"
-)
-TUTOR06_PDF = (
-    f"{MIT_09}/cd504466b693eab480f82376ef4b6be3_MIT6004s09tutor06.pdf"
-)
-TUTOR07_PDF = (
-    f"{MIT_09}/6290bc1cb69781683068d6699f06ac58_MIT6004s09tutor07.pdf"
-)
-TUTOR15_PDF = (
-    f"{MIT_09}/8373c266c9ccfe7b758981f76be247c1_MIT6_004s09_tutor15.pdf"
-)
-LEC05_PDF = (
-    f"{MIT_09}/b06d402de9caa103a9229655280b1076_MIT6_004s09_lec05.pdf"
-)
-LEC14_PDF = (
-    f"{MIT_09}/1b95818bb8a4cd883622cb827cf30967_MIT6_004s09_lec14.pdf"
-)
-LAB02_PDF = (
-    f"{MIT_09}/1dcbb09e592e1dabbacea66b18ebb842_MIT6_004s09_lab02.pdf"
-)
-LAB03_PDF = (
-    f"{MIT_09}/3c6bca5f331b2a89e120e8ca0b2c48d9_MIT6_004s09_lab03.pdf"
-)
-FLOAT_LECTURE_PDF = (
-    f"{MIT_335}/2f313023ae3404bc217a81a31b227170_MIT18_335JS19_lec2.pdf"
-)
+TUTOR01_PDF = f"{MIT_09}/8ef531797e54260f68c2a430932d1630_MIT6_004s09_tutor01.pdf"
+TUTOR04_PDF = f"{MIT_09}/1c5bd09b163f46ce16b929a3413c4892_MIT6_004s09_tutor04.pdf"
+TUTOR05_PDF = f"{MIT_09}/3c15245967fff4902e594f0fdf4e8dff_MIT6004s09tutor05.pdf"
+TUTOR06_PDF = f"{MIT_09}/cd504466b693eab480f82376ef4b6be3_MIT6004s09tutor06.pdf"
+TUTOR07_PDF = f"{MIT_09}/6290bc1cb69781683068d6699f06ac58_MIT6004s09tutor07.pdf"
+TUTOR15_PDF = f"{MIT_09}/8373c266c9ccfe7b758981f76be247c1_MIT6_004s09_tutor15.pdf"
+LEC05_PDF = f"{MIT_09}/b06d402de9caa103a9229655280b1076_MIT6_004s09_lec05.pdf"
+LEC14_PDF = f"{MIT_09}/1b95818bb8a4cd883622cb827cf30967_MIT6_004s09_lec14.pdf"
+LAB02_PDF = f"{MIT_09}/1dcbb09e592e1dabbacea66b18ebb842_MIT6_004s09_lab02.pdf"
+LAB03_PDF = f"{MIT_09}/3c6bca5f331b2a89e120e8ca0b2c48d9_MIT6_004s09_lab03.pdf"
+FLOAT_LECTURE_PDF = f"{MIT_335}/2f313023ae3404bc217a81a31b227170_MIT18_335JS19_lec2.pdf"
 FLOAT_MYTHS_PDF = (
     f"{MIT_335}/881299033165275f3b15ae8b172e6de8_MIT18_335JS19_lec2_supp.pdf"
 )
-FLOAT_C_PDF = (
-    f"{MIT_S096}/3f8f2bc5d4ee804b3bce651a210a940f_MIT6_S096IAP14_Lecture2.pdf"
-)
+FLOAT_C_PDF = f"{MIT_S096}/3f8f2bc5d4ee804b3bce651a210a940f_MIT6_S096IAP14_Lecture2.pdf"
 FLOAT_ASSIGNMENT_PDF = (
     f"{MIT_S096}/2512aaef17906bb47312b58fc84c19fb_MIT6_S096IAP14_ass1_p1.pdf"
 )
@@ -1278,14 +1245,12 @@ def read_course_identity() -> tuple[str, str]:
 
 def validate_mixed_term_sources() -> None:
     """Confirm the legacy and current terms recorded in local deck sidecars."""
-    legacy = (
-        ARCHIVE / "slides" / "216105-bab-0-pendahuluan.txt"
-    ).read_text(encoding="utf-8")
-    current = (
-        ARCHIVE
-        / "slides-pre-uts"
-        / "pre-uts-01-2026-08-24.txt"
-    ).read_text(encoding="utf-8")
+    legacy = (ARCHIVE / "slides" / "216105-bab-0-pendahuluan.txt").read_text(
+        encoding="utf-8"
+    )
+    current = (ARCHIVE / "slides-pre-uts" / "pre-uts-01-2026-08-24.txt").read_text(
+        encoding="utf-8"
+    )
     if "2022/2023" not in legacy or "2026/2027" not in current:
         raise ValueError("the mixed-term source caveat is not supported")
 
@@ -1368,13 +1333,10 @@ def validate_material_keys(materials: dict[str, dict[str, str]]) -> None:
         raise ValueError("unexpected unassigned PSD materials")
 
 
-def build_learning_graph() -> tuple[
-    list[dict[str, str]], dict[str, list[str]]
-]:
+def build_learning_graph() -> tuple[list[dict[str, str]], dict[str, list[str]]]:
     """Build the illustrative forward graph and its ordered incoming sources."""
     ids_by_week = {
-        week: f"psd-w{week:02d}-{slug}"
-        for week, slug, _, _, _, _ in WEEK_META
+        week: f"psd-w{week:02d}-{slug}" for week, slug, _, _, _, _ in WEEK_META
     }
     if len(LEARNING_LINKS) != len(set(LEARNING_LINKS)):
         raise ValueError("the PSD learning progression contains duplicate links")
@@ -1393,12 +1355,8 @@ def build_learning_graph() -> tuple[
         }
         for source_week, target_week in LEARNING_LINKS
     ]
-    incoming: dict[str, list[str]] = {
-        topic_id: [] for topic_id in ids_by_week.values()
-    }
-    outgoing: dict[str, list[str]] = {
-        topic_id: [] for topic_id in ids_by_week.values()
-    }
+    incoming: dict[str, list[str]] = {topic_id: [] for topic_id in ids_by_week.values()}
+    outgoing: dict[str, list[str]] = {topic_id: [] for topic_id in ids_by_week.values()}
     for edge in edges:
         incoming[edge["to"]].append(edge["from"])
         outgoing[edge["from"]].append(edge["to"])
@@ -1449,9 +1407,7 @@ def location_label(
 
 def validate_study_content() -> None:
     """Check that every topic has locatable, public, published Study links."""
-    expected_ids = {
-        f"psd-w{week:02d}-{slug}" for week, slug, _, _, _, _ in WEEK_META
-    }
+    expected_ids = {f"psd-w{week:02d}-{slug}" for week, slug, _, _, _, _ in WEEK_META}
     if set(STUDY_BY_TOPIC) != expected_ids:
         raise ValueError("the Study mappings do not match the weekly topics")
 
@@ -1555,8 +1511,7 @@ def build() -> dict:
             "exercises": study_content["exercises"],
             "recommended": study_content["recommended"],
             "materials": [
-                {"key": key, "publication_ready": False}
-                for key in material_keys
+                {"key": key, "publication_ready": False} for key in material_keys
             ],
         }
         nodes.append(
@@ -1574,9 +1529,7 @@ def build() -> dict:
                     ],
                     # Local sidecars do not establish topic-level page ranges.
                     "slide_numbers_by_key": {},
-                    "lab_topic": (
-                        lab_materials[lab_key]["title"] if lab_key else None
-                    ),
+                    "lab_topic": (lab_materials[lab_key]["title"] if lab_key else None),
                     "location_label": location_label(
                         slide_keys,
                         supporting_keys,

@@ -15,7 +15,9 @@ def validate(course: Course, statuses: dict[str, str]) -> tuple[str, ...]:
 
     for edge in course.edges:
         if edge.source not in known or edge.target not in known:
-            errors.append(f"edge references an unknown topic: {edge.source} -> {edge.target}")
+            errors.append(
+                f"edge references an unknown topic: {edge.source} -> {edge.target}"
+            )
 
     incoming: dict[str, list[str]] = {topic.id: [] for topic in course.topics}
     for edge in course.edges:

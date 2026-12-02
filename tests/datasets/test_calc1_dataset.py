@@ -526,10 +526,7 @@ def archive_claims_text(raw: dict) -> str:
         "course": {
             "unassigned_materials": raw["course"]["unassigned_materials"],
         },
-        "nodes": [
-            {"reference": node["reference"]}
-            for node in raw["nodes"]
-        ],
+        "nodes": [{"reference": node["reference"]} for node in raw["nodes"]],
     }
     return json.dumps(archive, ensure_ascii=False).lower()
 

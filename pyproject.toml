@@ -9,7 +9,12 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["httpx2>=2.16", "jsonschema>=4.0", "pytest>=8.0"]
+dev = [
+  "httpx2>=2.16",
+  "jsonschema>=4.0",
+  "pytest>=8.0",
+  "ruff>=0.17.6",
+]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -17,6 +22,17 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/build_*_dataset.py" = ["E402", "I001"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

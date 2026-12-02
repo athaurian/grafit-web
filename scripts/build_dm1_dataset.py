@@ -16,7 +16,7 @@ SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 
-from _study_items import (  # noqa: E402
+from _study_items import (
     exercise as _exercise,
     reading as _reading,
     recommended as _recommended,
@@ -383,101 +383,42 @@ PREREQUISITE_LINKS: tuple[tuple[str, str], ...] = (
 
 
 MIT_6_042J = (
-    "https://ocw.mit.edu/courses/"
-    "6-042j-mathematics-for-computer-science-fall-2010"
+    "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010"
 )
 MIT_CHAPTERS = {
-    "1": (
-        f"{MIT_6_042J}/7853d585044ef21bce5f48ce5fc89d28_"
-        "MIT6_042JF10_chap01.pdf"
-    ),
-    "2": (
-        f"{MIT_6_042J}/38ca8d7baeedd6aa476010a0cbd041d0_"
-        "MIT6_042JF10_chap02.pdf"
-    ),
-    "3": (
-        f"{MIT_6_042J}/e5079d6e1b0dc66d426df26e05dee250_"
-        "MIT6_042JF10_chap03.pdf"
-    ),
-    "7": (
-        f"{MIT_6_042J}/efac321fdc8d0b27586ca35b04aab808_"
-        "MIT6_042JF10_chap07.pdf"
-    ),
-    "9": (
-        f"{MIT_6_042J}/c110f2c1483fd57a9c97ebde0be38f75_"
-        "MIT6_042JF10_chap09.pdf"
-    ),
-    "10": (
-        f"{MIT_6_042J}/18b5495f7408055f9679e3afebb108ab_"
-        "MIT6_042JF10_chap10.pdf"
-    ),
-    "11": (
-        f"{MIT_6_042J}/fd14182dfb1a679eda5cbd38c48c8bb5_"
-        "MIT6_042JF10_chap11.pdf"
-    ),
-    "13": (
-        f"{MIT_6_042J}/ddbf7b0dec318467d2a3bf1fa9191100_"
-        "MIT6_042JF10_chap13.pdf"
-    ),
+    "1": (f"{MIT_6_042J}/7853d585044ef21bce5f48ce5fc89d28_MIT6_042JF10_chap01.pdf"),
+    "2": (f"{MIT_6_042J}/38ca8d7baeedd6aa476010a0cbd041d0_MIT6_042JF10_chap02.pdf"),
+    "3": (f"{MIT_6_042J}/e5079d6e1b0dc66d426df26e05dee250_MIT6_042JF10_chap03.pdf"),
+    "7": (f"{MIT_6_042J}/efac321fdc8d0b27586ca35b04aab808_MIT6_042JF10_chap07.pdf"),
+    "9": (f"{MIT_6_042J}/c110f2c1483fd57a9c97ebde0be38f75_MIT6_042JF10_chap09.pdf"),
+    "10": (f"{MIT_6_042J}/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf"),
+    "11": (f"{MIT_6_042J}/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf"),
+    "13": (f"{MIT_6_042J}/ddbf7b0dec318467d2a3bf1fa9191100_MIT6_042JF10_chap13.pdf"),
 }
 MIT_ASSIGNMENTS = {
-    "1": (
-        f"{MIT_6_042J}/52e4d5a499a39c41c129e1eb4e831e20_"
-        "MIT6_042JF10_assn01.pdf"
-    ),
-    "2": (
-        f"{MIT_6_042J}/97ea9acefba52424851e51ff82d5a146_"
-        "MIT6_042JF10_assn02.pdf"
-    ),
-    "9": (
-        f"{MIT_6_042J}/634ff37bc1a5139ccdd58dc7494193f9_"
-        "MIT6_042JF10_assn09.pdf"
-    ),
+    "1": (f"{MIT_6_042J}/52e4d5a499a39c41c129e1eb4e831e20_MIT6_042JF10_assn01.pdf"),
+    "2": (f"{MIT_6_042J}/97ea9acefba52424851e51ff82d5a146_MIT6_042JF10_assn02.pdf"),
+    "9": (f"{MIT_6_042J}/634ff37bc1a5139ccdd58dc7494193f9_MIT6_042JF10_assn09.pdf"),
 }
 MIT_RECITATIONS = {
-    "1": (
-        f"{MIT_6_042J}/afcde74688c486d46d3b250326834b04_"
-        "MIT6_042JF10_rec01.pdf"
-    ),
+    "1": (f"{MIT_6_042J}/afcde74688c486d46d3b250326834b04_MIT6_042JF10_rec01.pdf"),
     "1-solutions": (
-        f"{MIT_6_042J}/a48e6fe503bf94a1ac3d78cb659026fc_"
-        "MIT6_042JF10_rec01_sol.pdf"
+        f"{MIT_6_042J}/a48e6fe503bf94a1ac3d78cb659026fc_MIT6_042JF10_rec01_sol.pdf"
     ),
-    "2": (
-        f"{MIT_6_042J}/16227ea7697c16790dd398f480d7ddfa_"
-        "MIT6_042JF10_rec02.pdf"
-    ),
-    "11": (
-        f"{MIT_6_042J}/fcc8472ce1c1ec54acfa6f4a476ac00d_"
-        "MIT6_042JF10_rec11.pdf"
-    ),
-    "12": (
-        f"{MIT_6_042J}/8aabc1050ffc9f74ceeea7b361a58b9c_"
-        "MIT6_042JF10_rec12.pdf"
-    ),
-    "14": (
-        f"{MIT_6_042J}/9e6b4446a65c81a796f8bdeb7b8c9efa_"
-        "MIT6_042JF10_rec14.pdf"
-    ),
+    "2": (f"{MIT_6_042J}/16227ea7697c16790dd398f480d7ddfa_MIT6_042JF10_rec02.pdf"),
+    "11": (f"{MIT_6_042J}/fcc8472ce1c1ec54acfa6f4a476ac00d_MIT6_042JF10_rec11.pdf"),
+    "12": (f"{MIT_6_042J}/8aabc1050ffc9f74ceeea7b361a58b9c_MIT6_042JF10_rec12.pdf"),
+    "14": (f"{MIT_6_042J}/9e6b4446a65c81a796f8bdeb7b8c9efa_MIT6_042JF10_rec14.pdf"),
     "14-solutions": (
-        f"{MIT_6_042J}/b6c5cecb1804b69a6ad12245303f2af3_"
-        "MIT6_042JF10_rec14_sol.pdf"
+        f"{MIT_6_042J}/b6c5cecb1804b69a6ad12245303f2af3_MIT6_042JF10_rec14_sol.pdf"
     ),
-    "15": (
-        f"{MIT_6_042J}/07bf26057bac1ee419e19006909bb9a2_"
-        "MIT6_042JF10_rec15.pdf"
-    ),
+    "15": (f"{MIT_6_042J}/07bf26057bac1ee419e19006909bb9a2_MIT6_042JF10_rec15.pdf"),
     "15-solutions": (
-        f"{MIT_6_042J}/a784497ca2bfa98ecb310214329c9b7e_"
-        "MIT6_042JF10_rec15_sol.pdf"
+        f"{MIT_6_042J}/a784497ca2bfa98ecb310214329c9b7e_MIT6_042JF10_rec15_sol.pdf"
     ),
-    "16": (
-        f"{MIT_6_042J}/4dd22b09832595a86fd4fcb9388661f1_"
-        "MIT6_042JF10_rec16.pdf"
-    ),
+    "16": (f"{MIT_6_042J}/4dd22b09832595a86fd4fcb9388661f1_MIT6_042JF10_rec16.pdf"),
     "16-solutions": (
-        f"{MIT_6_042J}/92126efe49394a8564aa0bf70aea3f37_"
-        "MIT6_042JF10_rec16_sol.pdf"
+        f"{MIT_6_042J}/92126efe49394a8564aa0bf70aea3f37_MIT6_042JF10_rec16_sol.pdf"
     ),
 }
 MIT_LECTURES = {
@@ -485,17 +426,14 @@ MIT_LECTURES = {
     "2": f"{MIT_6_042J}/resources/lecture-2-induction/",
     "3": f"{MIT_6_042J}/resources/lecture-3-strong-induction/",
     "11": (
-        f"{MIT_6_042J}/resources/"
-        "lecture-11-relations-partial-orders-and-scheduling/"
+        f"{MIT_6_042J}/resources/lecture-11-relations-partial-orders-and-scheduling/"
     ),
     "16": f"{MIT_6_042J}/resources/lecture-16-counting-rules-i/",
     "17": f"{MIT_6_042J}/resources/lecture-17-counting-rules-ii/",
 }
 FORALLX_HTML = "https://forallx.openlogicproject.org/html"
 OLP_BUILDS = "https://builds.openlogicproject.org"
-OLP_SETS = (
-    f"{OLP_BUILDS}/content/sets-functions-relations/sets/sets.pdf"
-)
+OLP_SETS = f"{OLP_BUILDS}/content/sets-functions-relations/sets/sets.pdf"
 OLP_SIZE_OF_SETS = (
     f"{OLP_BUILDS}/content/sets-functions-relations/"
     "size-of-sets/size-of-sets-complete.pdf"
@@ -1525,10 +1463,7 @@ STUDY_BY_TOPIC: dict[str, dict] = {
 
 def validate_study_content() -> None:
     """Check complete public coverage, stable IDs, and resolvable HTTPS links."""
-    topic_ids = {
-        f"dm1-w{week:02d}-{slug}"
-        for week, slug, _, _, _ in WEEK_META
-    }
+    topic_ids = {f"dm1-w{week:02d}-{slug}" for week, slug, _, _, _ in WEEK_META}
     if set(STUDY_BY_TOPIC) != topic_ids:
         raise ValueError("Study mappings do not match the curated topic inventory")
 
@@ -1590,18 +1525,11 @@ def practice_titles() -> dict[str, str]:
 
 def validate_practice_keys(titles: dict[str, str]) -> None:
     """Check complete practice coverage, unique assignment, and topic keys."""
-    topic_ids = {
-        f"dm1-w{week:02d}-{slug}"
-        for week, slug, _, _, _ in WEEK_META
-    }
+    topic_ids = {f"dm1-w{week:02d}-{slug}" for week, slug, _, _, _ in WEEK_META}
     unknown_topics = set(PRACTICE_KEYS_BY_TOPIC) - topic_ids
     if unknown_topics:
         raise ValueError("a practice material is assigned to an unknown topic")
-    assigned = [
-        key
-        for keys in PRACTICE_KEYS_BY_TOPIC.values()
-        for key in keys
-    ]
+    assigned = [key for keys in PRACTICE_KEYS_BY_TOPIC.values() for key in keys]
     if len(assigned) != len(set(assigned)):
         raise ValueError("a practice material is assigned more than once")
     if len(UNASSIGNED_PRACTICE_KEYS) != len(set(UNASSIGNED_PRACTICE_KEYS)):
@@ -1609,7 +1537,9 @@ def validate_practice_keys(titles: dict[str, str]) -> None:
     if set(assigned) & set(UNASSIGNED_PRACTICE_KEYS):
         raise ValueError("assigned and unassigned practice materials overlap")
     if set(assigned) | set(UNASSIGNED_PRACTICE_KEYS) != set(titles):
-        raise ValueError("practice material coverage does not match the curated inventory")
+        raise ValueError(
+            "practice material coverage does not match the curated inventory"
+        )
 
 
 def validate_material_keys(
@@ -1639,10 +1569,7 @@ def validate_material_keys(
 
 def validate_learning_links() -> None:
     """Check unique, forward-week links with one complete graph root."""
-    weeks = {
-        f"dm1-w{week:02d}-{slug}": week
-        for week, slug, _, _, _ in WEEK_META
-    }
+    weeks = {f"dm1-w{week:02d}-{slug}": week for week, slug, _, _, _ in WEEK_META}
     if len(PREREQUISITE_LINKS) != len(set(PREREQUISITE_LINKS)):
         raise ValueError("a learning progression link is listed more than once")
 
@@ -1668,10 +1595,7 @@ def build() -> dict:
     validate_practice_keys(practice_titles_by_key)
     validate_learning_links()
     validate_study_content()
-    prerequisites = {
-        f"dm1-w{week:02d}-{slug}": []
-        for week, slug, _, _, _ in WEEK_META
-    }
+    prerequisites = {f"dm1-w{week:02d}-{slug}": [] for week, slug, _, _, _ in WEEK_META}
     for source, target in PREREQUISITE_LINKS:
         prerequisites[target].append(source)
 
@@ -1701,8 +1625,7 @@ def build() -> dict:
                     "slide_file_titles": [titles[key] for key in slide_keys],
                     # Each complete deck is assigned to its curated topic.
                     "slide_numbers_by_key": {
-                        key: list(range(1, page_counts[key] + 1))
-                        for key in slide_keys
+                        key: list(range(1, page_counts[key] + 1)) for key in slide_keys
                     },
                     "lab_topic": None,
                     "location_label": location_label,

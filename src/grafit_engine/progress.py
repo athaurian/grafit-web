@@ -75,8 +75,7 @@ def import_all_progress(
                 raise ProgressError(f"unsupported status: {status}")
 
         result[course_id] = {
-            topic_id: statuses.get(topic_id, DEFAULT_STATUS)
-            for topic_id in topic_ids
+            topic_id: statuses.get(topic_id, DEFAULT_STATUS) for topic_id in topic_ids
         }
 
     if unknown_topics:

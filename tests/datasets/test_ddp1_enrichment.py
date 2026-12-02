@@ -143,12 +143,9 @@ def test_course_stays_unverified_and_exam_free():
     assert raw["course"]["publication_status"] == "pending_confirmation"
     assert raw["course"]["data_tier"] == "development_unverified"
     assert all(
-        node["reference"]["audit_status"] == "Not Audited"
-        for node in raw["nodes"]
+        node["reference"]["audit_status"] == "Not Audited" for node in raw["nodes"]
     )
-    assert all(
-        node["reference"]["publication_ready"] is False for node in raw["nodes"]
-    )
+    assert all(node["reference"]["publication_ready"] is False for node in raw["nodes"])
     assert all(node["reference"]["question_codes"] == [] for node in raw["nodes"])
 
     text = DATASET.read_text(encoding="utf-8")
@@ -202,11 +199,7 @@ def test_every_non_root_topic_has_an_incoming_edge():
         incoming[edge["to"]].append(edge["from"])
 
     assert incoming[ROOT_TOPIC] == []
-    assert all(
-        incoming[topic_id]
-        for topic_id in incoming
-        if topic_id != ROOT_TOPIC
-    )
+    assert all(incoming[topic_id] for topic_id in incoming if topic_id != ROOT_TOPIC)
 
 
 def test_prerequisites_mirror_incoming_edges_in_edge_order():
@@ -269,20 +262,14 @@ def test_learning_progression_passes_structural_validation():
 def test_public_oop_reference_is_published_through_the_study_schema():
     raw = read_json(DATASET)
     schema = read_json(SCHEMA)
-    bibliography_fields = set(
-        schema["$defs"]["bibliographyEntry"]["properties"]
-    )
-    entries = {
-        entry["id"]: entry for entry in raw["course"]["bibliography"]
-    }
+    bibliography_fields = set(schema["$defs"]["bibliographyEntry"]["properties"])
+    entries = {entry["id"]: entry for entry in raw["course"]["bibliography"]}
 
     assert set(entries["ddp1-classes-practice"]) <= bibliography_fields
     assert entries["ddp1-classes-practice"]["url"] == (
         "https://huggingface.co/spaces/ilma-mannix/latihan-object-classes"
     )
-    oop = next(
-        node for node in raw["nodes"] if node["id"] == "ddp1-w12-oop-classes"
-    )
+    oop = next(node for node in raw["nodes"] if node["id"] == "ddp1-w12-oop-classes")
     assert any(
         item["bibliography_id"] == "ddp1-classes-practice"
         for item in oop["study"]["exercises"]

@@ -1,5 +1,6 @@
 """Pure domain logic for Grafit, with no UI or server dependency."""
 
+from grafit_engine.course.course_loader import discover_courses, load_course
 from grafit_engine.course.model import (
     DEFAULT_STATUS,
     STATUSES,
@@ -14,7 +15,6 @@ from grafit_engine.course.model import (
     Topic,
     TopicStudy,
 )
-from grafit_engine.course.course_loader import discover_courses, load_course
 from grafit_engine.course.validation import validate
 from grafit_engine.graph import (
     Recommendation,

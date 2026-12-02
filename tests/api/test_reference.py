@@ -40,7 +40,9 @@ def test_present_topic_has_reference_details():
 
 def test_absent_topic_has_no_reference_files():
     course = load_course(DATASET)
-    topic = next(item for item in course.topics if item.reference.availability == "none")
+    topic = next(
+        item for item in course.topics if item.reference.availability == "none"
+    )
     assert topic.reference.slide_file_titles == ()
     assert topic.reference.slide_numbers_by_key == ()
     assert topic.reference.question_codes == ()

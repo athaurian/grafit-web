@@ -107,15 +107,11 @@ def test_material_keys_match_reference_pointers():
         slide_keys = [
             key for key in reference.material_keys if key.startswith("slide:")
         ]
-        lab_keys = [
-            key for key in reference.material_keys if key.startswith("lab:")
-        ]
+        lab_keys = [key for key in reference.material_keys if key.startswith("lab:")]
         assert len(slide_keys) == len(reference.slide_file_titles)
         assert len(lab_keys) == (1 if reference.lab_topic else 0)
         assert len(reference.material_keys) == len(set(reference.material_keys))
-        number_keys = {
-            key for key, _ in reference.slide_numbers_by_key
-        }
+        number_keys = {key for key, _ in reference.slide_numbers_by_key}
         assert number_keys <= set(slide_keys)
 
 
@@ -142,11 +138,7 @@ def test_deck_slide_numbers_are_bound_to_material_keys():
 
 def test_material_keys_are_unique_and_unassigned_material_is_explicit():
     course = load_course(DATASET)
-    assigned = [
-        key
-        for topic in course.topics
-        for key in topic.reference.material_keys
-    ]
+    assigned = [key for topic in course.topics for key in topic.reference.material_keys]
     unassigned = [material.key for material in course.unassigned_materials]
     assert len(assigned) == len(set(assigned))
     assert len(unassigned) == len(set(unassigned))
@@ -167,18 +159,14 @@ def test_slide_titles_match_slide_keys_for_every_course():
     for course in discover_courses(ROOT / "data" / "courses").values():
         for topic in course.topics:
             slide_keys = [
-                key
-                for key in topic.reference.material_keys
-                if key.startswith("slide:")
+                key for key in topic.reference.material_keys if key.startswith("slide:")
             ]
             assert len(topic.reference.slide_file_titles) == len(slide_keys)
 
 
 def test_week15_has_no_mismatched_material():
     course = load_course(DATASET)
-    topic = next(
-        item for item in course.topics if item.id == "ddp1-w15-advanced"
-    )
+    topic = next(item for item in course.topics if item.id == "ddp1-w15-advanced")
     assert topic.reference.availability == "none"
     assert topic.reference.material_keys == ()
     assert topic.reference.slide_file_titles == ()
@@ -186,9 +174,7 @@ def test_week15_has_no_mismatched_material():
 
 def test_week15_functional_topic_is_present():
     course = load_course(DATASET)
-    topic = next(
-        item for item in course.topics if item.id == "ddp1-w15-functional"
-    )
+    topic = next(item for item in course.topics if item.id == "ddp1-w15-functional")
     assert topic.week == 15
     assert topic.sub_cpmk == "Sub-CPMK 13"
     assert topic.title == "Lambda; iterator; generator; decorator"
@@ -211,8 +197,7 @@ def test_lab_references_are_normalized():
     assert labs[13] == "Lab 09"
     assert labs[14] is None
     assert all(
-        value is None or re.fullmatch(r"Lab \d{2}", value)
-        for value in labs.values()
+        value is None or re.fullmatch(r"Lab \d{2}", value) for value in labs.values()
     )
 
 
@@ -276,9 +261,7 @@ def test_dm1_schema_shape_and_weekly_order():
             "reference",
             "study",
         }
-        assert re.fullmatch(
-            r"dm1-w\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*", node["id"]
-        )
+        assert re.fullmatch(r"dm1-w\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*", node["id"])
         assert node["id"].startswith(f"dm1-w{node['week']:02d}-")
         assert set(node["reference"]) == {
             "availability",
@@ -308,10 +291,7 @@ def dm1_archive_claims_text(raw: dict) -> str:
         "course": {
             "unassigned_materials": raw["course"]["unassigned_materials"],
         },
-        "nodes": [
-            {"reference": node["reference"]}
-            for node in raw["nodes"]
-        ],
+        "nodes": [{"reference": node["reference"]} for node in raw["nodes"]],
     }
     return json.dumps(archive, ensure_ascii=False).lower()
 
@@ -370,10 +350,7 @@ def test_dm1_metadata_is_sanitized():
         raw["course"]["name"],
         raw["course"]["term"],
         raw["course"]["source_scope_label"],
-        *(
-            material["title"]
-            for material in raw["course"]["unassigned_materials"]
-        ),
+        *(material["title"] for material in raw["course"]["unassigned_materials"]),
     ]
     for node in raw["nodes"]:
         reference = node["reference"]
@@ -397,9 +374,7 @@ def test_dm1_metadata_is_sanitized():
 def test_dm1_material_keys_are_complete_unique_and_disjoint():
     raw = json.loads(DM1_DATASET.read_text(encoding="utf-8"))
     expected_slides = {
-        f"slide:md1-{number:03d}"
-        for number in range(1, 36)
-        if number != 26
+        f"slide:md1-{number:03d}" for number in range(1, 36) if number != 26
     }
     expected_practice = {f"practice:md1-{number:03d}" for number in range(1, 12)}
     assigned_slides = [

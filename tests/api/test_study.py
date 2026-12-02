@@ -131,7 +131,9 @@ def test_study_rejects_unknown_bibliography_and_material_key(tmp_path: Path) -> 
     assert any("unknown key: material:missing" in error for error in errors)
 
 
-def test_study_rejects_published_item_with_unpublished_bibliography(tmp_path: Path) -> None:
+def test_study_rejects_published_item_with_unpublished_bibliography(
+    tmp_path: Path,
+) -> None:
     raw = study_payload()
     raw["nodes"][0]["study"]["readings"][0]["bibliography_id"] = "course-guide"
     path = tmp_path / "study-unpublished-course.json"
@@ -239,13 +241,9 @@ def test_study_serializer_publishes_ready_items_only() -> None:
     )
     detail = _course_detail(altered)
 
-    assert [entry["id"] for entry in detail["bibliography"]] == [
-        "think-python-3e"
-    ]
+    assert [entry["id"] for entry in detail["bibliography"]] == ["think-python-3e"]
     first_out = detail["topics"][0]
-    assert [item["id"] for item in first_out["study"]["readings"]] == [
-        "reading:ready"
-    ]
+    assert [item["id"] for item in first_out["study"]["readings"]] == ["reading:ready"]
     assert first_out["study"]["readings"][0]["source"] == "Think Python"
     assert first_out["study"]["readings"][0]["url"] == (
         "https://allendowney.github.io/ThinkPython/"
@@ -256,9 +254,7 @@ def test_study_serializer_publishes_ready_items_only() -> None:
     assert [item["id"] for item in first_out["study"]["recommended"]] == [
         "recommended:ready"
     ]
-    assert [item["key"] for item in first_out["study"]["materials"]] == [
-        "slide:221212"
-    ]
+    assert [item["key"] for item in first_out["study"]["materials"]] == ["slide:221212"]
     assert first_out["study"]["materials"][0]["kind"] == "slide"
     assert first_out["study"]["materials"][0]["title"] == (
         "01 - Introduction to Programming and Computer System"

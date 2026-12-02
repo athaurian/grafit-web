@@ -33,7 +33,9 @@ def published(items: list[dict]) -> list[dict]:
 
 
 def resolved_url(item: dict, bibliography: dict[str, dict]) -> str | None:
-    return item.get("url") or bibliography.get(item.get("bibliography_id"), {}).get("url")
+    return item.get("url") or bibliography.get(item.get("bibliography_id"), {}).get(
+        "url"
+    )
 
 
 @pytest.mark.parametrize("course_id", sorted(COURSE_FILES))
@@ -171,7 +173,12 @@ def test_all_courses_keep_progress_out_of_the_course_model() -> None:
             ROOT / "research" / "inventories" / "ddp1-files.csv",
             ROOT / "research" / "inventories" / "ddp1-course-links.json",
             ROOT / "research" / "deck" / "ddp1-101" / "ddp1-101-metadata.json",
-            ROOT / "research" / "scele" / "ddp1" / "admin" / "221198-jadwal-perkuliahan.txt",
+            ROOT
+            / "research"
+            / "scele"
+            / "ddp1"
+            / "admin"
+            / "221198-jadwal-perkuliahan.txt",
         )
     ),
     reason="the ignored local research archive is required to rebuild DDP 1",

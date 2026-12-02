@@ -19,7 +19,7 @@ SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 
-from _study_items import (  # noqa: E402
+from _study_items import (
     exercise as _exercise,
     reading as _reading,
     recommended as _recommended,
@@ -1434,7 +1434,9 @@ def validate_study_content() -> None:
         raise ValueError("Study requires at least three unique bibliography entries")
     for entry in bibliography.values():
         if not entry["publication_ready"] or not entry["url"].startswith("https://"):
-            raise ValueError(f"unpublished or non-HTTPS bibliography entry: {entry['id']}")
+            raise ValueError(
+                f"unpublished or non-HTTPS bibliography entry: {entry['id']}"
+            )
 
     seen_ids: set[str] = set()
     minimums = {"readings": 2, "exercises": 2, "recommended": 1}
@@ -1589,7 +1591,9 @@ def main() -> None:
     unassigned = len(dataset["course"]["unassigned_materials"])
     readings = sum(len(node["study"]["readings"]) for node in dataset["nodes"])
     exercises = sum(len(node["study"]["exercises"]) for node in dataset["nodes"])
-    recommendations = sum(len(node["study"]["recommended"]) for node in dataset["nodes"])
+    recommendations = sum(
+        len(node["study"]["recommended"]) for node in dataset["nodes"]
+    )
     write_course(OUTPUT, dataset)
     print(
         f"wrote {OUTPUT} with {len(dataset['nodes'])} topics, "

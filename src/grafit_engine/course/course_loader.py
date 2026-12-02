@@ -64,10 +64,15 @@ def _parse_reference(raw: dict[str, Any], where: str) -> Reference:
     supporting_keys = [material.key for material in supporting_materials]
     if len(supporting_keys) != len(set(supporting_keys)):
         raise CourseError(f"{where}: field supporting_materials contains duplicates")
-    if any(material.kind not in {"material", "practice"} for material in supporting_materials):
+    if any(
+        material.kind not in {"material", "practice"}
+        for material in supporting_materials
+    ):
         raise CourseError(f"{where}: supporting materials must be material or practice")
     if not set(supporting_keys) <= set(material_keys):
-        raise CourseError(f"{where}: supporting material keys must appear in material_keys")
+        raise CourseError(
+            f"{where}: supporting material keys must appear in material_keys"
+        )
     slide_numbers_by_key = _field(raw, "slide_numbers_by_key", dict, where)
     if lab is not None and not isinstance(lab, str):
         raise CourseError(f"{where}: field lab_topic has the wrong type")
@@ -79,7 +84,9 @@ def _parse_reference(raw: dict[str, Any], where: str) -> Reference:
             raise CourseError(f"{where}: field slide_numbers_by_key has the wrong type")
         for number in numbers:
             if isinstance(number, bool) or not isinstance(number, int):
-                raise CourseError(f"{where}: field slide_numbers_by_key has the wrong item type")
+                raise CourseError(
+                    f"{where}: field slide_numbers_by_key has the wrong item type"
+                )
         parsed_slide_numbers.append((key, tuple(numbers)))
     return Reference(
         availability=_field(raw, "availability", str, where),
@@ -236,9 +243,7 @@ def _parse_study(raw: Any, where: str) -> TopicStudy:
             )
         key = _field(value, "key", str, f"{where} materials {index}")
         if not key:
-            raise CourseError(
-                f"{where} materials {index}: field key must not be empty"
-            )
+            raise CourseError(f"{where} materials {index}: field key must not be empty")
         materials.append(
             StudyMaterial(
                 key=key,

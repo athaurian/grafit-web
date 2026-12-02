@@ -10,8 +10,7 @@ def _reference_out(reference: Any) -> dict[str, Any]:
         "availability": reference.availability,
         "slide_file_titles": list(reference.slide_file_titles),
         "slide_numbers_by_key": {
-            key: list(numbers)
-            for key, numbers in reference.slide_numbers_by_key
+            key: list(numbers) for key, numbers in reference.slide_numbers_by_key
         },
         "lab_topic": reference.lab_topic,
         "location_label": reference.location_label,
@@ -43,9 +42,7 @@ def _published_study_items(
             if item.bibliography_id
             else None
         )
-        if item.bibliography_id and (
-            entry is None or not entry.publication_ready
-        ):
+        if item.bibliography_id and (entry is None or not entry.publication_ready):
             continue
         result.append(
             {
@@ -67,9 +64,7 @@ def _study_material_out(
 ) -> dict[str, Any] | None:
     if key.startswith("slide:"):
         slide_keys = [
-            item
-            for item in reference.material_keys
-            if item.startswith("slide:")
+            item for item in reference.material_keys if item.startswith("slide:")
         ]
         if key not in slide_keys:
             return None

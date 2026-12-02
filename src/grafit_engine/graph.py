@@ -56,9 +56,7 @@ def ancestors(course: Course, topic_id: str) -> dict[str, int]:
 
 def labels(course: Course) -> dict[str, str]:
     """Return a display label for every topic."""
-    return {
-        topic.id: f"Week {topic.week}, {topic.title}" for topic in course.topics
-    }
+    return {topic.id: f"Week {topic.week}, {topic.title}" for topic in course.topics}
 
 
 def recommend(course: Course, statuses: dict[str, str]) -> Recommendation:
@@ -70,7 +68,9 @@ def recommend(course: Course, statuses: dict[str, str]) -> Recommendation:
         topic.id
         for topic in course.topics
         if statuses.get(topic.id, "Missing") != "Covered"
-        and all(statuses.get(item, "Missing") == "Covered" for item in prereqs[topic.id])
+        and all(
+            statuses.get(item, "Missing") == "Covered" for item in prereqs[topic.id]
+        )
     ]
     eligible.sort(
         key=lambda topic_id: (
@@ -96,7 +96,9 @@ def recommend(course: Course, statuses: dict[str, str]) -> Recommendation:
         if statuses.get(topic.id) == "Covered":
             continue
         unmet = tuple(
-            item for item in prereqs[topic.id] if statuses.get(item, "Missing") != "Covered"
+            item
+            for item in prereqs[topic.id]
+            if statuses.get(item, "Missing") != "Covered"
         )
         if unmet:
             blocked.append((len(unmet), weeks[topic.id], topic.id, unmet))
