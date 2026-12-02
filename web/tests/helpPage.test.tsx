@@ -69,6 +69,13 @@ describe("HelpPage content", () => {
     expect(dark).toContain("Switch between the dark and light themes.");
     expect(darkSwitch).not.toContain("selected=");
     expect(lightSwitch).toContain("selected=");
+    expect(dark).toContain('data-icon="dark-mode"');
+    expect(light).toContain('data-icon="light-mode"');
+    expect(dark).not.toContain('data-icon="light-mode"');
+    expect(light).not.toContain('data-icon="dark-mode"');
+    expect(dark.indexOf('class="gf-help-theme-switch"')).toBeLessThan(
+      dark.indexOf('data-icon="dark-mode"'),
+    );
     expect(dark.indexOf('class="gf-help-theme-row"')).toBeLessThan(
       dark.indexOf('class="gf-help-intro"'),
     );
@@ -190,6 +197,7 @@ describe("HelpPage content", () => {
     const group = css.match(/\.gf-help-group > h3 \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const lead = css.match(/\.gf-help-lead \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const top = css.match(/\.gf-help-top \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const themeRow = css.match(/\.gf-help-theme-row \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(row).toContain("grid-template-columns: 160px minmax(0, 1fr)");
     expect(symbol).toContain("box-sizing: border-box");
@@ -205,6 +213,9 @@ describe("HelpPage content", () => {
     expect(lead).toContain("gap: var(--gf-space-8)");
     expect(top).toContain("flex-wrap: wrap");
     expect(top).toContain("justify-content: space-between");
+    expect(themeRow).toContain("display: inline-flex");
+    expect(themeRow).toContain("gap: var(--gf-space-8)");
+    expect(themeRow).not.toContain("background:");
     expect(css).not.toContain(".gf-help-about {");
   });
 });
