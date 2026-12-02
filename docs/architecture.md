@@ -169,7 +169,8 @@ The shell uses the Material 3 breakpoint scale.
 
 ### Interaction
 
-- Week and break overlays are absent. A 24px dot grid follows panning, wheel input zooms at the pointer, and controls zoom at the viewport center
+- Week and break overlays are absent. A 24-unit graph-space dot grid pans and zooms with the graph, and dots keep a constant screen size
+- Wheel input zooms at the pointer, and controls zoom at the viewport center
 - Touch supports single-finger panning, pinch zoom around the gesture midpoint, and double-tap zoom at the tap point
 - A second pointer starts pinch mode instead of replacing the active pan anchor, and gestures suppress node activation
 - Fast pan releases continue with decaying inertia unless reduced motion is requested

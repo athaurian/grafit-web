@@ -676,6 +676,27 @@ describe("DagView SSR", () => {
     }
   });
 
+  test("anchors the dot grid inside the transformed graph content", () => {
+    const markup = renderDag(chainCourse());
+    const contentStart = markup.indexOf('class="gf-dag-content');
+    const gridTag = markup.match(/<rect\b[^>]*\bfill="url\(#gf-dag-grid\)"[^>]*>/)?.[0];
+    const patternTag = markup.match(/<pattern\b[^>]*\bid="gf-dag-grid"[^>]*>/)?.[0];
+    const dotTag = markup.match(/<circle\b[^>]*\bclass="gf-dag-grid-dot"[^>]*>/)?.[0];
+    if (!gridTag || !patternTag || !dotTag) {
+      throw new Error("Missing graph grid");
+    }
+
+    expect(contentStart).toBeGreaterThanOrEqual(0);
+    expect(markup.indexOf(gridTag)).toBeGreaterThan(contentStart);
+    expect(markup.indexOf(gridTag)).toBeLessThan(markup.indexOf('class="gf-dag-edge'));
+    expect(attribute(gridTag, "aria-hidden")).toBe("true");
+    expect(attribute(gridTag, "pointer-events")).toBe("all");
+    expect(gridTag).not.toContain("patternTransform");
+    expect(patternTag).toContain('patternUnits="userSpaceOnUse"');
+    expect(patternTag).not.toContain("patternTransform");
+    expect(attribute(dotTag, "r")).toBe("0.8");
+  });
+
   test("uses the polished topic label for the root node", () => {
     const originalTitle = "Original introduction wording";
     const markup = renderDag(

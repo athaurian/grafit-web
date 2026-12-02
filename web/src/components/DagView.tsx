@@ -1086,9 +1086,22 @@ export function DagView({
     return !incident;
   }
 
-  const gridX = ((offset.x % GRID_STEP) + GRID_STEP) % GRID_STEP;
-  const gridY = ((offset.y % GRID_STEP) + GRID_STEP) % GRID_STEP;
-  const gridOpacity = scale < 0.5 ? 0.08 : 0.2;
+  // Cover the viewport at the zoom floor so the grid never ends while panning.
+  const gridPadding = PAN_PADDING / zoomFloor + PAN_PADDING;
+  const gridSpan =
+    Math.max(
+      graphLayout.width,
+      graphLayout.height,
+      size.width / zoomFloor,
+      size.height / zoomFloor,
+    ) +
+    gridPadding * 2;
+  const gridRect = {
+    x: graphLayout.width / 2 - gridSpan / 2,
+    y: graphLayout.height / 2 - gridSpan / 2,
+    width: gridSpan,
+    height: gridSpan,
+  };
   const relationshipTopic = activeTopic ?? selectedTopic;
   const renderGroups = groupEdgeSegments(graphLayout.segments, (edge) => {
     const selected = edgeSelected(edge);
@@ -1131,7 +1144,6 @@ export function DagView({
           style={
             {
               "--gf-dag-scale": scale,
-              "--gf-grid-opacity": gridOpacity,
             } as React.CSSProperties
           }
           width="100%"
@@ -1150,18 +1162,10 @@ export function DagView({
               width={GRID_STEP}
               height={GRID_STEP}
               patternUnits="userSpaceOnUse"
-              patternTransform={`translate(${gridX} ${gridY})`}
             >
-              <circle cx={1} cy={1} r={0.8} className="gf-dag-grid-dot" />
+              <circle cx={1} cy={1} r={0.8 / scale} className="gf-dag-grid-dot" />
             </pattern>
           </defs>
-
-          <rect
-            width="100%"
-            height="100%"
-            fill="url(#gf-dag-grid)"
-            pointerEvents="all"
-          />
 
           <g
             className={`gf-dag-content${panning || inertiaActive || wheelDirect ? " is-direct" : ""}`}
@@ -1170,6 +1174,12 @@ export function DagView({
               transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
             }}
           >
+            <rect
+              {...gridRect}
+              fill="url(#gf-dag-grid)"
+              pointerEvents="all"
+              aria-hidden="true"
+            />
             {renderGroups.map((group) => {
               const indices = group.edges.map((edge) => edge.index);
               return (
