@@ -144,6 +144,15 @@ The shell uses the Material 3 breakpoint scale.
 | `surface-container-high`    | Warning cards, menus, dialogs, graph controls, and the status trigger  |
 | `surface-container-highest` | Meter tracks, keycaps, icon tiles, and active layers                   |
 
+### Color contrast
+
+- System roles use exact M3 HCT tones with each color family's existing hue and chroma
+- Text role pairs meet 4.5:1 in both themes
+- The graph grid uses `--gf-dag-grid-color` at a 2:1 floor against `surface-container-lowest`
+- The base graph edge uses `--gf-dag-edge-base` at a 3:1 floor against `surface-container-lowest`
+- Source pills use a 12% tint and meet 4.5:1 in both themes
+- `web/tests/themeContrast.test.ts` enforces every contrast floor
+
 ## Graph behavior
 
 ### Placement

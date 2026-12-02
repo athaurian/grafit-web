@@ -22,63 +22,56 @@
 :root {
   color-scheme: dark;
 
-  /* M3 reference palettes for the monochrome dark scheme */
-  --md-ref-palette-neutral0: #000000;
-  --md-ref-palette-neutral10: #1b1b1b;
-  --md-ref-palette-neutral20: #303030;
-  --md-ref-palette-neutral30: #464646;
-  --md-ref-palette-neutral40: #5f5f5f;
-  --md-ref-palette-neutral70: #b0b0b0;
-  --md-ref-palette-neutral80: #c8c8c8;
-  --md-ref-palette-neutral90: #e6e6e6;
-  --md-ref-palette-neutral-variant20: #333333;
-  --md-ref-palette-neutral-variant30: #484848;
-  --md-ref-palette-neutral-variant60: #949494;
-  --md-ref-palette-neutral-variant80: #c8c8c8;
-  --md-ref-palette-neutral-variant90: #e6e6e6;
-  --md-ref-palette-error20: #601410;
-  --md-ref-palette-error30: #8c1d18;
-  --md-ref-palette-error80: #f2b8b5;
-  --md-ref-palette-error90: #f9dedc;
-
-  /* M3 system color roles, monochrome dark. Tertiary follows strict M3 tone 80. */
-  --md-sys-color-primary: #a8c7fa;
-  --md-sys-color-on-primary: #0a3057;
-  --md-sys-color-primary-container: #1e3a5f;
-  --md-sys-color-on-primary-container: #d9e7ff;
-  --md-sys-color-secondary: #e5c07b;
-  --md-sys-color-on-secondary: #3a2e16;
-  --md-sys-color-secondary-container: #51432a;
-  --md-sys-color-on-secondary-container: #f8dfb0;
-  --md-sys-color-tertiary: #a6d3b5;
+  /* M3 system color roles, exact HCT tones with preserved family hues. */
+  --md-sys-color-primary: #a9c8fb;
+  --md-sys-color-on-primary: #0c3158;
+  --md-sys-color-primary-container: #2d486d;
+  --md-sys-color-on-primary-container: #d5e3fb;
+  --md-sys-color-secondary: #e7c17c;
+  --md-sys-color-on-secondary: #3b2f17;
+  --md-sys-color-secondary-container: #53452c;
+  --md-sys-color-on-secondary-container: #f9e0b1;
+  --md-sys-color-tertiary: #a4d1b3;
   --md-sys-color-on-tertiary: #0d3821;
-  --md-sys-color-tertiary-container: #274936;
-  --md-sys-color-on-tertiary-container: #c2ead2;
+  --md-sys-color-tertiary-container: #2c4e3a;
+  --md-sys-color-on-tertiary-container: #c4ecd4;
   --md-sys-color-error: #f2b8b5;
   --md-sys-color-on-error: #601410;
-  --md-sys-color-error-container: #8c1d18;
-  --md-sys-color-on-error-container: #f9dedc;
-  --md-sys-color-background: #1b1b1b;
-  --md-sys-color-on-background: #e6e6e6;
-  --md-sys-color-surface: #1b1b1b;
-  --md-sys-color-on-surface: #e6e6e6;
-  --md-sys-color-surface-variant: #484848;
-  --md-sys-color-on-surface-variant: #c8c8c8;
-  --md-sys-color-outline: #949494;
-  --md-sys-color-outline-variant: #3d3d3d;
-  --md-sys-color-inverse-surface: #e6e6e6;
+  --md-sys-color-error-container: #8a1b17;
+  --md-sys-color-on-error-container: #f7dcda;
+  --md-sys-color-background: #131313;
+  --md-sys-color-on-background: #e2e2e2;
+  --md-sys-color-surface: #131313;
+  --md-sys-color-on-surface: #e2e2e2;
+  --md-sys-color-surface-variant: #474747;
+  --md-sys-color-on-surface-variant: #c6c6c6;
+  --md-sys-color-outline: #919191;
+  --md-sys-color-outline-variant: #474747;
+  --md-sys-color-inverse-surface: #e2e2e2;
   --md-sys-color-inverse-on-surface: #303030;
-  --md-sys-color-inverse-primary: #0a3057;
+  --md-sys-color-inverse-primary: #416089;
   --md-sys-color-surface-tint: var(--md-sys-color-primary);
   --md-sys-color-shadow: #000000;
   --md-sys-color-scrim: #000000;
 
   /* Surface container steps */
-  --md-sys-color-surface-container-lowest: #000000;
-  --md-sys-color-surface-container-low: #141414;
-  --md-sys-color-surface-container: #1b1b1b;
-  --md-sys-color-surface-container-high: #262626;
-  --md-sys-color-surface-container-highest: #303030;
+  --md-sys-color-surface-container-lowest: #0e0e0e;
+  --md-sys-color-surface-container-low: #131313;
+  --md-sys-color-surface-container: #20201f;
+  --md-sys-color-surface-container-high: #2a2a2a;
+  --md-sys-color-surface-container-highest: #353535;
+
+  /* Graph contrast floors, measured against surface-container-lowest */
+  --gf-dag-grid-color: color-mix(
+    in srgb,
+    var(--md-sys-color-outline) 57%,
+    var(--md-sys-color-surface-container-lowest)
+  );
+  --gf-dag-edge-base: color-mix(
+    in srgb,
+    var(--md-sys-color-outline) 66%,
+    var(--md-sys-color-surface-container-lowest)
+  );
 
   /* Semantic study status roles */
   --gf-status-covered: var(--md-sys-color-tertiary);
@@ -222,43 +215,49 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  /* M3 system color roles, monochrome light */
-  --md-sys-color-primary: #2f5fa8;
+  /* M3 system color roles, exact HCT tones with preserved family hues. */
+  --md-sys-color-primary: #2d5ea6;
   --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #d9e7ff;
-  --md-sys-color-on-primary-container: #0a3057;
-  --md-sys-color-secondary: #6b5210;
+  --md-sys-color-primary-container: #d5e3fb;
+  --md-sys-color-on-primary-container: #001c39;
+  --md-sys-color-secondary: #755b19;
   --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #f8dfb0;
-  --md-sys-color-on-secondary-container: #3a2e16;
-  --md-sys-color-tertiary: #2e6b4f;
+  --md-sys-color-secondary-container: #f9e0b1;
+  --md-sys-color-on-secondary-container: #241a05;
+  --md-sys-color-tertiary: #2c694d;
   --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #c2ead2;
-  --md-sys-color-on-tertiary-container: #0d3821;
-  --md-sys-color-error: #b3261e;
+  --md-sys-color-tertiary-container: #c4ecd4;
+  --md-sys-color-on-tertiary-container: #00210f;
+  --md-sys-color-error: #b4271f;
   --md-sys-color-on-error: #ffffff;
-  --md-sys-color-error-container: #f9dedc;
-  --md-sys-color-on-error-container: #601410;
-  --md-sys-color-background: #fafafa;
+  --md-sys-color-error-container: #f7dcda;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-background: #f9f9f9;
   --md-sys-color-on-background: #1b1b1b;
-  --md-sys-color-surface: #fafafa;
+  --md-sys-color-surface: #f9f9f9;
   --md-sys-color-on-surface: #1b1b1b;
   --md-sys-color-surface-variant: #e2e2e2;
-  --md-sys-color-on-surface-variant: #464646;
-  --md-sys-color-outline: #757575;
-  --md-sys-color-outline-variant: #c7c7c7;
+  --md-sys-color-on-surface-variant: #474747;
+  --md-sys-color-outline: #777777;
+  --md-sys-color-outline-variant: #c6c6c6;
   --md-sys-color-inverse-surface: #303030;
-  --md-sys-color-inverse-on-surface: #f5f5f5;
-  --md-sys-color-inverse-primary: #a8c7fa;
+  --md-sys-color-inverse-on-surface: #f1f1f1;
+  --md-sys-color-inverse-primary: #a9c8fb;
   --md-sys-color-shadow: #000000;
   --md-sys-color-scrim: #000000;
 
   /* Surface container steps */
   --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f5f5f5;
-  --md-sys-color-surface-container: #efefef;
-  --md-sys-color-surface-container-high: #e6e6e6;
-  --md-sys-color-surface-container-highest: #dcdcdc;
+  --md-sys-color-surface-container-low: #f3f3f3;
+  --md-sys-color-surface-container: #eeeeee;
+  --md-sys-color-surface-container-high: #e8e8e8;
+  --md-sys-color-surface-container-highest: #e2e2e2;
+
+  --gf-dag-edge-base: color-mix(
+    in srgb,
+    var(--md-sys-color-outline) 85%,
+    var(--md-sys-color-surface-container-lowest)
+  );
 
   /* Study source pill tones */
   --gf-pill-book: #6a4fb5;
@@ -484,7 +483,7 @@ select:focus-visible,
   }
 }
 .gf-drawer::backdrop {
-  background: rgb(0 0 0 / 0.48);
+  background: color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent);
   opacity: 1;
   transition: opacity var(--gf-panel-duration) linear;
 }
@@ -1403,7 +1402,7 @@ md-menu {
   overflow: hidden;
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-large);
-  background: var(--md-sys-color-surface-container-low);
+  background: var(--md-sys-color-surface-container-lowest);
   cursor: grab;
   touch-action: none;
 }
@@ -1411,11 +1410,7 @@ md-menu {
   cursor: grabbing;
 }
 .gf-dag {
-  --gf-dag-edge-color: color-mix(
-    in srgb,
-    var(--md-sys-color-outline) 58%,
-    var(--md-sys-color-surface-container-lowest)
-  );
+  --gf-dag-edge-color: var(--gf-dag-edge-base);
   --gf-dag-edge-dim-color: color-mix(
     in srgb,
     var(--gf-dag-edge-color) 18%,
@@ -1477,8 +1472,7 @@ md-menu {
   height: 48px;
 }
 .gf-dag-grid-dot {
-  fill: var(--md-sys-color-outline);
-  opacity: var(--gf-grid-opacity, 0.2);
+  fill: var(--gf-dag-grid-color);
 }
 .gf-dag-controls {
   position: absolute;
@@ -2300,7 +2294,7 @@ a.gf-study-row:focus-visible {
   margin-right: var(--gf-space-2);
   padding: 3px var(--gf-space-6);
   border-radius: var(--md-sys-shape-corner-full);
-  background: color-mix(in srgb, var(--gf-source-color) 16%, transparent);
+  background: color-mix(in srgb, var(--gf-source-color) 12%, transparent);
   color: var(--gf-source-color);
   font-size: 11px;
   font-weight: 500;

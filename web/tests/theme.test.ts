@@ -32,8 +32,8 @@ describe("theme tokens", () => {
     const light = css.match(/:root\[data-theme="light"\] \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(light).toContain("color-scheme: light");
-    expect(light).toContain("--md-sys-color-primary: #2f5fa8");
-    expect(light).toContain("--md-sys-color-surface: #fafafa");
+    expect(light).toContain("--md-sys-color-primary: #2d5ea6");
+    expect(light).toContain("--md-sys-color-surface: #f9f9f9");
     expect((light.match(/--gf-pill-[a-z]+:/g) ?? []).length).toBe(13);
     expect(css).toContain(
       "--md-switch-selected-track-color: var(--md-sys-color-primary)",
