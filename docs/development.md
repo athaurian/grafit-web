@@ -4,35 +4,51 @@ This guide covers repository work and implementation conventions.
 
 ## Repository layout
 
-| Path | Responsibility |
-| :--- | :------------- |
+| Path                | Responsibility                                                                             |
+| :------------------ | :----------------------------------------------------------------------------------------- |
 | `src/grafit_engine` | Domain models, course discovery, graph validation, recommendations, and progress documents |
-| `src/grafit_server` | FastAPI routes, Pydantic contracts, and static frontend serving |
-| `web/src` | React application, Material Web setup, graph layout, and styles |
-| `web/tests` | Frontend layout and component tests |
-| `data/courses` | Course JSON files and the authoritative schema |
-| `scripts` | Offline dataset builders |
-| `tests` | Backend API, dataset, graph, progress, and validation tests |
-| `docs` | Current guides |
+| `src/grafit_server` | FastAPI routes, Pydantic contracts, and static frontend serving                            |
+| `web/src`           | React application, Material Web setup, graph layout, and styles                            |
+| `web/tests`         | Frontend layout and component tests                                                        |
+| `data/courses`      | Course JSON files and the authoritative schema                                             |
+| `scripts`           | Offline dataset builders                                                                   |
+| `tests`             | Backend API, dataset, graph, progress, and validation tests                                |
+| `docs`              | Current guides                                                      |
 
 ## Commands
 
-Run backend commands from the repository root. Run frontend commands from `web/`.
+Run commands from the repository root unless a row says otherwise.
 
-The full backend suite requires local `research/` inputs for the DDP 1, Calculus 1, and PSD dataset tests.
+| Task                            | Command                          |
+| :------------------------------ | :------------------------------- |
+| Install both toolchains         | `make install`                   |
+| Run every check                 | `make check`                     |
+| Apply formatting and lint fixes | `make format`                    |
+| Run the backend test suite      | `uv run pytest`                  |
+| Run the frontend test suite     | `cd web && bun test`             |
+| Build the production frontend   | `cd web && bun run build`        |
+| Build the state previews        | `cd web && bun run states:build` |
 
-```bash
-# Run the backend test suite
-uv run pytest
+`make check` runs the following checks:
 
-# Run the frontend test suite
-bun test
+- Ruff and ESLint
+- Prettier
+- Both test suites
+- The production build
+- The state preview build
 
-# Typecheck and build the production frontend
-bun run build
-```
+Build and test notes:
 
-The frontend build regenerates icon data, runs `tsc --noEmit`, then runs Vite. A successful build requires all three steps to pass.
+- The backend test suite requires local `research/` inputs for the DDP 1, Calculus 1, and PSD dataset tests. Those tests skip automatically when the ignored research directories are absent
+- The frontend build regenerates icon data, runs `tsc --noEmit`, then runs Vite. A successful build requires all three steps to pass
+
+## Tooling
+
+- Ruff checks and formats Python
+- ESLint checks TypeScript and React hooks
+- Prettier checks TypeScript and CSS
+- Prettier checks Markdown and YAML
+- The Makefile is the single entry point for local and CI checks
 
 ## Test coverage
 
@@ -78,12 +94,12 @@ The complete backend and repository rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Change workflow
 
-| Change | Required verification |
-| :----- | :------------------- |
-| Python engine or server code | Run `uv run pytest` |
-| Frontend code | Run `bun test` and `bun run build` |
-| Course JSON or schema | Run `uv run python -m jsonschema -i data/courses/<course>.json data/courses/course.schema.json`, run backend tests, and restart the API after course JSON changes |
-| Documentation | Check style and verify relative links |
+| Change                | Required verification                                                          |
+| :-------------------- | :----------------------------------------------------------------------------- |
+| All changes           | Run `make check`                                                               |
+| Course JSON or schema | Run `make check`, validate against the schema, and restart the API after edits |
+
+Validate a course file with `uv run python -m jsonschema -i data/courses/<course>.json data/courses/course.schema.json`.
 
 ## Documentation structure
 

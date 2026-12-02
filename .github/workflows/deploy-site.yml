@@ -13,7 +13,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: |
+          uv sync --frozen
+          cd web && bun install --frozen-lockfile
+
+      - name: Run checks
+        run: make check
+
+      - name: Check generated files
+        run: git diff --exit-code -- web/src/icons.ts web/states
+
   build:
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - name: Check out source

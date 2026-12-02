@@ -6,14 +6,18 @@ These rules apply to every file in this repository. They describe current behavi
 
 Run these from the repository root unless a row says otherwise.
 
-| Task | Command |
-| :--- | :------ |
-| Sync Python dependencies | `uv sync` |
-| Run the API with reload | `uv run uvicorn grafit_server.app:app --reload` |
-| Build the frontend | `cd web && bun install && bun run build` |
-| Run the tests | `uv run pytest` |
+| Task                     | Command                                         |
+| :----------------------- | :---------------------------------------------- |
+| Install both toolchains  | `make install`                                  |
+| Run every check          | `make check`                                    |
+| Apply fixes              | `make format`                                   |
+| Sync Python dependencies | `uv sync`                                       |
+| Run the API with reload  | `uv run uvicorn grafit_server.app:app --reload` |
+| Build the frontend       | `cd web && bun run build`                       |
+| Run the backend tests    | `uv run pytest`                                 |
+| Run the frontend tests   | `cd web && bun test`                            |
 
-Use `uv run` for every Python command so the locked environment is used. Use `bun` for frontend installs and scripts. The test suite must pass before you finish a change.
+Use `uv run` for every Python command so the locked environment is used. Use `bun` for frontend installs and scripts. Run `make check` before you finish a change. All checks and builds must pass.
 
 ## Architecture boundaries
 
@@ -51,10 +55,10 @@ Use `uv run` for every Python command so the locked environment is used. Use `bu
 
 `data/courses/course.schema.json` is the single authoritative definition of a course JSON file. Update it in the same change as any structural edit to a course file. Validate a course against it before committing a new course.
 
-| File | Top level keys |
-| :--- | :------------- |
-| Course | `schema_version`, `course`, `nodes`, `edges` |
-| Progress | `schema_version`, `course_id`, `statuses` |
+| File     | Top level keys                               |
+| :------- | :------------------------------------------- |
+| Course   | `schema_version`, `course`, `nodes`, `edges` |
+| Progress | `schema_version`, `course_id`, `statuses`    |
 
 - Edge endpoints are topic ids
 - Authored learning edges are illustrative and unaudited unless `audit_status` says otherwise
@@ -82,4 +86,5 @@ Use `uv run` for every Python command so the locked environment is used. Use `bu
 
 Write documentation in English. Never use the em dash character. Never use semicolons in prose. Avoid the `label: explanation` colon pattern in prose, and use a table or a new sentence instead. A colon at the end of a lead-in to a list or a code block is acceptable. Do not put a trailing period on unordered list items.
 
+- Prettier formats the frontend sources and documentation. Run `make format` after edits
 - Use `docs/architecture.md` and `README.md` for current state

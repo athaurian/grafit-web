@@ -34,11 +34,12 @@ Requirements:
 Run these commands from the repository root:
 
 ```bash
-uv sync
-cd web && bun install && bun run build
-cd ..
+make install
+make build
 uv run uvicorn grafit_server.app:app --reload --host 127.0.0.1 --port 8000
 ```
+
+Run `make check` before pushing changes.
 
 Open <http://127.0.0.1:8000/>. FastAPI serves the app from `web/dist/index.html` at `/`. Unmatched non-API paths receive the custom page from `web/dist/404.html` with HTTP 404, and unknown `api/` paths return a JSON 404. Preview the boot error page at <http://127.0.0.1:8000/error.html>.
 
