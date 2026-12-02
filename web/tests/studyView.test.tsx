@@ -174,10 +174,7 @@ const view: ViewData = {
   },
 };
 
-function renderStudy(
-  selected: Topic = topic,
-  selectedCourse: Course = course,
-): string {
+function renderStudy(selected: Topic = topic, selectedCourse: Course = course): string {
   return renderToStaticMarkup(
     <StudyView
       course={selectedCourse}
@@ -301,9 +298,7 @@ describe("StudyView topic header", () => {
     expect(markup).toContain(
       'href="https://example.com/video" target="_blank" rel="noreferrer"',
     );
-    expect(markup).toContain(
-      '<span class="gf-sr-only">No public link</span>',
-    );
+    expect(markup).toContain('<span class="gf-sr-only">No public link</span>');
     expect(markup).not.toContain("gf-study-row-state");
     expect(markup).toContain("Course guide notes");
   });
@@ -317,9 +312,7 @@ describe("StudyView topic header", () => {
 
     expect(markup).toContain("No published readings for this topic yet.");
     expect(markup).toContain("No published exercises for this topic yet.");
-    expect(markup).toContain(
-      "No published recommendations for this topic yet.",
-    );
+    expect(markup).toContain("No published recommendations for this topic yet.");
     expect(markup).toContain("No published materials for this topic yet.");
   });
 });
@@ -340,9 +333,7 @@ describe("StudyView interactions", () => {
         />,
       );
 
-      const prerequisite = runtime.query<HTMLButtonElement>(
-        ".gf-study-prerequisite",
-      );
+      const prerequisite = runtime.query<HTMLButtonElement>(".gf-study-prerequisite");
       await act(async () => {
         prerequisite.click();
       });
@@ -352,48 +343,38 @@ describe("StudyView interactions", () => {
         ".gf-study-bibliography-head",
       );
       expect(bibliographyButton.getAttribute("aria-expanded")).toBe("false");
-      expect(
-        runtime.container.querySelector(".gf-study-bibliography-body"),
-      ).toBeNull();
+      expect(runtime.container.querySelector(".gf-study-bibliography-body")).toBeNull();
       await act(async () => {
         bibliographyButton.click();
       });
       expect(bibliographyButton.getAttribute("aria-expanded")).toBe("true");
       expect(
-        runtime
-          .query(".gf-study-bibliography-body")
-          .classList.contains("is-open"),
+        runtime.query(".gf-study-bibliography-body").classList.contains("is-open"),
       ).toBe(true);
 
       const sources = Array.from(
         runtime.container.querySelectorAll(".gf-study-source"),
       );
       expect(sources).toHaveLength(2);
+      expect(sources[0].querySelector(".gf-source-pill")?.textContent).toBe("Textbook");
       expect(
-        sources[0].querySelector(".gf-source-pill")?.textContent,
-      ).toBe("Textbook");
-      expect(
-        sources[0].querySelector(".gf-source-pill")?.classList.contains(
-          "is-textbook",
-        ),
+        sources[0].querySelector(".gf-source-pill")?.classList.contains("is-textbook"),
       ).toBe(true);
       expect(sources[0].textContent).toContain("Think Python");
       expect(sources[0].textContent).toContain(
         "Allen B. Downey, 3rd edition, 2023, Green Tea Press",
       );
       expect(sources[0].textContent).not.toContain("Open textbook");
+      expect(sources[1].querySelector(".gf-source-pill")?.textContent).toBe(
+        "Course notes",
+      );
       expect(
-        sources[1].querySelector(".gf-source-pill")?.textContent,
-      ).toBe("Course notes");
-      expect(
-        sources[1].querySelector(".gf-source-pill")?.classList.contains(
-          "is-notes",
-        ),
+        sources[1].querySelector(".gf-source-pill")?.classList.contains("is-notes"),
       ).toBe(true);
       expect(sources[1].textContent).toContain("No public link");
-      expect(
-        sources[1].querySelector(".gf-sr-only")?.textContent,
-      ).toBe("No public link");
+      expect(sources[1].querySelector(".gf-sr-only")?.textContent).toBe(
+        "No public link",
+      );
     } finally {
       await runtime.cleanup();
     }
@@ -402,10 +383,7 @@ describe("StudyView interactions", () => {
 
 describe("StudyView section rhythm", () => {
   test("uses the section heading gap and an on-scale body gap", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const body = css.match(/\.gf-study-body \{([\s\S]*?)\n\}/)?.[1];
     const head = css.match(/\.gf-study-section-head \{([\s\S]*?)\n\}/)?.[1];
     const bibliography = css.match(

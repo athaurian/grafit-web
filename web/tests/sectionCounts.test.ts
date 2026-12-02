@@ -23,10 +23,8 @@ describe("section counts", () => {
   });
 
   test("sit 8px after their headings", () => {
-    const detailsHead =
-      css.match(/\.gf-section-head \{([\s\S]*?)\n\}/)?.[1] ?? "";
-    const studyHead =
-      css.match(/\.gf-study-section-head \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const detailsHead = css.match(/\.gf-section-head \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const studyHead = css.match(/\.gf-study-section-head \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const bibliographyHead =
       css.match(/\.gf-study-bibliography-head \{([\s\S]*?)\n\}/)?.[1] ?? "";
 

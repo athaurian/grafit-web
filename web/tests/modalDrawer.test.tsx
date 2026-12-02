@@ -32,9 +32,7 @@ describe("ModalDrawer", () => {
       const opener = runtime.query<HTMLButtonElement>("#opener");
       opener.focus();
       await act(async () => {
-        opener.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        opener.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
 
       const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer");
@@ -43,9 +41,7 @@ describe("ModalDrawer", () => {
       expect(drawer.contains(runtime.window.document.activeElement)).toBe(true);
 
       await act(async () => {
-        drawer.dispatchEvent(
-          new runtime.window.Event("cancel", { cancelable: true }),
-        );
+        drawer.dispatchEvent(new runtime.window.Event("cancel", { cancelable: true }));
       });
 
       expect(runtime.container.querySelector("dialog.gf-drawer")).toBe(drawer);
@@ -63,22 +59,16 @@ describe("ModalDrawer", () => {
       const opener = runtime.query<HTMLButtonElement>("#opener");
       opener.focus();
       await act(async () => {
-        opener.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        opener.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
       opener.disabled = true;
       const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer");
 
       await act(async () => {
-        drawer.dispatchEvent(
-          new runtime.window.Event("cancel", { cancelable: true }),
-        );
+        drawer.dispatchEvent(new runtime.window.Event("cancel", { cancelable: true }));
       });
 
-      expect(runtime.window.document.activeElement).toBe(
-        runtime.query("#fallback"),
-      );
+      expect(runtime.window.document.activeElement).toBe(runtime.query("#fallback"));
     } finally {
       await runtime.cleanup();
     }
@@ -95,16 +85,12 @@ describe("ModalDrawer", () => {
       const opener = runtime.query<HTMLButtonElement>("#opener");
       opener.focus();
       await act(async () => {
-        opener.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        opener.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
       const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer");
 
       await act(async () => {
-        drawer.dispatchEvent(
-          new runtime.window.Event("cancel", { cancelable: true }),
-        );
+        drawer.dispatchEvent(new runtime.window.Event("cancel", { cancelable: true }));
       });
 
       expect(runtime.window.document.activeElement).toBe(opener);
@@ -120,13 +106,12 @@ describe("ModalDrawer", () => {
       const opener = runtime.query<HTMLButtonElement>("#opener");
       opener.focus();
       await act(async () => {
-        opener.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        opener.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
       const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer");
-      const originalGetComputedStyle =
-        runtime.window.getComputedStyle.bind(runtime.window);
+      const originalGetComputedStyle = runtime.window.getComputedStyle.bind(
+        runtime.window,
+      );
 
       runtime.mockProperty(
         runtime.window,
@@ -144,9 +129,7 @@ describe("ModalDrawer", () => {
       );
 
       await act(async () => {
-        drawer.dispatchEvent(
-          new runtime.window.Event("cancel", { cancelable: true }),
-        );
+        drawer.dispatchEvent(new runtime.window.Event("cancel", { cancelable: true }));
       });
 
       expect(drawer.open).toBe(true);
@@ -174,13 +157,12 @@ describe("ModalDrawer", () => {
       const opener = runtime.query<HTMLButtonElement>("#opener");
       opener.focus();
       await act(async () => {
-        opener.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        opener.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
       const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer");
-      const originalGetComputedStyle =
-        runtime.window.getComputedStyle.bind(runtime.window);
+      const originalGetComputedStyle = runtime.window.getComputedStyle.bind(
+        runtime.window,
+      );
 
       runtime.mockProperty(
         runtime.window,
@@ -198,16 +180,12 @@ describe("ModalDrawer", () => {
       );
 
       await act(async () => {
-        drawer.dispatchEvent(
-          new runtime.window.Event("cancel", { cancelable: true }),
-        );
+        drawer.dispatchEvent(new runtime.window.Event("cancel", { cancelable: true }));
       });
       expect(drawer.classList.contains("is-open")).toBe(false);
 
       await act(async () => {
-        opener.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        opener.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
       expect(drawer.open).toBe(true);
       expect(drawer.classList.contains("is-open")).toBe(true);

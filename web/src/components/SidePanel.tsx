@@ -40,10 +40,7 @@ export function SidePanel({
   }
 
   return (
-    <div
-      className={`gf-dock is-${side}${open ? " is-open" : ""}`}
-      inert={!open}
-    >
+    <div className={`gf-dock is-${side}${open ? " is-open" : ""}`} inert={!open}>
       {children}
     </div>
   );

@@ -48,28 +48,16 @@ describe("DismissalProvider", () => {
           <Stack />
         </DismissalProvider>,
       );
-      expect(runtime.query("[data-first]").getAttribute("data-first")).toBe(
-        "true",
-      );
-      expect(runtime.query("[data-second]").getAttribute("data-second")).toBe(
-        "true",
-      );
+      expect(runtime.query("[data-first]").getAttribute("data-first")).toBe("true");
+      expect(runtime.query("[data-second]").getAttribute("data-second")).toBe("true");
 
       await dispatchEscape(runtime);
-      expect(runtime.query("[data-first]").getAttribute("data-first")).toBe(
-        "true",
-      );
-      expect(runtime.query("[data-second]").getAttribute("data-second")).toBe(
-        "false",
-      );
+      expect(runtime.query("[data-first]").getAttribute("data-first")).toBe("true");
+      expect(runtime.query("[data-second]").getAttribute("data-second")).toBe("false");
 
       await dispatchEscape(runtime);
-      expect(runtime.query("[data-first]").getAttribute("data-first")).toBe(
-        "false",
-      );
-      expect(runtime.query("[data-second]").getAttribute("data-second")).toBe(
-        "false",
-      );
+      expect(runtime.query("[data-first]").getAttribute("data-first")).toBe("false");
+      expect(runtime.query("[data-second]").getAttribute("data-second")).toBe("false");
     } finally {
       await runtime.cleanup();
     }
@@ -175,14 +163,12 @@ describe("DismissalProvider", () => {
         </DismissalProvider>,
       );
       await act(async () => {
-        runtime.query("[data-toggle]").dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        runtime
+          .query("[data-toggle]")
+          .dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
       await dispatchEscape(runtime);
-      expect(runtime.query("[data-toggle]").getAttribute("data-closes")).toBe(
-        "0",
-      );
+      expect(runtime.query("[data-toggle]").getAttribute("data-closes")).toBe("0");
     } finally {
       await runtime.cleanup();
     }

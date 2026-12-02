@@ -81,10 +81,7 @@ describe("statusesForTopics", () => {
 
 describe("buildExportRequest", () => {
   test("builds a full status map for every course", () => {
-    const courses = [
-      course("first", ["one", "two"]),
-      course("second", ["three"]),
-    ];
+    const courses = [course("first", ["one", "two"]), course("second", ["three"])];
 
     expect(
       buildExportRequest(courses, {
@@ -114,12 +111,7 @@ describe("countStatusChanges", () => {
   });
 
   test("treats absent previous statuses as Missing", () => {
-    expect(
-      countStatusChanges(
-        {},
-        { first: { statuses: { one: "Covered" } } },
-      ),
-    ).toBe(1);
+    expect(countStatusChanges({}, { first: { statuses: { one: "Covered" } } })).toBe(1);
   });
 });
 

@@ -139,10 +139,7 @@ describe("Matrix status icons", () => {
 describe("Matrix topic labels", () => {
   test("uses the graph's polished title for curated topics", () => {
     const markup = renderMatrix([
-      topic(
-        "ddp1-w06-functions",
-        "Functions, Parameters, and Type Hints",
-      ),
+      topic("ddp1-w06-functions", "Functions, Parameters, and Type Hints"),
     ]);
 
     expect(markup).toContain(
@@ -154,24 +151,17 @@ describe("Matrix topic labels", () => {
   test("retains original titles for uncurated topic ids", () => {
     const markup = renderMatrix([topic("custom-topic", "Original Custom Title")]);
 
-    expect(markup).toContain(
-      '<span class="gf-topic">Original Custom Title',
-    );
+    expect(markup).toContain('<span class="gf-topic">Original Custom Title');
   });
 });
 
 describe("Matrix highlight styling", () => {
   test("uses Adwaita Sans week numbers and a tonal selected row", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const week = css.match(/\n\.gf-week \{([\s\S]*?)\n\}/)?.[1] ?? "";
-    const hover =
-      css.match(/\n\.gf-table tbody tr:hover \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const hover = css.match(/\n\.gf-table tbody tr:hover \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const selected =
-      css.match(/\n\.gf-table tbody tr\.is-selected \{([\s\S]*?)\n\}/)?.[1] ??
-      "";
+      css.match(/\n\.gf-table tbody tr\.is-selected \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const weekAlignment =
       css.match(
         /\n\.gf-table thead th:first-child,\n\.gf-table tbody td:first-child \{([\s\S]*?)\n\}/,
@@ -187,22 +177,15 @@ describe("Matrix highlight styling", () => {
     expect(weekAlignment).toContain("text-align: center");
     expect(statusAlignment).toContain("text-align: center");
     expect(hover).toContain("var(--md-sys-color-on-surface) 8%");
-    expect(selected).toContain(
-      "background: var(--md-sys-color-primary-container)",
-    );
-    expect(selected).toContain(
-      "color: var(--md-sys-color-on-primary-container)",
-    );
+    expect(selected).toContain("background: var(--md-sys-color-primary-container)");
+    expect(selected).toContain("color: var(--md-sys-color-on-primary-container)");
     expect(selected).not.toContain("box-shadow");
   });
 });
 
 describe("Matrix type scale", () => {
   test("sizes header labels and week numbers against topic names", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const head = css.match(/\.gf-table thead th \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const week = css.match(/\.gf-week \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const topic = css.match(/\.gf-topic \{([\s\S]*?)\n\}/)?.[1] ?? "";

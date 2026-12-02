@@ -52,7 +52,7 @@
     }
   ],
   "edges": [
-    {"from": "a", "to": "b", "basis": "fixture", "audit_status": "Not Audited"},
-    {"from": "b", "to": "a", "basis": "fixture", "audit_status": "Not Audited"}
+    { "from": "a", "to": "b", "basis": "fixture", "audit_status": "Not Audited" },
+    { "from": "b", "to": "a", "basis": "fixture", "audit_status": "Not Audited" }
   ]
 }

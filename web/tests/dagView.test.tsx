@@ -63,11 +63,7 @@ function edge(source: string, target: string, auditStatus = "Audited"): Edge {
   };
 }
 
-function course(
-  topics: Topic[],
-  edges: Edge[],
-  name = "Test course",
-): Course {
+function course(topics: Topic[], edges: Edge[], name = "Test course"): Course {
   return {
     id: "test-course",
     code: "TEST",
@@ -91,11 +87,7 @@ function chainCourse(name = "Test course"): Course {
       topic("partial", 3, "Partial topic", ["covered"]),
       topic("missing", 4, "Missing topic", ["partial"]),
     ],
-    [
-      edge("root", "covered"),
-      edge("covered", "partial"),
-      edge("partial", "missing"),
-    ],
+    [edge("root", "covered"), edge("covered", "partial"), edge("partial", "missing")],
     name,
   );
 }
@@ -131,9 +123,7 @@ function viewFor(
     dependents[item.source]?.push(item.target);
   }
   return {
-    labels: Object.fromEntries(
-      value.topics.map((item) => [item.id, item.title]),
-    ),
+    labels: Object.fromEntries(value.topics.map((item) => [item.id, item.title])),
     prerequisites: Object.fromEntries(
       value.topics.map((item) => [item.id, item.prerequisites]),
     ),
@@ -150,15 +140,12 @@ function viewFor(
     counts: {
       topics: value.topics.length,
       edges: value.edges.length,
-      covered: value.topics.filter(
-        (item) => effectiveStatus(item.id) === "Covered",
-      ).length,
-      partial: value.topics.filter(
-        (item) => effectiveStatus(item.id) === "Partial",
-      ).length,
-      missing: value.topics.filter(
-        (item) => effectiveStatus(item.id) === "Missing",
-      ).length,
+      covered: value.topics.filter((item) => effectiveStatus(item.id) === "Covered")
+        .length,
+      partial: value.topics.filter((item) => effectiveStatus(item.id) === "Partial")
+        .length,
+      missing: value.topics.filter((item) => effectiveStatus(item.id) === "Missing")
+        .length,
     },
   };
 }
@@ -223,9 +210,7 @@ function renderedNodeMarkup(markup: string, id: string): string {
 function nodeDescription(markup: string, id: string): string {
   const block = renderedNodeMarkup(markup, id);
   const descriptionId = attribute(block, "aria-describedby");
-  const match = block.match(
-    /<desc\b[^>]*\bid="([^"]*)"[^>]*>([\s\S]*?)<\/desc>/,
-  );
+  const match = block.match(/<desc\b[^>]*\bid="([^"]*)"[^>]*>([\s\S]*?)<\/desc>/);
   if (!match || match[1] !== descriptionId) {
     throw new Error(`Missing accessible description for ${id}`);
   }
@@ -251,18 +236,14 @@ function labelDetails(markup: string, id: string) {
 
 function renderedEdgeTags(markup: string): string[] {
   return Array.from(
-    markup.matchAll(
-      /<path\b[^>]*\bclass="[^"]*\bgf-dag-edge\b[^"]*"[^>]*>/g,
-    ),
+    markup.matchAll(/<path\b[^>]*\bclass="[^"]*\bgf-dag-edge\b[^"]*"[^>]*>/g),
     (match) => match[0],
   );
 }
 
 function renderedEdgeByIndex(markup: string, index: number): string {
   const tag = renderedEdgeTags(markup).find((candidate) =>
-    attribute(candidate, "data-edge-indices")
-      .split(",")
-      .includes(String(index)),
+    attribute(candidate, "data-edge-indices").split(",").includes(String(index)),
   );
   if (!tag) throw new Error(`Missing edge ${index}`);
   return tag;
@@ -282,11 +263,10 @@ interface RuntimeGraphFrame {
 }
 
 function runtimeGraphFrame(container: HTMLElement): RuntimeGraphFrame {
-  const transform = container.querySelector("svg.gf-dag > g[transform]")
+  const transform = container
+    .querySelector("svg.gf-dag > g[transform]")
     ?.getAttribute("transform");
-  const match = transform?.match(
-    /^translate\(([^ ]+) ([^)]+)\) scale\(([^)]+)\)$/,
-  );
+  const match = transform?.match(/^translate\(([^ ]+) ([^)]+)\) scale\(([^)]+)\)$/);
   if (!match) throw new Error("Missing runtime graph transform");
   return {
     scale: Number(match[3]),
@@ -294,18 +274,13 @@ function runtimeGraphFrame(container: HTMLElement): RuntimeGraphFrame {
   };
 }
 
-function expectRuntimeFrame(
-  actual: RuntimeGraphFrame,
-  expected: RuntimeGraphFrame,
-) {
+function expectRuntimeFrame(actual: RuntimeGraphFrame, expected: RuntimeGraphFrame) {
   expect(actual.scale).toBeCloseTo(expected.scale, 6);
   expect(actual.offset.x).toBeCloseTo(expected.offset.x, 6);
   expect(actual.offset.y).toBeCloseTo(expected.offset.y, 6);
 }
 
-function mockViewportResize(
-  runtime: Awaited<ReturnType<typeof createRuntimeDom>>,
-) {
+function mockViewportResize(runtime: Awaited<ReturnType<typeof createRuntimeDom>>) {
   let resizeCallback: ResizeObserverCallback | undefined;
   let observer: MockResizeObserver | undefined;
   let disconnected = false;
@@ -315,6 +290,7 @@ function mockViewportResize(
 
     constructor(callback: ResizeObserverCallback) {
       resizeCallback = callback;
+      // eslint-disable-next-line @typescript-eslint/no-this-alias -- retain the mock instance for assertions
       observer = this;
     }
 
@@ -366,9 +342,7 @@ describe("DagView framing", () => {
 
     expect(frame.scale).toBeCloseTo(936 / 400);
     expect(frame.offset.x).toBeCloseTo(32);
-    expect(frame.offset.y).toBeCloseTo(
-      32 + (availableHeight - 200 * frame.scale) / 2,
-    );
+    expect(frame.offset.y).toBeCloseTo(32 + (availableHeight - 200 * frame.scale) / 2);
   });
 
   test("uses the bottom gutter when graph height limits Fit", () => {
@@ -531,12 +505,8 @@ describe("DagView framing", () => {
       const zoomOut = runtime.query<HTMLElement>(
         "md-icon-button[aria-label='Zoom out']",
       );
-      const zoomIn = runtime.query<HTMLElement>(
-        "md-icon-button[aria-label='Zoom in']",
-      );
-      const fit = runtime.query<HTMLElement>(
-        "md-icon-button[aria-label='Fit graph']",
-      );
+      const zoomIn = runtime.query<HTMLElement>("md-icon-button[aria-label='Zoom in']");
+      const fit = runtime.query<HTMLElement>("md-icon-button[aria-label='Fit graph']");
       expect(zoomOut.hasAttribute("disabled")).toBe(false);
 
       await act(async () => {
@@ -547,9 +517,7 @@ describe("DagView framing", () => {
       expect(zoomOut.hasAttribute("disabled")).toBe(true);
 
       await act(async () => {
-        zoomIn.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        zoomIn.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
       const zoomedScale = runtimeGraphFrame(runtime.container).scale;
       expect(zoomedScale).toBeGreaterThan(fittedScale);
@@ -560,24 +528,14 @@ describe("DagView framing", () => {
           new runtime.window.MouseEvent("click", { bubbles: true }),
         );
       });
-      expect(runtimeGraphFrame(runtime.container).scale).toBeCloseTo(
-        fittedScale,
-        6,
-      );
+      expect(runtimeGraphFrame(runtime.container).scale).toBeCloseTo(fittedScale, 6);
       expect(zoomOut.hasAttribute("disabled")).toBe(true);
 
       await act(async () => {
-        zoomIn.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
-        fit.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        zoomIn.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
+        fit.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
-      expect(runtimeGraphFrame(runtime.container).scale).toBeCloseTo(
-        fittedScale,
-        6,
-      );
+      expect(runtimeGraphFrame(runtime.container).scale).toBeCloseTo(fittedScale, 6);
     } finally {
       await runtime.cleanup();
     }
@@ -654,13 +612,7 @@ describe("DagView framing", () => {
       top: 90,
       bottom: 130,
     };
-    const offset = recenterGraphOffset(
-      bounds,
-      1.25,
-      { x: 10, y: 5 },
-      240,
-      160,
-    );
+    const offset = recenterGraphOffset(bounds, 1.25, { x: 10, y: 5 }, 240, 160);
 
     expect(offset.x).toBeCloseTo(120 - ((180 + 260) / 2) * 1.25);
     expect(offset.y).toBeCloseTo(80 - ((90 + 130) / 2) * 1.25);
@@ -675,29 +627,16 @@ describe("DagView framing", () => {
 
   test("recenters between the top and bottom control insets", () => {
     const bounds: NetworkBounds = { left: 180, right: 260, top: 90, bottom: 130 };
-    const offset = recenterGraphOffset(
-      bounds,
-      1.25,
-      { x: 10, y: 5 },
-      240,
-      160,
-      40,
-      32,
-    );
+    const offset = recenterGraphOffset(bounds, 1.25, { x: 10, y: 5 }, 240, 160, 40, 32);
 
     expect(offset.y).toBeCloseTo(84 - ((90 + 130) / 2) * 1.25);
   });
 
   test("animates programmatic pans without delaying direct gestures", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
-    const content =
-      css.match(/\n\.gf-dag-content \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const content = css.match(/\n\.gf-dag-content \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const direct =
-      css.match(/\n\.gf-dag-content\.is-direct \{([\s\S]*?)\n\}/)?.[1] ??
-      "";
+      css.match(/\n\.gf-dag-content\.is-direct \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(content).toContain("transition: transform");
     expect(direct).toContain("transition: none");
@@ -716,9 +655,7 @@ describe("DagView SSR", () => {
 
   test("starts busy with a hidden graph, loading placeholder, and disabled controls", () => {
     const markup = renderDag(chainCourse());
-    const viewport = markup.match(
-      /<div\b[^>]*\bclass="gf-dag-viewport"[^>]*>/,
-    )?.[0];
+    const viewport = markup.match(/<div\b[^>]*\bclass="gf-dag-viewport"[^>]*>/)?.[0];
     const svg = markup.match(/<svg\b[^>]*\bclass="gf-dag"[^>]*>/)?.[0];
     const controls = Array.from(
       markup.matchAll(/<md-icon-button\b[^>]*>/g),
@@ -765,27 +702,13 @@ describe("DagView SSR", () => {
     const markup = renderDag(chainCourse());
 
     expect(attribute(renderedNodeTag(markup, "root"), "data-depth")).toBe("0");
-    expect(attribute(renderedNodeTag(markup, "root"), "data-role")).toBe(
-      "root",
-    );
-    expect(
-      attribute(renderedNodeTag(markup, "covered"), "data-depth"),
-    ).toBe("1");
-    expect(attribute(renderedNodeTag(markup, "covered"), "data-role")).toBe(
-      "unary",
-    );
-    expect(
-      attribute(renderedNodeTag(markup, "partial"), "data-depth"),
-    ).toBe("2");
-    expect(attribute(renderedNodeTag(markup, "partial"), "data-role")).toBe(
-      "unary",
-    );
-    expect(
-      attribute(renderedNodeTag(markup, "missing"), "data-depth"),
-    ).toBe("3");
-    expect(attribute(renderedNodeTag(markup, "missing"), "data-role")).toBe(
-      "leaf",
-    );
+    expect(attribute(renderedNodeTag(markup, "root"), "data-role")).toBe("root");
+    expect(attribute(renderedNodeTag(markup, "covered"), "data-depth")).toBe("1");
+    expect(attribute(renderedNodeTag(markup, "covered"), "data-role")).toBe("unary");
+    expect(attribute(renderedNodeTag(markup, "partial"), "data-depth")).toBe("2");
+    expect(attribute(renderedNodeTag(markup, "partial"), "data-role")).toBe("unary");
+    expect(attribute(renderedNodeTag(markup, "missing"), "data-depth")).toBe("3");
+    expect(attribute(renderedNodeTag(markup, "missing"), "data-role")).toBe("leaf");
   });
 
   test("places wrapped tspans ten pixels beside the dot with 14px spacing", () => {
@@ -800,16 +723,12 @@ describe("DagView SSR", () => {
 
     for (const id of ["root", "leaf"]) {
       const block = renderedNodeMarkup(markup, id);
-      const core = block.match(
-        /<circle\b[^>]*class="gf-dag-node-core"[^>]*>/,
-      )?.[0];
+      const core = block.match(/<circle\b[^>]*class="gf-dag-node-core"[^>]*>/)?.[0];
       if (!core) throw new Error(`Missing core for ${id}`);
       const coreX = numericAttribute(core, "cx");
       const coreY = numericAttribute(core, "cy");
       const label = labelDetails(markup, id);
-      const labelPosition = attribute(label.attributes, "class").includes(
-        "is-left",
-      )
+      const labelPosition = attribute(label.attributes, "class").includes("is-left")
         ? "left"
         : "right";
       const expectedX = labelPosition === "left" ? coreX - 10 : coreX + 10;
@@ -823,15 +742,9 @@ describe("DagView SSR", () => {
         const dy = numericAttribute(line.attributes, "dy");
         baseline += dy;
         expect(numericAttribute(line.attributes, "x")).toBeCloseTo(expectedX);
-        expect(dy).toBeCloseTo(
-          index === 0
-            ? -((label.lines.length - 1) * 14) / 2
-            : 14,
-        );
+        expect(dy).toBeCloseTo(index === 0 ? -((label.lines.length - 1) * 14) / 2 : 14);
       }
-      expect(baseline - ((label.lines.length - 1) * 14) / 2).toBeCloseTo(
-        coreY,
-      );
+      expect(baseline - ((label.lines.length - 1) * 14) / 2).toBeCloseTo(coreY);
     }
 
     expect(labelDetails(markup, "leaf").lines.length).toBeGreaterThan(1);
@@ -861,9 +774,7 @@ describe("DagView SSR", () => {
     const selected = renderedNodeTag(markup, "root");
     expect(classTokens(selected)).toContain("is-selected");
     expect(attribute(selected, "aria-pressed")).toBe("true");
-    expect(attribute(renderedNodeTag(markup, "covered"), "aria-pressed")).toBe(
-      "false",
-    );
+    expect(attribute(renderedNodeTag(markup, "covered"), "aria-pressed")).toBe("false");
   });
 
   test("keeps the full original title in the accessible description only", () => {
@@ -917,12 +828,8 @@ describe("DagView SSR", () => {
     const neutralLine = status.indexOf('class="gf-dag-relationship-line"');
     const requiresStart = status.indexOf(">Prerequisites<");
     const unlocksStart = status.indexOf(">Unlocks<");
-    const unlockLine = status.indexOf(
-      'class="gf-dag-relationship-line is-unlock"',
-    );
-    const requiresGroup = status.indexOf(
-      'class="gf-dag-relationship-requires"',
-    );
+    const unlockLine = status.indexOf('class="gf-dag-relationship-line is-unlock"');
+    const requiresGroup = status.indexOf('class="gf-dag-relationship-requires"');
     const unlocksGroup = status.indexOf('class="gf-dag-relationship-unlocks"');
     expect(neutralLine).toBeGreaterThanOrEqual(0);
     expect(requiresStart).toBeGreaterThan(neutralLine);
@@ -931,17 +838,15 @@ describe("DagView SSR", () => {
     expect(unlocksStart).toBeGreaterThan(unlockLine);
     expect(requiresGroup).toBeLessThan(unlocksGroup);
     expect(
-      status.match(
-        /<span class="gf-dag-relationship-(?:requires|unlocks)">/g,
-      ),
+      status.match(/<span class="gf-dag-relationship-(?:requires|unlocks)">/g),
     ).toHaveLength(2);
     expect(status).not.toContain("Branch");
     expect(svgEnd).toBeGreaterThanOrEqual(0);
     expect(statusStart).toBeGreaterThan(svgEnd);
     expect(controlsStart).toBeGreaterThan(statusStart);
-    expect(
-      renderDag(value, { selectedTopic: "unknown" }),
-    ).not.toContain("gf-dag-relationship");
+    expect(renderDag(value, { selectedTopic: "unknown" })).not.toContain(
+      "gf-dag-relationship",
+    );
   });
 
   test("labels direct and context edges in earlier-topics mode", () => {
@@ -1006,9 +911,11 @@ describe("DagView SSR", () => {
       ).toBe(false);
       expect(classTokens(tag)).not.toContain("is-illustrative");
     }
-    expect(
-      tags.map((tag) => attribute(tag, "data-edge-index")).sort(),
-    ).toEqual(["0", "1", "2"]);
+    expect(tags.map((tag) => attribute(tag, "data-edge-index")).sort()).toEqual([
+      "0",
+      "1",
+      "2",
+    ]);
   });
 
   test("renders selected edges after regular and dimmed edges and before nodes", () => {
@@ -1038,14 +945,14 @@ describe("DagView SSR", () => {
 
     expect(firstSelected).toBeGreaterThan(0);
     expect(
-      tags.slice(0, firstSelected).some((tag) =>
-        classTokens(tag).includes("is-dimmed"),
-      ),
+      tags
+        .slice(0, firstSelected)
+        .some((tag) => classTokens(tag).includes("is-dimmed")),
     ).toBe(true);
     expect(
-      tags.slice(firstSelected).every((tag) =>
-        classTokens(tag).includes("is-selected"),
-      ),
+      tags
+        .slice(firstSelected)
+        .every((tag) => classTokens(tag).includes("is-selected")),
     ).toBe(true);
     expect(markup.indexOf(tags[tags.length - 1])).toBeLessThan(
       markup.indexOf(renderedNodeTag(markup, "root")),
@@ -1061,11 +968,7 @@ describe("DagView SSR", () => {
         topic("missing", 4, "Missing", ["partial"]),
         topic("isolated", 5, "Isolated"),
       ],
-      [
-        edge("root", "covered"),
-        edge("covered", "partial"),
-        edge("partial", "missing"),
-      ],
+      [edge("root", "covered"), edge("covered", "partial"), edge("partial", "missing")],
     );
     const markup = renderDag(value, {
       selectedTopic: "isolated",
@@ -1104,18 +1007,10 @@ describe("DagView SSR", () => {
   test("orders layers by selection, then by status", () => {
     const base = { dimmed: false, prerequisite: false, unlock: false };
 
-    expect(
-      edgeRenderLayer({ ...base, status: "Missing", selected: false }),
-    ).toBe(1);
-    expect(
-      edgeRenderLayer({ ...base, status: "Covered", selected: false }),
-    ).toBe(3);
-    expect(
-      edgeRenderLayer({ ...base, status: "Missing", selected: true }),
-    ).toBe(4);
-    expect(
-      edgeRenderLayer({ ...base, status: "Covered", selected: true }),
-    ).toBe(6);
+    expect(edgeRenderLayer({ ...base, status: "Missing", selected: false })).toBe(1);
+    expect(edgeRenderLayer({ ...base, status: "Covered", selected: false })).toBe(3);
+    expect(edgeRenderLayer({ ...base, status: "Missing", selected: true })).toBe(4);
+    expect(edgeRenderLayer({ ...base, status: "Covered", selected: true })).toBe(6);
     expect(
       edgeRenderLayer({
         ...base,
@@ -1239,12 +1134,8 @@ describe("DagView SSR", () => {
       expect(classTokens(renderedNodeTag(markup, id))).toContain("is-chain");
       expect(classTokens(renderedNodeTag(markup, id))).not.toContain("is-dimmed");
     }
-    expect(classTokens(renderedNodeTag(markup, "outside"))).toContain(
-      "is-dimmed",
-    );
-    expect(classTokens(renderedNodeTag(markup, "outside"))).not.toContain(
-      "is-chain",
-    );
+    expect(classTokens(renderedNodeTag(markup, "outside"))).toContain("is-dimmed");
+    expect(classTokens(renderedNodeTag(markup, "outside"))).not.toContain("is-chain");
 
     const first = classTokens(renderedEdgeByIndex(markup, 0));
     const second = classTokens(renderedEdgeByIndex(markup, 1));
@@ -1261,9 +1152,9 @@ describe("DagView SSR", () => {
     expect(second).toContain("is-prerequisite");
     expect(second).not.toContain("is-unlock");
     expect(second).toContain("is-missing");
-    expect(
-      attribute(renderedEdgeByIndex(markup, 1), "data-relationship"),
-    ).toBe("prerequisite");
+    expect(attribute(renderedEdgeByIndex(markup, 1), "data-relationship")).toBe(
+      "prerequisite",
+    );
     expect(selectedOutside).not.toContain("is-selected");
     expect(selectedOutside).toContain("is-dimmed");
     expect(outsideLeaf).not.toContain("is-selected");
@@ -1277,10 +1168,7 @@ describe("DagView SSR", () => {
         topic("branch", 2, "Branch", ["root"]),
         topic("leaf", 3, "Leaf", ["branch"]),
       ],
-      [
-        edge("root", "branch"),
-        edge("branch", "leaf"),
-      ],
+      [edge("root", "branch"), edge("branch", "leaf")],
     );
     const markup = renderDag(value, {
       selectedTopic: "leaf",
@@ -1316,9 +1204,7 @@ describe("DagView SSR", () => {
   test("renders an empty course without invalid geometry", () => {
     const markup = renderDag(course([], []));
 
-    expect(markup).toContain(
-      'role="group" aria-label="Topic prerequisite graph"',
-    );
+    expect(markup).toContain('role="group" aria-label="Topic prerequisite graph"');
     expect(markup).toContain("100%");
     expect(renderedEdgeTags(markup)).toHaveLength(0);
     expect(markup).not.toContain("gf-dag-relationship");
@@ -1420,10 +1306,7 @@ describe("DagView runtime", () => {
   test("reconciles parallel edge keys without duplicate-key warnings", async () => {
     const value = course(
       [topic("root", 1, "Root"), topic("leaf", 2, "Leaf", ["root"])],
-      [
-        edge("root", "leaf", "Audited"),
-        edge("root", "leaf", "Not Audited"),
-      ],
+      [edge("root", "leaf", "Audited"), edge("root", "leaf", "Not Audited")],
     );
     const layout = layoutNetwork(value.topics, value.edges);
     const runtime = await createRuntimeDom();
@@ -1441,13 +1324,12 @@ describe("DagView runtime", () => {
         />,
       );
 
-      const edges = Array.from(
-        runtime.container.querySelectorAll(".gf-dag-edge"),
-      );
+      const edges = Array.from(runtime.container.querySelectorAll(".gf-dag-edge"));
       expect(edges).toHaveLength(2);
-      expect(
-        edges.map((item) => item.getAttribute("data-edge-index")),
-      ).toEqual(["0", "1"]);
+      expect(edges.map((item) => item.getAttribute("data-edge-index"))).toEqual([
+        "0",
+        "1",
+      ]);
       expect(layout.edges.map((item) => item.id)).toEqual([
         JSON.stringify(["root", "leaf", 0]),
         JSON.stringify(["root", "leaf", 1]),
@@ -1464,13 +1346,10 @@ describe("DagView runtime", () => {
     const runtime = await createRuntimeDom();
     const relationships = () =>
       Object.fromEntries(
-        Array.from(
-          runtime.container.querySelectorAll(".gf-dag-edge"),
-          (edge) => [
-            edge.getAttribute("data-edge-index"),
-            edge.getAttribute("data-relationship"),
-          ],
-        ),
+        Array.from(runtime.container.querySelectorAll(".gf-dag-edge"), (edge) => [
+          edge.getAttribute("data-edge-index"),
+          edge.getAttribute("data-relationship"),
+        ]),
       );
     const selectedRelationships = {
       "0": "unlock",
@@ -1510,9 +1389,7 @@ describe("DagView runtime", () => {
       expect(branch.classList.contains("is-selected")).toBe(false);
       expect(branch.classList.contains("is-dimmed")).toBe(false);
       expect(
-        runtime
-          .query('[data-topic-id="outside"]')
-          .classList.contains("is-dimmed"),
+        runtime.query('[data-topic-id="outside"]').classList.contains("is-dimmed"),
       ).toBe(true);
 
       await act(async () => {
@@ -1543,13 +1420,10 @@ describe("DagView runtime", () => {
     const runtime = await createRuntimeDom();
     const relationships = () =>
       Object.fromEntries(
-        Array.from(
-          runtime.container.querySelectorAll(".gf-dag-edge"),
-          (edge) => [
-            edge.getAttribute("data-edge-index"),
-            edge.getAttribute("data-relationship"),
-          ],
-        ),
+        Array.from(runtime.container.querySelectorAll(".gf-dag-edge"), (edge) => [
+          edge.getAttribute("data-edge-index"),
+          edge.getAttribute("data-relationship"),
+        ]),
       );
 
     try {
@@ -1651,9 +1525,7 @@ describe("DagView runtime", () => {
       expectRuntimeFrame(runtimeGraphFrame(runtime.container), before);
 
       await act(async () => {
-        root.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        root.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
       expect(selected).toEqual(["root"]);
     } finally {
@@ -1732,16 +1604,8 @@ describe("DagView runtime", () => {
       const mode = runtime.query<HTMLElement>(".gf-dag-mode");
       const viewportRect = new runtime.window.DOMRect(10, 20, 400, 300);
       const toolbarRect = new runtime.window.DOMRect(300, 32, 98, 20);
-      runtime.mockProperty(
-        viewport,
-        "getBoundingClientRect",
-        () => viewportRect,
-      );
-      runtime.mockProperty(
-        toolbar,
-        "getBoundingClientRect",
-        () => toolbarRect,
-      );
+      runtime.mockProperty(viewport, "getBoundingClientRect", () => viewportRect);
+      runtime.mockProperty(toolbar, "getBoundingClientRect", () => toolbarRect);
 
       expect(viewport.contains(toolbar)).toBe(true);
       expect(toolbar.contains(mode)).toBe(true);
@@ -1764,11 +1628,7 @@ describe("DagView runtime", () => {
         topic("leaf", 3, "Leaf", ["branch"]),
         topic("outside", 4, "Outside", ["root"]),
       ],
-      [
-        edge("root", "branch"),
-        edge("branch", "leaf"),
-        edge("root", "outside"),
-      ],
+      [edge("root", "branch"), edge("branch", "leaf"), edge("root", "outside")],
     );
     const runtime = await createRuntimeDom();
 
@@ -1783,9 +1643,7 @@ describe("DagView runtime", () => {
           onSelectTopic={() => {}}
         />,
       );
-      const leaf = runtime.query<SVGGElement>(
-        '[data-topic-id="leaf"]',
-      );
+      const leaf = runtime.query<SVGGElement>('[data-topic-id="leaf"]');
       await act(async () => {
         leaf.focus();
         leaf.dispatchEvent(
@@ -1795,19 +1653,13 @@ describe("DagView runtime", () => {
 
       for (const id of ["root", "branch", "leaf"]) {
         expect(
-          runtime
-            .query(`[data-topic-id="${id}"]`)
-            .classList.contains("is-dimmed"),
+          runtime.query(`[data-topic-id="${id}"]`).classList.contains("is-dimmed"),
         ).toBe(false);
       }
       expect(
-        runtime
-          .query('[data-topic-id="outside"]')
-          .classList.contains("is-dimmed"),
+        runtime.query('[data-topic-id="outside"]').classList.contains("is-dimmed"),
       ).toBe(true);
-      const edges = Array.from(
-        runtime.container.querySelectorAll(".gf-dag-edge"),
-      );
+      const edges = Array.from(runtime.container.querySelectorAll(".gf-dag-edge"));
       expect(
         Object.fromEntries(
           edges.map((edge) => [
@@ -1888,9 +1740,7 @@ describe("DagView runtime", () => {
     const measuredLayout = layoutNetwork(value.topics, value.edges, {
       measureText,
     });
-    const unmeasuredLeaf = unmeasuredLayout.nodes.find(
-      (node) => node.id === "leaf",
-    );
+    const unmeasuredLeaf = unmeasuredLayout.nodes.find((node) => node.id === "leaf");
     const measuredLeaf = measuredLayout.nodes.find((node) => node.id === "leaf");
     if (!unmeasuredLeaf || !measuredLeaf) {
       throw new Error("Missing geometry probe leaf");
@@ -1909,9 +1759,7 @@ describe("DagView runtime", () => {
       );
       const viewport = runtime.query<HTMLElement>(".gf-dag-viewport");
       const svg = runtime.query<SVGSVGElement>(".gf-dag");
-      const relationship = runtime.query<HTMLElement>(
-        ".gf-dag-relationship",
-      );
+      const relationship = runtime.query<HTMLElement>(".gf-dag-relationship");
       const relationshipInset = 64;
       runtime.mockProperty(
         relationship,
@@ -1923,32 +1771,20 @@ describe("DagView runtime", () => {
       const rootCore = runtime.query<SVGCircleElement>(
         '[data-topic-id="root"] .gf-dag-node-core',
       );
-      expect(relationship.getAttribute("aria-label")).toBe(
-        "Prerequisites. Unlocks.",
-      );
+      expect(relationship.getAttribute("aria-label")).toBe("Prerequisites. Unlocks.");
       expect(relationship.querySelector("strong")).toBeNull();
       expect(relationship.textContent).toBe("PrerequisitesUnlocks");
-      const requires = relationship.querySelector(
-        ".gf-dag-relationship-requires",
-      );
-      const unlocks = relationship.querySelector(
-        ".gf-dag-relationship-unlocks",
-      );
+      const requires = relationship.querySelector(".gf-dag-relationship-requires");
+      const unlocks = relationship.querySelector(".gf-dag-relationship-unlocks");
       expect(requires).not.toBeNull();
       expect(unlocks).not.toBeNull();
       expect(
-        requires?.firstElementChild?.classList.contains(
-          "gf-dag-relationship-line",
-        ),
+        requires?.firstElementChild?.classList.contains("gf-dag-relationship-line"),
       ).toBe(true);
       expect(
-        unlocks?.firstElementChild?.classList.contains(
-          "gf-dag-relationship-line",
-        ),
+        unlocks?.firstElementChild?.classList.contains("gf-dag-relationship-line"),
       ).toBe(true);
-      expect(
-        unlocks?.firstElementChild?.classList.contains("is-unlock"),
-      ).toBe(true);
+      expect(unlocks?.firstElementChild?.classList.contains("is-unlock")).toBe(true);
       expect(viewportResize.observed).toEqual([viewport]);
       expect(measuredText).toHaveLength(0);
       expect(Number(rootCore.getAttribute("cx"))).toBeCloseTo(
@@ -1970,14 +1806,8 @@ describe("DagView runtime", () => {
         await new Promise((resolve) => setTimeout(resolve, 0));
       });
 
-      expect(canvasContext.font).toBe(
-        '400 11px "Adwaita Sans", system-ui, sans-serif',
-      );
-      expect([...new Set(measuredText)]).toEqual([
-        "Root",
-        "Internal",
-        "Leaf",
-      ]);
+      expect(canvasContext.font).toBe('400 11px "Adwaita Sans", system-ui, sans-serif');
+      expect([...new Set(measuredText)]).toEqual(["Root", "Internal", "Leaf"]);
       expect(Number(rootCore.getAttribute("cx"))).toBeCloseTo(
         measuredLayout.nodes[0].x,
       );
@@ -2010,9 +1840,7 @@ describe("DagView runtime", () => {
       expect(viewport.getAttribute("aria-busy")).toBe("false");
       expect(svg.getAttribute("aria-hidden")).toBe("false");
       expect(svg.classList.contains("is-ready")).toBe(true);
-      expect(
-        runtime.container.querySelector(".gf-dag-loading"),
-      ).toBeNull();
+      expect(runtime.container.querySelector(".gf-dag-loading")).toBeNull();
       for (const control of runtime.container.querySelectorAll(
         ".gf-dag-controls md-icon-button",
       )) {
@@ -2081,9 +1909,7 @@ describe("DagView runtime", () => {
       });
       expectRuntimeFrame(runtimeGraphFrame(runtime.container), fittedFrame);
 
-      const zoomIn = runtime.query<HTMLElement>(
-        'md-icon-button[aria-label="Zoom in"]',
-      );
+      const zoomIn = runtime.query<HTMLElement>('md-icon-button[aria-label="Zoom in"]');
       for (let index = 0; index < 2; index += 1) {
         await act(async () => {
           zoomIn.click();
@@ -2094,9 +1920,7 @@ describe("DagView runtime", () => {
       const zoomValue = runtime.query<HTMLElement>(".gf-dag-zoom-value");
       expect(zoomValue.getAttribute("role")).toBe("status");
       expect(zoomValue.getAttribute("aria-live")).toBe("polite");
-      expect(zoomValue.textContent).toBe(
-        `${Math.round(zoomedFrame.scale * 100)}%`,
-      );
+      expect(zoomValue.textContent).toBe(`${Math.round(zoomedFrame.scale * 100)}%`);
 
       const rootDisplay = runtime.query<SVGGElement>(
         '[data-topic-id="root"] .gf-dag-node-display',
@@ -2149,10 +1973,7 @@ describe("DagView runtime", () => {
       expect(recenteredFrame.offset.y).toBeCloseTo(expectedOffset.y);
 
       await resize(320, 240);
-      expectRuntimeFrame(
-        runtimeGraphFrame(runtime.container),
-        recenteredFrame,
-      );
+      expectRuntimeFrame(runtimeGraphFrame(runtime.container), recenteredFrame);
       await act(async () => {
         fitControl.click();
       });
@@ -2182,9 +2003,7 @@ describe("DagView runtime", () => {
           topic(`leaf-${index}`, index + 2, `Leaf ${index}`, ["root"]),
         ),
       ],
-      Array.from({ length: leafCount }, (_, index) =>
-        edge("root", `leaf-${index}`),
-      ),
+      Array.from({ length: leafCount }, (_, index) => edge("root", `leaf-${index}`)),
     );
     const layout = layoutNetwork(value.topics, value.edges);
     const runtime = await createRuntimeDom();
@@ -2227,15 +2046,11 @@ describe("DagView runtime", () => {
       expect(initialFrame.scale).toBe(1);
 
       await act(async () => {
-        runtime
-          .query<HTMLElement>('md-icon-button[aria-label="Fit graph"]')
-          .click();
+        runtime.query<HTMLElement>('md-icon-button[aria-label="Fit graph"]').click();
       });
 
       const svg = runtime.query<SVGSVGElement>(".gf-dag");
-      const zoomIn = runtime.query<HTMLElement>(
-        'md-icon-button[aria-label="Zoom in"]',
-      );
+      const zoomIn = runtime.query<HTMLElement>('md-icon-button[aria-label="Zoom in"]');
       for (let index = 0; index < 3; index += 1) {
         await act(async () => {
           zoomIn.click();
@@ -2374,9 +2189,7 @@ describe("DagView runtime", () => {
       };
 
       await act(async () => {
-        runtime
-          .query<HTMLElement>(".gf-dag-fit-control")
-          .click();
+        runtime.query<HTMLElement>(".gf-dag-fit-control").click();
       });
       const fitted = runtimeGraphFrame(runtime.container);
 
@@ -2410,9 +2223,7 @@ describe("DagView runtime", () => {
       expect(selected).toEqual([]);
 
       await act(async () => {
-        runtime
-          .query<HTMLElement>(".gf-dag-fit-control")
-          .click();
+        runtime.query<HTMLElement>(".gf-dag-fit-control").click();
       });
       const beforeDoubleTap = runtimeGraphFrame(runtime.container);
       const tap = async () => {
@@ -2425,9 +2236,7 @@ describe("DagView runtime", () => {
       await tap();
 
       const doubleTapped = runtimeGraphFrame(runtime.container);
-      expect(doubleTapped.scale).toBeCloseTo(
-        Math.min(2.5, beforeDoubleTap.scale * 2),
-      );
+      expect(doubleTapped.scale).toBeCloseTo(Math.min(2.5, beforeDoubleTap.scale * 2));
       expect(selected).toEqual([]);
     } finally {
       await runtime.cleanup();
@@ -2442,10 +2251,14 @@ describe("DagView runtime", () => {
     const viewportResize = mockViewportResize(runtime);
     const frames: FrameRequestCallback[] = [];
 
-    runtime.mockProperty(globalThis, "requestAnimationFrame", (callback: FrameRequestCallback) => {
-      frames.push(callback);
-      return frames.length;
-    });
+    runtime.mockProperty(
+      globalThis,
+      "requestAnimationFrame",
+      (callback: FrameRequestCallback) => {
+        frames.push(callback);
+        return frames.length;
+      },
+    );
     runtime.mockProperty(globalThis, "cancelAnimationFrame", () => {});
     runtime.mockProperty(runtime.window, "matchMedia", (query: string) => ({
       matches: false,
@@ -2545,9 +2358,7 @@ describe("DagView runtime", () => {
       );
       await viewportResize.resize(360, 300);
       const svg = runtime.query<SVGSVGElement>(".gf-dag");
-      const node = runtime.query<SVGGElement>(
-        '[data-topic-id="missing"]',
-      );
+      const node = runtime.query<SVGGElement>('[data-topic-id="missing"]');
       const hit = runtime.query<SVGCircleElement>(
         '[data-topic-id="missing"] .gf-dag-node-hit',
       );
@@ -2577,9 +2388,7 @@ describe("DagView runtime", () => {
         );
       });
       await act(async () => {
-        node.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        node.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
 
       expect(selected).toEqual(["missing"]);
@@ -2650,8 +2459,12 @@ describe("DagView runtime", () => {
       expect(centered.scale).toBeCloseTo(wide.scale);
       expect(centered.offset.x).toBeCloseTo(expected.x);
       expect(centered.offset.y).toBeCloseTo(expected.y);
-      expect(expanded.left * centered.scale + centered.offset.x).toBeGreaterThanOrEqual(23.999);
-      expect(expanded.right * centered.scale + centered.offset.x).toBeLessThanOrEqual(296.001);
+      expect(expanded.left * centered.scale + centered.offset.x).toBeGreaterThanOrEqual(
+        23.999,
+      );
+      expect(expanded.right * centered.scale + centered.offset.x).toBeLessThanOrEqual(
+        296.001,
+      );
     } finally {
       await runtime.cleanup();
     }

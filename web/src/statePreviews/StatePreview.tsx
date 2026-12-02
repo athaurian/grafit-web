@@ -92,9 +92,7 @@ function useFieldValue(selector: string, value: string) {
 function useClickWhenReady(selector: string, text?: string) {
   useEffect(() => {
     const interval = window.setInterval(() => {
-      const elements = Array.from(
-        document.querySelectorAll<HTMLElement>(selector),
-      );
+      const elements = Array.from(document.querySelectorAll<HTMLElement>(selector));
       const target = text
         ? elements.find((element) => element.textContent?.includes(text))
         : elements[0];
@@ -176,12 +174,7 @@ function DetailNoUnlocksExpandedPreview() {
 
 function StudyBibliographyExpandedPreview() {
   useClickWhenReady(".gf-study-bibliography-head");
-  return (
-    <StudyPreview
-      course={studyCourse({}, [])}
-      view={previewView}
-    />
-  );
+  return <StudyPreview course={studyCourse({}, [])} view={previewView} />;
 }
 
 function OverviewDataErrorPreview() {
@@ -224,13 +217,7 @@ function OverviewDataErrorPreview() {
   );
 }
 
-function DetailPreview({
-  view,
-  selected,
-}: {
-  view: ViewData;
-  selected: string;
-}) {
+function DetailPreview({ view, selected }: { view: ViewData; selected: string }) {
   const topic =
     previewCourse.topics.find((item) => item.id === selected) ??
     previewCourse.topics[0];
@@ -267,7 +254,7 @@ function OverviewPreview({
   statusesByCourse,
   subtitle,
 }: {
-  courses: typeof previewCourseMeta[];
+  courses: (typeof previewCourseMeta)[];
   statusesByCourse: Record<string, Record<string, Status>>;
   subtitle: string;
 }) {
@@ -442,9 +429,7 @@ const RENDERERS: Record<PreviewStateId, () => ReactNode> = {
   "storage-error-compact": () => <StorageErrorPreview compact />,
   "graph-measurement-error": () => <GraphPreview />,
   "overview-data-error": () => <OverviewDataErrorPreview />,
-  "view-validation-error": () => (
-    <MatrixPreview view={validationErrorView} />
-  ),
+  "view-validation-error": () => <MatrixPreview view={validationErrorView} />,
   "warning-mixed": () => <MatrixPreview view={mixedView} />,
   "warning-single": () => <MatrixPreview view={warningView(1)} />,
   "warning-multiple-collapsed": () => <MatrixPreview view={warningView(3)} />,
@@ -452,11 +437,7 @@ const RENDERERS: Record<PreviewStateId, () => ReactNode> = {
   "sidebar-no-match": () => <SidebarNoMatchPreview />,
   "quick-search-no-match": () => <QuickSearchNoMatchPreview />,
   "overview-no-courses": () => (
-    <OverviewPreview
-      courses={[]}
-      statusesByCourse={{}}
-      subtitle="0 courses"
-    />
+    <OverviewPreview courses={[]} statusesByCourse={{}} subtitle="0 courses" />
   ),
   "overview-zero-progress": () => (
     <OverviewPreview
@@ -471,12 +452,8 @@ const RENDERERS: Record<PreviewStateId, () => ReactNode> = {
   "detail-no-unlocks-collapsed": () => (
     <DetailPreview view={viewWithoutDependents} selected="topic-beta" />
   ),
-  "detail-no-unlocks-expanded": () => (
-    <DetailNoUnlocksExpandedPreview />
-  ),
-  "study-no-prerequisites": () => (
-    <StudyEmptyPreview view={viewWithoutPrerequisites} />
-  ),
+  "detail-no-unlocks-expanded": () => <DetailNoUnlocksExpandedPreview />,
+  "study-no-prerequisites": () => <StudyEmptyPreview view={viewWithoutPrerequisites} />,
   "study-empty-readings": () => (
     <StudyEmptyPreview course={studyCourse({ readings: [] })} />
   ),
@@ -492,9 +469,7 @@ const RENDERERS: Record<PreviewStateId, () => ReactNode> = {
   "study-empty-bibliography-collapsed": () => (
     <StudyEmptyPreview course={studyCourse({}, [])} />
   ),
-  "study-empty-bibliography-expanded": () => (
-    <StudyBibliographyExpandedPreview />
-  ),
+  "study-empty-bibliography-expanded": () => <StudyBibliographyExpandedPreview />,
   "matrix-break-row": () => <MatrixPreview />,
 };
 

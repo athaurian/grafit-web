@@ -4,39 +4,39 @@ This document describes the current runtime.
 
 ## Components
 
-| Component | Role |
-| :-------- | :--- |
-| `grafit_engine` | Pure Python domain logic for course loading, graph checks, recommendations, and portable progress documents |
-| `grafit_server` | FastAPI HTTP layer that translates domain results into Pydantic responses and serves the built UI |
-| `web/src` | React and TypeScript client with a weekly matrix, prerequisite graph, Study view, Overview page, and detail panel |
-| `web/dist` | Generated self-contained frontend pages served by FastAPI |
-| `data/courses` | Course JSON files and the authoritative JSON Schema |
+| Component       | Role                                                                                                              |
+| :-------------- | :---------------------------------------------------------------------------------------------------------------- |
+| `grafit_engine` | Pure Python domain logic for course loading, graph checks, recommendations, and portable progress documents       |
+| `grafit_server` | FastAPI HTTP layer that translates domain results into Pydantic responses and serves the built UI                 |
+| `web/src`       | React and TypeScript client with a weekly matrix, prerequisite graph, Study view, Overview page, and detail panel |
+| `web/dist`      | Generated self-contained frontend pages served by FastAPI                                                         |
+| `data/courses`  | Course JSON files and the authoritative JSON Schema                                                               |
 
 ## Request and response flow
 
-| Stage | Operation | Result |
-| :---- | :-------- | :----- |
-| 1. Page load | The root route returns the built app HTML | The React application starts |
-| 2. Course list | The client calls `GET /api/courses` | Course summaries populate the sidebar and supply topic labels for search |
-| 3. Course detail | The client calls `GET /api/courses/{id}` | Topics, edges, references, and published Study content load without progress status |
-| 4. View request | A status change or topic selection posts the full status map | The selected topic and current progress reach the API |
-| 5. Derivation | The server validates input and calls the engine | Graph maps, the ancestor chain, a recommendation, errors, and counts return |
-| 6. Progress transfer | The client calls the app-level export or import route | A versioned JSON document for every course leaves or enters the browser |
+| Stage                | Operation                                                    | Result                                                                              |
+| :------------------- | :----------------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| 1. Page load         | The root route returns the built app HTML                    | The React application starts                                                        |
+| 2. Course list       | The client calls `GET /api/courses`                          | Course summaries populate the sidebar and supply topic labels for search            |
+| 3. Course detail     | The client calls `GET /api/courses/{id}`                     | Topics, edges, references, and published Study content load without progress status |
+| 4. View request      | A status change or topic selection posts the full status map | The selected topic and current progress reach the API                               |
+| 5. Derivation        | The server validates input and calls the engine              | Graph maps, the ancestor chain, a recommendation, errors, and counts return         |
+| 6. Progress transfer | The client calls the app-level export or import route        | A versioned JSON document for every course leaves or enters the browser             |
 
 The response contains derived data only. The API does not write progress to disk or server memory.
 
 ## API endpoints
 
-| Method and path | Purpose |
-| :-------------- | :------ |
-| `GET /api/courses` | List course identifiers, names, terms, topic counts, topic ids, topic labels, and audit status |
-| `GET /api/courses/{id}` | Return full course detail with published Study content and without per-topic progress status |
+| Method and path               | Purpose                                                                                             |
+| :---------------------------- | :-------------------------------------------------------------------------------------------------- |
+| `GET /api/courses`            | List course identifiers, names, terms, topic counts, topic ids, topic labels, and audit status      |
+| `GET /api/courses/{id}`       | Return full course detail with published Study content and without per-topic progress status        |
 | `POST /api/courses/{id}/view` | Accept statuses and an optional selected topic, then return derived graph data and a recommendation |
-| `POST /api/progress/export` | Build a `2.0` progress document for every discovered course from submitted statuses |
-| `POST /api/progress/import` | Validate a `2.0` progress document and return normalized per-course status maps |
-| `GET /` | Serve the built frontend |
-| `GET /error.html` | Serve the boot error page preview |
-| `GET /{full_path:path}` | Serve the custom 404 page for unmatched paths and reject unknown `api/` paths with a 404 |
+| `POST /api/progress/export`   | Build a `2.0` progress document for every discovered course from submitted statuses                 |
+| `POST /api/progress/import`   | Validate a `2.0` progress document and return normalized per-course status maps                     |
+| `GET /`                       | Serve the built frontend                                                                            |
+| `GET /error.html`             | Serve the boot error page preview                                                                   |
+| `GET /{full_path:path}`       | Serve the custom 404 page for unmatched paths and reject unknown `api/` paths with a 404            |
 
 Pydantic models in `grafit_server/schema.py` define request and response contracts. Invalid statuses produce a 422 response. Course detail routes return a 404 for unknown course identifiers.
 
@@ -77,12 +77,12 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 
 The shell uses the Material 3 breakpoint scale.
 
-| Width | Navigation | Course list | Details |
-| :--- | :--- | :--- | :--- |
-| Below 600px | Bottom bar | Modal sheet | Modal sheet |
-| 600px to 839px | Rail | Modal drawer | Modal drawer |
-| 840px to 1199px | Rail | Modal drawer | Docked pane |
-| 1200px and above | Rail | Docked pane | Docked pane |
+| Width            | Navigation | Course list  | Details      |
+| :--------------- | :--------- | :----------- | :----------- |
+| Below 600px      | Bottom bar | Modal sheet  | Modal sheet  |
+| 600px to 839px   | Rail       | Modal drawer | Modal drawer |
+| 840px to 1199px  | Rail       | Modal drawer | Docked pane  |
+| 1200px and above | Rail       | Docked pane  | Docked pane  |
 
 - Docked panes keep their content at a fixed inline size, animate the dock width and content opacity, set `inert` while closed, and stay mounted so the close transition can finish and the Course list filter state persists across a toggle
 - Panels below their dock thresholds use native `<dialog>` elements that stay mounted, animate opacity, translate, and the scrim on both entry and exit, delay native `close()` until the close transition ends, and restore focus to the opener or a stable fallback
@@ -136,13 +136,13 @@ The shell uses the Material 3 breakpoint scale.
 
 ### Surface roles
 
-| Token | Use |
-| :--- | :--- |
-| `surface-container-lowest` | Graph canvas, node masks, and edge backplates |
-| `surface-container-low` | Rail, sidebar, matrix card, table header, detail panel, and status bar |
-| `surface` | App background |
-| `surface-container-high` | Warning cards, menus, dialogs, graph controls, and the status trigger |
-| `surface-container-highest` | Meter tracks, keycaps, icon tiles, and active layers |
+| Token                       | Use                                                                    |
+| :-------------------------- | :--------------------------------------------------------------------- |
+| `surface-container-lowest`  | Graph canvas, node masks, and edge backplates                          |
+| `surface-container-low`     | Rail, sidebar, matrix card, table header, detail panel, and status bar |
+| `surface`                   | App background                                                         |
+| `surface-container-high`    | Warning cards, menus, dialogs, graph controls, and the status trigger  |
+| `surface-container-highest` | Meter tracks, keycaps, icon tiles, and active layers                   |
 
 ## Graph behavior
 

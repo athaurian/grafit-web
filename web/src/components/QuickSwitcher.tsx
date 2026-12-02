@@ -2,10 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { MdDialog } from "@material/web/dialog/dialog.js";
 import Fuse, { type FuseResultMatch } from "fuse.js";
-import {
-  getDialogCloseAnimation,
-  getDialogOpenAnimation,
-} from "../theme/dialogMotion";
+import { getDialogCloseAnimation, getDialogOpenAnimation } from "../theme/dialogMotion";
 import {
   QUICK_CLOSE,
   QUICK_HEADLINE,
@@ -240,15 +237,11 @@ export function QuickSwitcher({
     }
     return fuse
       .search(needle)
-      .sort(
-        (a, b) =>
-          (a.score ?? 0) - (b.score ?? 0) || compareEntries(a.item, b.item),
-      )
+      .sort((a, b) => (a.score ?? 0) - (b.score ?? 0) || compareEntries(a.item, b.item))
       .slice(0, 12)
       .map(({ item, matches }) => ({
         ...item,
-        indices:
-          matches?.find((match) => match.key === "label")?.indices ?? [],
+        indices: matches?.find((match) => match.key === "label")?.indices ?? [],
       }));
   }, [entries, fuse, query]);
 
@@ -260,9 +253,7 @@ export function QuickSwitcher({
     const update = () => {
       frame = 0;
       setMoreAbove(hasMoreAbove(list.scrollTop));
-      setMoreBelow(
-        hasMoreBelow(list.scrollTop, list.clientHeight, list.scrollHeight),
-      );
+      setMoreBelow(hasMoreBelow(list.scrollTop, list.clientHeight, list.scrollHeight));
     };
     const schedule = () => {
       if (frame) return;
@@ -276,9 +267,7 @@ export function QuickSwitcher({
     update();
     list.addEventListener("scroll", schedule, { passive: true });
     const observer =
-      typeof ResizeObserver === "undefined"
-        ? null
-        : new ResizeObserver(schedule);
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
     observer?.observe(list);
     return () => {
       if (frame) cancelAnimationFrame(frame);
@@ -362,9 +351,7 @@ export function QuickSwitcher({
               <span className="gf-switch-course">{result.courseCode}</span>
             </button>
           ))}
-          {results.length === 0 && (
-            <p className="gf-empty">{QUICK_NO_MATCH}</p>
-          )}
+          {results.length === 0 && <p className="gf-empty">{QUICK_NO_MATCH}</p>}
         </div>
         <div className="gf-modal-foot">
           <span className="gf-kbd">↑↓</span>

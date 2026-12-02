@@ -20,16 +20,13 @@ describe("AboutPage name", () => {
     expect(markup).toContain("Back to app");
     expect(markup).not.toContain("#landing");
     expect(markup).toContain('width="16" height="16"');
-    expect(markup).toContain(
-      'class="gf-about-pronunciation">/ˈɡræf.ɪt/</span>',
-    );
+    expect(markup).toContain('class="gf-about-pronunciation">/ˈɡræf.ɪt/</span>');
     const mark = markup.match(/<img class="gf-about-mark"[^>]*>/)?.[0];
     expect(mark).toContain('alt=""');
     expect(mark).toContain('width="36"');
     expect(mark).toContain('height="36"');
     expect(mark).toContain("favicon.svg");
-    const name =
-      markup.match(/<h1 class="gf-about-name">.*?<\/h1>/)?.[0] ?? "";
+    const name = markup.match(/<h1 class="gf-about-name">.*?<\/h1>/)?.[0] ?? "";
     expect(name).toContain("gf-about-mark");
     expect(name.indexOf('class="gf-about-mark"')).toBeLessThan(
       name.indexOf(">Grafit "),
@@ -44,19 +41,20 @@ describe("AboutPage name", () => {
       markup.indexOf('class="gf-bullet-list gf-about-meaning"'),
     );
     const meaning =
-      markup.match(
-        /<ul class="gf-bullet-list gf-about-meaning">[\s\S]*?<\/ul>/,
-      )?.[0] ?? "";
+      markup.match(/<ul class="gf-bullet-list gf-about-meaning">[\s\S]*?<\/ul>/)?.[0] ??
+      "";
     expect(meaning.match(/<li>/g)).toHaveLength(3);
     expect(meaning).toContain("<strong>graphite</strong>");
     expect(meaning).toContain("The mineral at the heart of pencil lead.");
     expect(meaning).toContain("<strong>graf (Indonesian)</strong>");
-    expect(meaning).toContain("From <em>graph</em>, the data structure at the heart of Grafit.");
+    expect(meaning).toContain(
+      "From <em>graph</em>, the data structure at the heart of Grafit.",
+    );
     expect(meaning).toContain("<strong>&quot;graph it&quot;</strong>");
     expect(meaning).toContain("How the name reads in English.");
-    expect(
-      markup.indexOf('class="gf-bullet-list gf-about-meaning"'),
-    ).toBeLessThan(markup.indexOf('id="about-features-title"'));
+    expect(markup.indexOf('class="gf-bullet-list gf-about-meaning"')).toBeLessThan(
+      markup.indexOf('id="about-features-title"'),
+    );
   });
 });
 
@@ -84,16 +82,11 @@ describe("AboutPage bullet lists", () => {
     expect(markup).toContain('<ul class="gf-bullet-list gf-about-meaning">');
     expect(markup).toContain('<ul class="gf-bullet-list">');
 
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const shared = css.match(/\.gf-bullet-list \{[\s\S]*?\}/)?.[0] ?? "";
     expect(shared).toContain("list-style: disc");
     expect(shared).toContain("padding-left: var(--gf-space-20)");
-    expect(shared).toContain(
-      "color: var(--md-sys-color-on-surface-variant)",
-    );
+    expect(shared).toContain("color: var(--md-sys-color-on-surface-variant)");
     expect(css).toMatch(/\.gf-about-limitations ul \{\s*line-height: 24px/);
     expect(css).toMatch(/\.gf-about-meaning \{\s*font-size: 16px/);
   });
@@ -106,41 +99,26 @@ describe("AboutPage typography", () => {
       "Adwaita Sans and Adwaita Mono typefaces by the GNOME Project",
     );
 
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     expect(css).toContain('font-family: "Adwaita Sans"');
     expect(css).toContain('font-family: "Adwaita Mono"');
-    expect(css).toContain(
-      '--font-sans: "Adwaita Sans", system-ui, sans-serif',
-    );
-    expect(css).toContain(
-      '--font-mono: "Adwaita Mono", ui-monospace, monospace',
-    );
+    expect(css).toContain('--font-sans: "Adwaita Sans", system-ui, sans-serif');
+    expect(css).toContain('--font-mono: "Adwaita Mono", ui-monospace, monospace');
     expect(css).not.toContain("Geist");
   });
 });
 
 describe("AboutPage card spacing", () => {
   test("matches the leading gap to the 16px card inset", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
-    const contributor =
-      css.match(/\n\.gf-contributor \{([\s\S]*?)\n\}/)?.[1] ?? "";
-    const heading =
-      css.match(/\n\.gf-about-card-heading \{([\s\S]*?)\n\}/)?.[1] ?? "";
-    const reference =
-      css.match(/\n\.gf-about-reference \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const contributor = css.match(/\n\.gf-contributor \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const heading = css.match(/\n\.gf-about-card-heading \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const reference = css.match(/\n\.gf-about-reference \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(contributor).toContain("gap: var(--gf-space-16)");
     expect(heading).toContain("gap: var(--gf-space-16)");
     expect(reference).toContain("gap: var(--gf-space-16)");
-    expect(reference).toContain(
-      "padding: var(--gf-space-12) var(--gf-space-16)",
-    );
+    expect(reference).toContain("padding: var(--gf-space-12) var(--gf-space-16)");
     expect(css.match(/\.gf-contributor \{/g)).toHaveLength(1);
   });
 });
@@ -149,16 +127,12 @@ describe("AboutPage references", () => {
   test("credits external reference projects with safe links", () => {
     const markup = renderAbout();
 
-    expect(markup).toContain(
-      'id="about-attributions-title">Attributions</h2>',
-    );
+    expect(markup).toContain('id="about-attributions-title">Attributions</h2>');
     expect(markup).toContain(
       "Grafit takes cues from these projects. Credit goes to their authors.",
     );
     expect(markup).not.toContain("gf-about-reference-domain");
-    expect(markup).toContain(
-      'class="gf-about-section gf-about-attributions"',
-    );
+    expect(markup).toContain('class="gf-about-section gf-about-attributions"');
     const courseMap =
       markup.match(
         /<a class="gf-about-card gf-about-reference" href="https:\/\/course\.csui\.dev"[\s\S]*?<\/a>/,
@@ -185,18 +159,14 @@ describe("AboutPage references", () => {
     expect(markup).toContain(
       'class="gf-about-card gf-about-reference" href="https://obsidian.md" target="_blank" rel="noreferrer"',
     );
-    expect(markup).toContain(
-      'src="https://obsidian.md/favicon.svg"',
-    );
+    expect(markup).toContain('src="https://obsidian.md/favicon.svg"');
     expect(markup).toContain(
       '<span class="gf-about-reference-name">Obsidian</span><span class="gf-about-reference-description">Connected notes and local-first knowledge graphs</span>',
     );
     expect(markup).toContain(
       'class="gf-about-card gf-about-reference" href="https://roadmap.sh" target="_blank" rel="noreferrer"',
     );
-    expect(markup).toContain(
-      'src="https://roadmap.sh/manifest/icon196.png"',
-    );
+    expect(markup).toContain('src="https://roadmap.sh/manifest/icon196.png"');
     expect(markup).toContain(
       '<span class="gf-about-reference-name">roadmap.sh</span><span class="gf-about-reference-description">Visual learning paths and progress tracking</span>',
     );

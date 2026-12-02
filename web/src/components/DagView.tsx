@@ -75,10 +75,7 @@ const STATUS_LAYER: Record<Status, number> = {
   Covered: 3,
 };
 
-export function edgeStatus(
-  source: string,
-  statuses: Record<string, Status>,
-): Status {
+export function edgeStatus(source: string, statuses: Record<string, Status>): Status {
   return statuses[source] ?? "Missing";
 }
 
@@ -275,16 +272,9 @@ export function fitGraphFrame({
   const availableWidth = Math.max(1, viewportWidth - FIT_PADDING * 2);
   const availableHeight = Math.max(
     1,
-    viewportHeight -
-      topPadding -
-      FIT_PADDING -
-      FIT_BOTTOM_CONTROL_GUTTER,
+    viewportHeight - topPadding - FIT_PADDING - FIT_BOTTOM_CONTROL_GUTTER,
   );
-  const scale = Math.min(
-    MAX_SCALE,
-    availableWidth / width,
-    availableHeight / height,
-  );
+  const scale = Math.min(MAX_SCALE, availableWidth / width, availableHeight / height);
   return {
     scale,
     offset: {
@@ -310,10 +300,7 @@ export function focusGraphFrame({
   const topPadding = Math.max(FIT_PADDING, topInset);
   const availableHeight = Math.max(
     1,
-    viewportHeight -
-      topPadding -
-      FIT_PADDING -
-      FIT_BOTTOM_CONTROL_GUTTER,
+    viewportHeight - topPadding - FIT_PADDING - FIT_BOTTOM_CONTROL_GUTTER,
   );
   return {
     scale: FOCUS_SCALE,
@@ -348,10 +335,7 @@ export function recenterGraphOffset(
   }
   return {
     x: viewportWidth / 2 - ((bounds.left + bounds.right) / 2) * scale,
-    y:
-      topInset +
-      safeHeight / 2 -
-      ((bounds.top + bounds.bottom) / 2) * scale,
+    y: topInset + safeHeight / 2 - ((bounds.top + bounds.bottom) / 2) * scale,
   };
 }
 
@@ -364,9 +348,7 @@ function addBoundsMargin(bounds: NetworkBounds, margin: number): NetworkBounds {
   };
 }
 
-function measuredRelationshipInset(
-  element: HTMLDivElement | null,
-): number {
+function measuredRelationshipInset(element: HTMLDivElement | null): number {
   if (!element) return 0;
   const height = element.getBoundingClientRect().height;
   return height > 0 ? Math.ceil(height) + 24 : 0;
@@ -410,9 +392,7 @@ export function DagView({
   onSelectTopic,
   hidden = false,
 }: Props) {
-  const [measureText, setMeasureText] = useState<MeasureText | undefined>(
-    undefined,
-  );
+  const [measureText, setMeasureText] = useState<MeasureText | undefined>(undefined);
   const [measurementReady, setMeasurementReady] = useState(false);
   const [measurementError, setMeasurementError] = useState(false);
   const graphLayout = useMemo(
@@ -462,9 +442,7 @@ export function DagView({
     useState<RelationshipMeasurement | null>(null);
   const relationshipMeasured =
     relationshipMeasurement?.key === relationshipMeasurementKey;
-  const relationshipInset = relationshipMeasured
-    ? relationshipMeasurement.inset
-    : 0;
+  const relationshipInset = relationshipMeasured ? relationshipMeasurement.inset : 0;
   const [graphView, setGraphView] = useState<GraphViewState>({
     scale: 1,
     offset: { x: 0, y: 0 },
@@ -533,8 +511,7 @@ export function DagView({
       if (!cancelled) setMeasurementError(true);
     };
     const prepareMeasuredLayout = async () => {
-      const fonts =
-        typeof document === "undefined" ? undefined : document.fonts;
+      const fonts = typeof document === "undefined" ? undefined : document.fonts;
       if (!fonts?.ready) {
         failMeasurement();
         return;
@@ -546,7 +523,7 @@ export function DagView({
         return;
       }
       if (cancelled) return;
-      let context: CanvasRenderingContext2D | null = null;
+      let context: CanvasRenderingContext2D | null;
       try {
         context = document.createElement("canvas").getContext("2d");
       } catch {
@@ -569,8 +546,7 @@ export function DagView({
         return;
       }
       const canvasContext = context;
-      const measure = (value: string) =>
-        canvasContext.measureText(value).width;
+      const measure = (value: string) => canvasContext.measureText(value).width;
       setMeasureText(() => measure);
       setMeasurementError(false);
       setMeasurementReady(true);
@@ -579,6 +555,7 @@ export function DagView({
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- font measurement runs once per mount
   }, []);
 
   useLayoutEffect(() => {
@@ -624,15 +601,7 @@ export function DagView({
     });
     updateView(frame);
     setFitScale(frame.scale);
-  }, [
-    ready,
-    size,
-    width,
-    height,
-    relationshipInset,
-    updateView,
-    stopInertia,
-  ]);
+  }, [ready, size, width, height, relationshipInset, updateView, stopInertia]);
 
   useLayoutEffect(() => {
     const element = viewportRef.current;
@@ -747,11 +716,7 @@ export function DagView({
         wheelTimerRef.current = null;
         setWheelDirect(false);
       }, 80);
-      zoomAtPoint(
-        event.clientX,
-        event.clientY,
-        Math.exp(-event.deltaY * 0.0015),
-      );
+      zoomAtPoint(event.clientX, event.clientY, Math.exp(-event.deltaY * 0.0015));
     };
     svg.addEventListener("wheel", onWheel, { passive: false });
     return () => svg.removeEventListener("wheel", onWheel);
@@ -790,6 +755,7 @@ export function DagView({
         ),
       });
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- relationship inset is measured separately
     [ready, size, nodesById, clampOffset, updateView, stopInertia],
   );
 
@@ -801,15 +767,11 @@ export function DagView({
   }, [ready, selectedTopic, size, recenterTopic]);
 
   const recenterSelectedTopicRef = useRef(() => {});
-  recenterSelectedTopicRef.current = () =>
-    recenterTopic(lastSelectedTopicRef.current);
+  recenterSelectedTopicRef.current = () => recenterTopic(lastSelectedTopicRef.current);
 
   useEffect(() => {
     if (!ready || hidden || !size.width || !size.height) return;
-    const timer = window.setTimeout(
-      () => recenterSelectedTopicRef.current(),
-      120,
-    );
+    const timer = window.setTimeout(() => recenterSelectedTopicRef.current(), 120);
     return () => window.clearTimeout(timer);
   }, [ready, hidden, size.width, size.height]);
 
@@ -863,10 +825,7 @@ export function DagView({
   }
 
   function startInertia() {
-    if (
-      prefersReducedMotion() ||
-      typeof requestAnimationFrame !== "function"
-    ) {
+    if (prefersReducedMotion() || typeof requestAnimationFrame !== "function") {
       return;
     }
     const samples = panSamplesRef.current;
@@ -874,8 +833,7 @@ export function DagView({
     if (samples.length < 2) return;
     const last = samples[samples.length - 1];
     const first =
-      samples.find((sample) => last && last.time - sample.time <= 100) ??
-      samples[0];
+      samples.find((sample) => last && last.time - sample.time <= 100) ?? samples[0];
     if (!first || !last || last.time <= first.time) return;
     let velocityX = (last.x - first.x) / (last.time - first.time);
     let velocityY = (last.y - first.y) / (last.time - first.time);
@@ -893,10 +851,7 @@ export function DagView({
         size.width,
         size.height,
       );
-      if (
-        next.x === current.offset.x &&
-        next.y === current.offset.y
-      ) {
+      if (next.x === current.offset.x && next.y === current.offset.y) {
         inertiaRef.current = null;
         setInertiaActive(false);
         return;
@@ -916,10 +871,7 @@ export function DagView({
     inertiaRef.current = requestAnimationFrame(step);
   }
 
-  function handleTap(
-    pointer: ActivePointer,
-    event: React.PointerEvent<SVGSVGElement>,
-  ) {
+  function handleTap(pointer: ActivePointer, event: React.PointerEvent<SVGSVGElement>) {
     if (pointer.moved || pointer.fromNode || event.pointerType === "mouse") {
       return;
     }
@@ -928,8 +880,7 @@ export function DagView({
     if (
       last &&
       now - last.time <= DOUBLE_TAP_DELAY &&
-      Math.hypot(event.clientX - last.x, event.clientY - last.y) <=
-        DOUBLE_TAP_DISTANCE
+      Math.hypot(event.clientX - last.x, event.clientY - last.y) <= DOUBLE_TAP_DISTANCE
     ) {
       lastTapRef.current = null;
       suppressClickUntilRef.current = now + 500;
@@ -946,9 +897,7 @@ export function DagView({
     stopInertia();
     const svg = svgRef.current;
     if (!svg) return;
-    const fromNode = Boolean(
-      (event.target as Element).closest(".gf-dag-node"),
-    );
+    const fromNode = Boolean((event.target as Element).closest(".gf-dag-node"));
     const now = performance.now();
     pointersRef.current.set(event.pointerId, {
       x: event.clientX,
@@ -977,9 +926,7 @@ export function DagView({
       originX: current.offset.x,
       originY: current.offset.y,
     };
-    panSamplesRef.current = [
-      { time: now, x: event.clientX, y: event.clientY },
-    ];
+    panSamplesRef.current = [{ time: now, x: event.clientX, y: event.clientY }];
     setPanning(true);
   }
 
@@ -989,10 +936,8 @@ export function DagView({
     pointer.x = event.clientX;
     pointer.y = event.clientY;
     if (
-      Math.hypot(
-        event.clientX - pointer.startX,
-        event.clientY - pointer.startY,
-      ) > GESTURE_MOVE_THRESHOLD
+      Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) >
+      GESTURE_MOVE_THRESHOLD
     ) {
       pointer.moved = true;
       lastTapRef.current = null;
@@ -1057,13 +1002,9 @@ export function DagView({
     const pointer = pointersRef.current.get(event.pointerId);
     if (!pointer) return;
     const pinch = pinchRef.current;
-    const wasPinching = Boolean(
-      pinch?.pointerIds.includes(event.pointerId),
-    );
+    const wasPinching = Boolean(pinch?.pointerIds.includes(event.pointerId));
     const pan = panRef.current;
-    const wasPanning = Boolean(
-      pan && pan.pointerId === event.pointerId,
-    );
+    const wasPanning = Boolean(pan && pan.pointerId === event.pointerId);
     pointersRef.current.delete(event.pointerId);
     if (svgRef.current?.hasPointerCapture(event.pointerId)) {
       svgRef.current.releasePointerCapture(event.pointerId);
@@ -1084,9 +1025,7 @@ export function DagView({
           originX: current.offset.x,
           originY: current.offset.y,
         };
-        panSamplesRef.current = [
-          { time: now, x: nextPointer.x, y: nextPointer.y },
-        ];
+        panSamplesRef.current = [{ time: now, x: nextPointer.x, y: nextPointer.y }];
       } else {
         panRef.current = null;
         setPanning(false);
@@ -1118,10 +1057,8 @@ export function DagView({
   }
 
   function edgeInChain(edge: (typeof graphLayout.edges)[number]): boolean {
-    const sourceInChain =
-      chain.has(edge.source) || edge.source === selectedTopic;
-    const targetInChain =
-      chain.has(edge.target) || edge.target === selectedTopic;
+    const sourceInChain = chain.has(edge.source) || edge.source === selectedTopic;
+    const targetInChain = chain.has(edge.target) || edge.target === selectedTopic;
     return sourceInChain && targetInChain;
   }
 
@@ -1215,12 +1152,7 @@ export function DagView({
               patternUnits="userSpaceOnUse"
               patternTransform={`translate(${gridX} ${gridY})`}
             >
-              <circle
-                cx={1}
-                cy={1}
-                r={0.8}
-                className="gf-dag-grid-dot"
-              />
+              <circle cx={1} cy={1} r={0.8} className="gf-dag-grid-dot" />
             </pattern>
           </defs>
 
@@ -1277,16 +1209,12 @@ export function DagView({
                   : [
                       prerequisites.length > 0
                         ? prerequisiteList(
-                            prerequisites
-                              .map((id) => view.labels[id] ?? id)
-                              .join(", "),
+                            prerequisites.map((id) => view.labels[id] ?? id).join(", "),
                           )
                         : DAG_NO_PREREQUISITES,
                       dependents.length > 0
                         ? dependentList(
-                            dependents
-                              .map((id) => view.labels[id] ?? id)
-                              .join(", "),
+                            dependents.map((id) => view.labels[id] ?? id).join(", "),
                           )
                         : DAG_NO_DEPENDENTS,
                     ];
@@ -1371,11 +1299,7 @@ export function DagView({
                         <tspan
                           key={index}
                           x={labelX}
-                          dy={
-                            index === 0
-                              ? firstLineOffset
-                              : NODE_LABEL_LINE_SPACING
-                          }
+                          dy={index === 0 ? firstLineOffset : NODE_LABEL_LINE_SPACING}
                         >
                           {line}
                         </tspan>
@@ -1397,27 +1321,18 @@ export function DagView({
             {chainOnly ? (
               <>
                 <span className="gf-dag-relationship-direct">
-                  <span
-                    className="gf-dag-relationship-line"
-                    aria-hidden="true"
-                  />
+                  <span className="gf-dag-relationship-line" aria-hidden="true" />
                   <span>{DAG_DIRECT}</span>
                 </span>
                 <span className="gf-dag-relationship-context">
-                  <span
-                    className="gf-dag-relationship-line"
-                    aria-hidden="true"
-                  />
+                  <span className="gf-dag-relationship-line" aria-hidden="true" />
                   <span>{DAG_CONTEXT}</span>
                 </span>
               </>
             ) : (
               <>
                 <span className="gf-dag-relationship-requires">
-                  <span
-                    className="gf-dag-relationship-line"
-                    aria-hidden="true"
-                  />
+                  <span className="gf-dag-relationship-line" aria-hidden="true" />
                   <span>{DAG_REQUIRES}</span>
                 </span>
                 <span className="gf-dag-relationship-unlocks">
@@ -1440,11 +1355,7 @@ export function DagView({
           >
             <Icon name="zoom-out" size={18} />
           </md-icon-button>
-          <span
-            className="gf-dag-zoom-value"
-            role="status"
-            aria-live="polite"
-          >
+          <span className="gf-dag-zoom-value" role="status" aria-live="polite">
             {zoomPercent(Math.round(scale * 100))}
           </span>
           <md-icon-button

@@ -26,8 +26,7 @@ interface Props {
 }
 
 type RowItem =
-  | { kind: "topic"; topic: Topic }
-  | { kind: "break"; from: number; to: number };
+  { kind: "topic"; topic: Topic } | { kind: "break"; from: number; to: number };
 
 export function Matrix({
   course,

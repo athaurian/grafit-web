@@ -25,9 +25,7 @@ function PreviewTabs({ viewMode }: { viewMode: ViewMode }) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const tabs = ref.current as
-      | (HTMLElement & { activeTabIndex?: number })
-      | null;
+    const tabs = ref.current as (HTMLElement & { activeTabIndex?: number }) | null;
     if (tabs) tabs.activeTabIndex = VIEW_INDEX[viewMode];
   }, [viewMode]);
 
@@ -118,10 +116,7 @@ export function PreviewShell({
             </SidePanel>
           )}
 
-          <main
-            className={`gf-main ${mainClass ?? `is-${viewMode}`}`}
-            tabIndex={-1}
-          >
+          <main className={`gf-main ${mainClass ?? `is-${viewMode}`}`} tabIndex={-1}>
             <header className="gf-course-head">
               <div>
                 <h1>{title}</h1>

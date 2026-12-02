@@ -52,11 +52,7 @@ export function StatusBar({
             name={storageError ? "warning" : pending ? "pending" : "check-circle"}
             size={12}
           />
-          {storageError
-            ? STATUS_NOT_SAVED
-            : pending
-              ? STATUS_UPDATING
-              : STATUS_LOCAL}
+          {storageError ? STATUS_NOT_SAVED : pending ? STATUS_UPDATING : STATUS_LOCAL}
         </span>
         <span className="gf-statusbar-divider" aria-hidden="true" />
         <span className="gf-stat">

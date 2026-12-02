@@ -75,9 +75,7 @@ describe("motion tokens", () => {
     expect(css).not.toContain(".gf-main > .gf-scroll[hidden]");
 
     const reduceBlocks = Array.from(
-      css.matchAll(
-        /@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/g,
-      ),
+      css.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/g),
       (match) => match[1],
     );
     const panelReduce = reduceBlocks.find((block) =>
@@ -97,9 +95,7 @@ describe("motion tokens", () => {
   });
 
   test("adds shared open and close motion for drawers and docked panes", () => {
-    expect(css).toContain(
-      "--gf-panel-duration: var(--md-sys-motion-duration-short4)",
-    );
+    expect(css).toContain("--gf-panel-duration: var(--md-sys-motion-duration-short4)");
     expect(css).toContain(
       "--gf-panel-easing: var(--md-sys-motion-easing-emphasized-decelerate)",
     );
@@ -122,8 +118,7 @@ describe("motion tokens", () => {
     expect(css).toContain(".gf-dock.is-open {");
     expect(css).toContain(".gf-dock.is-start:not(.is-open)");
 
-    const disclosure =
-      css.match(/\n\.gf-disclosure \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const disclosure = css.match(/\n\.gf-disclosure \{([\s\S]*?)\n\}/)?.[1] ?? "";
     expect(disclosure).toContain("grid-template-rows: 0fr");
     expect(disclosure).toContain("visibility: hidden");
     expect(disclosure).toContain(

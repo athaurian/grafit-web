@@ -58,15 +58,11 @@ function nodeMap(layout: NetworkLayout): Map<string, NetworkNode> {
 }
 
 function depthMap(layout: NetworkLayout): Record<string, number> {
-  return Object.fromEntries(
-    layout.nodes.map((node) => [node.id, node.depth]),
-  );
+  return Object.fromEntries(layout.nodes.map((node) => [node.id, node.depth]));
 }
 
 function parentMap(layout: NetworkLayout): Record<string, string | null> {
-  return Object.fromEntries(
-    layout.nodes.map((node) => [node.id, node.parentId]),
-  );
+  return Object.fromEntries(layout.nodes.map((node) => [node.id, node.parentId]));
 }
 
 function pathNumbers(d: string): number[] {
@@ -78,8 +74,7 @@ function edgeGeometry(layout: NetworkLayout) {
     .map(({ index: _index, ...edge }) => edge)
     .sort(
       (first, second) =>
-        first.id.localeCompare(second.id) ||
-        first.occurrence - second.occurrence,
+        first.id.localeCompare(second.id) || first.occurrence - second.occurrence,
     );
 }
 
@@ -195,12 +190,7 @@ describe("layer assignment", () => {
 describe("label placement", () => {
   test("places only final-layer leaves on the right", () => {
     const layout = layoutNetwork(
-      [
-        topic("root"),
-        topic("branch"),
-        topic("mid"),
-        topic("leaf"),
-      ],
+      [topic("root"), topic("branch"), topic("mid"), topic("leaf")],
       [
         { source: "root", target: "branch" },
         { source: "branch", target: "leaf" },
@@ -218,9 +208,7 @@ describe("label placement", () => {
   test("keeps the DM1 applications leaf on the left", () => {
     const layout = layoutCourse(dm1);
     const nodes = nodeMap(layout);
-    const applications = nodes.get(
-      "dm1-w02-propositional-logic-applications",
-    )!;
+    const applications = nodes.get("dm1-w02-propositional-logic-applications")!;
     const label = networkNodeLabelRect(applications)!;
 
     expect(applications.labelPosition).toBe("left");
@@ -423,8 +411,7 @@ describe("committed courses", () => {
     const maximumDepth = Math.max(...layout.nodes.map((node) => node.depth));
 
     for (const node of layout.nodes) {
-      const isFinalLeaf =
-        node.depth === maximumDepth && node.role === "leaf";
+      const isFinalLeaf = node.depth === maximumDepth && node.role === "leaf";
       expect(node.labelPosition).toBe(isFinalLeaf ? "right" : "left");
     }
   });

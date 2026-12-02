@@ -2,10 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import { act } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import {
-  DetailPanel,
-  TransparencyDetails,
-} from "../src/components/DetailPanel";
+import { DetailPanel, TransparencyDetails } from "../src/components/DetailPanel";
 import { Icon } from "../src/components/Icon";
 import type { Course, Topic, ViewData } from "../src/types";
 import { createRuntimeDom } from "./runtimeDom";
@@ -94,10 +91,7 @@ function renderTransparency({
     source_scope_label: scopeLabel,
   };
   return renderToStaticMarkup(
-    <TransparencyDetails
-      course={transparencyCourse}
-      topic={transparencyTopic}
-    />,
+    <TransparencyDetails course={transparencyCourse} topic={transparencyTopic} />,
   );
 }
 
@@ -153,10 +147,7 @@ describe("DetailPanel study action", () => {
       markup.indexOf('class="gf-detail-status"'),
     );
 
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const studyRule = css.match(/\.gf-detail-study \{([\s\S]*?)\n\}/)?.[1];
     expect(studyRule).toBeDefined();
     expect(studyRule).toContain("width: 100%");
@@ -226,22 +217,16 @@ describe("DetailPanel link rows", () => {
           onOpenStudy={() => {}}
         />,
       );
-      const link = runtime.query<HTMLButtonElement>(
-        ".gf-section-body .gf-link-line",
-      );
+      const link = runtime.query<HTMLButtonElement>(".gf-section-body .gf-link-line");
       expect(link.tagName).toBe("BUTTON");
       expect(link.querySelector("svg")).not.toBeNull();
-      expect(link.querySelector(".gf-link-row")?.textContent).toBe(
-        "Prior topic",
-      );
+      expect(link.querySelector(".gf-link-row")?.textContent).toBe("Prior topic");
 
       const icon = link.querySelector("svg");
       if (!icon) throw new Error("Missing relationship icon");
 
       await act(async () => {
-        icon.dispatchEvent(
-          new runtime.window.MouseEvent("click", { bubbles: true }),
-        );
+        icon.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
       expect(selected).toEqual(["prior"]);
     } finally {
@@ -277,9 +262,7 @@ describe("DetailPanel link rows", () => {
       );
 
       const headings = Array.from(
-        runtime.container.querySelectorAll<HTMLButtonElement>(
-          ".gf-section-head",
-        ),
+        runtime.container.querySelectorAll<HTMLButtonElement>(".gf-section-head"),
       );
       const prerequisites = headings.find((heading) =>
         heading.textContent?.startsWith("Prerequisites"),
@@ -291,26 +274,18 @@ describe("DetailPanel link rows", () => {
 
       expect(prerequisites.getAttribute("aria-expanded")).toBe("true");
       expect(unlocks.getAttribute("aria-expanded")).toBe("false");
-      expect(
-        runtime.container.querySelectorAll(".gf-section-body"),
-      ).toHaveLength(1);
-      expect(
-        runtime
-          .query(".gf-section-body")
-          .classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.container.querySelectorAll(".gf-section-body")).toHaveLength(1);
+      expect(runtime.query(".gf-section-body").classList.contains("is-open")).toBe(
+        true,
+      );
 
       await act(async () => {
         unlocks.click();
       });
 
-      const bodies = Array.from(
-        runtime.container.querySelectorAll(".gf-section-body"),
-      );
+      const bodies = Array.from(runtime.container.querySelectorAll(".gf-section-body"));
       expect(bodies).toHaveLength(2);
-      expect(
-        bodies.every((body) => body.classList.contains("is-open")),
-      ).toBe(true);
+      expect(bodies.every((body) => body.classList.contains("is-open"))).toBe(true);
     } finally {
       await runtime.cleanup();
     }
@@ -367,9 +342,7 @@ describe("DetailPanel polished labels", () => {
         runtime.container.querySelectorAll(".gf-section-head"),
       );
       expect(
-        headings.some((heading) =>
-          heading.textContent?.startsWith("Prerequisites"),
-        ),
+        headings.some((heading) => heading.textContent?.startsWith("Prerequisites")),
       ).toBe(true);
       expect(
         headings.some((heading) => heading.textContent?.startsWith("Unlocks")),
@@ -385,9 +358,7 @@ describe("DetailPanel polished labels", () => {
       await act(async () => {
         unlocks.click();
       });
-      const links = Array.from(
-        runtime.container.querySelectorAll(".gf-link-row"),
-      );
+      const links = Array.from(runtime.container.querySelectorAll(".gf-link-row"));
       expect(links.map((link) => link.textContent)).toEqual([
         "Text files and exception handling",
         "Lists, tuples, and mutability",
@@ -469,22 +440,14 @@ describe("DetailPanel runtime reconciliation", () => {
         runtime.container.querySelectorAll(".gf-section-head"),
       ).map((button) => button.textContent ?? "");
       expect(headings.some((text) => text.includes("References"))).toBe(false);
+      expect(headings.some((text) => text.includes("Unassigned material"))).toBe(false);
       expect(
-        headings.some((text) => text.includes("Unassigned material")),
-      ).toBe(false);
-      expect(
-        runtime.container.querySelectorAll(
-          ".gf-section .gf-line:not(.gf-link-line)",
-        ),
+        runtime.container.querySelectorAll(".gf-section .gf-line:not(.gf-link-line)"),
       ).toHaveLength(0);
-      expect(runtime.container.querySelectorAll(".gf-link-line")).toHaveLength(
-        2,
-      );
+      expect(runtime.container.querySelectorAll(".gf-link-line")).toHaveLength(2);
 
       const unlocks = Array.from(
-        runtime.container.querySelectorAll<HTMLButtonElement>(
-          ".gf-section-head",
-        ),
+        runtime.container.querySelectorAll<HTMLButtonElement>(".gf-section-head"),
       ).find((button) => button.textContent?.startsWith("Unlocks"));
       if (!unlocks) throw new Error("Missing Unlocks section");
       await act(async () => {
@@ -496,15 +459,8 @@ describe("DetailPanel runtime reconciliation", () => {
       );
       expect(relationshipRows).toHaveLength(4);
       expect(
-        relationshipRows.map((row) =>
-          row.querySelector(".gf-link-row")?.textContent,
-        ),
-      ).toEqual([
-        "Prior topic",
-        "Prior topic",
-        "Next topic",
-        "Next topic",
-      ]);
+        relationshipRows.map((row) => row.querySelector(".gf-link-row")?.textContent),
+      ).toEqual(["Prior topic", "Prior topic", "Next topic", "Next topic"]);
       expect(errors.join("\n")).not.toMatch(/same key|unique key/i);
     } finally {
       await runtime.cleanup();
@@ -522,12 +478,7 @@ describe("DetailPanel transparency", () => {
 
     expect(markup).toContain('<div class="gf-transparency">');
     expect(markup.match(/class="gf-line"/g)).toHaveLength(3);
-    expect(labels).toEqual([
-      "Scope",
-      "Audit status",
-      "Reviewed",
-      "Archive readiness",
-    ]);
+    expect(labels).toEqual(["Scope", "Audit status", "Reviewed", "Archive readiness"]);
   });
 
   test("shows Yes with the neutral publish icon when publication is ready", () => {
@@ -553,9 +504,7 @@ describe("DetailPanel transparency", () => {
   test("keeps source provenance in a source-only footnote", () => {
     const markup = renderTransparency({ publicationReady: true });
 
-    expect(markup).toContain(
-      '<p class="gf-footnote">Source: Test fixture.</p>',
-    );
+    expect(markup).toContain('<p class="gf-footnote">Source: Test fixture.</p>');
   });
 
   test("renders the source scope label verbatim", () => {
@@ -563,28 +512,21 @@ describe("DetailPanel transparency", () => {
       "Curriculum outcomes, reviewed slide sidecars, and current practice inventory. Draft prepared 27 November 2026.";
     const markup = renderTransparency({ scopeLabel: label });
 
-    expect(markup).toContain(
-      `<span class="gf-line-value">${label}</span>`,
-    );
+    expect(markup).toContain(`<span class="gf-line-value">${label}</span>`);
   });
 
   test("stacks only the Scope value below its label", () => {
     const markup = renderTransparency();
-    const stacked = (markup.match(/<div class="gf-line[^"]*">/g) ?? []).filter(
-      (line) => line.includes("is-stacked"),
+    const stacked = (markup.match(/<div class="gf-line[^"]*">/g) ?? []).filter((line) =>
+      line.includes("is-stacked"),
     );
 
     expect(stacked).toEqual(['<div class="gf-line is-stacked">']);
     expect(markup).toContain('<span class="gf-line-label">Scope</span>');
 
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     expect(css).toContain(".gf-transparency .gf-line.is-stacked {");
-    expect(css).toContain(
-      ".gf-transparency .gf-line.is-stacked .gf-line-value {",
-    );
+    expect(css).toContain(".gf-transparency .gf-line.is-stacked .gf-line-value {");
   });
 
   test("renders Not Audited in sentence case and preserves Audited", () => {

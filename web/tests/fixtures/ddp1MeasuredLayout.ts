@@ -91,40 +91,19 @@ export const ddp1MeasuredWidths: Record<string, number> = {
 
 export const ddp1MeasuredLabelLines: Record<string, string[]> = {
   "ddp1-w01-introduction": ["Introduction to", "programming"],
-  "ddp1-w02-variables": [
-    "Variables, data types, and",
-    "number systems",
-  ],
+  "ddp1-w02-variables": ["Variables, data types, and", "number systems"],
   "ddp1-w03-control": ["Control flow"],
   "ddp1-w04-strings": ["Strings"],
-  "ddp1-w05-text-files": [
-    "Text files and exception",
-    "handling",
-  ],
-  "ddp1-w06-functions": [
-    "Functions, parameter",
-    "passing, and type hints",
-  ],
+  "ddp1-w05-text-files": ["Text files and exception", "handling"],
+  "ddp1-w06-functions": ["Functions, parameter", "passing, and type hints"],
   "ddp1-w07-collections": ["Lists, tuples, and mutability"],
-  "ddp1-w10-sets-dictionaries": [
-    "Sets, dictionaries, and",
-    "randomness",
-  ],
+  "ddp1-w10-sets-dictionaries": ["Sets, dictionaries, and", "randomness"],
   "ddp1-w11-recursion": ["Recursion"],
   "ddp1-w12-oop-classes": ["OOP classes and", "namespaces"],
   "ddp1-w13-oop-design": ["OOP design, modules, and", "GUI"],
-  "ddp1-w14-inheritance": [
-    "Inheritance, duck typing,",
-    "and polymorphism",
-  ],
-  "ddp1-w15-advanced": [
-    "Binary files and exception",
-    "handling",
-  ],
-  "ddp1-w15-functional": [
-    "Lambdas, iterators,",
-    "generators, and decorators",
-  ],
+  "ddp1-w14-inheritance": ["Inheritance, duck typing,", "and polymorphism"],
+  "ddp1-w15-advanced": ["Binary files and exception", "handling"],
+  "ddp1-w15-functional": ["Lambdas, iterators,", "generators, and decorators"],
   "ddp1-w16-advanced-topics": ["Advanced topics"],
 };
 

@@ -6,23 +6,18 @@ import { createRuntimeDom } from "./runtimeDom";
 
 describe("AppStatusPage", () => {
   test("keeps the description to a readable mobile measure", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const description =
       css.match(/\n\.gf-status-description \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(description).toContain("max-width: 52ch");
     expect(css).toMatch(
-      /@media \(max-width: 599px\) \{\n  \.gf-status-description \{\n    max-width: 34ch;/,
+      /@media \(max-width: 599px\) \{\n {2}\.gf-status-description \{\n {4}max-width: 34ch;/,
     );
   });
 
   test("renders the not-found page with a home action", () => {
-    const markup = renderToStaticMarkup(
-      <AppStatusPage variant="not-found" />,
-    );
+    const markup = renderToStaticMarkup(<AppStatusPage variant="not-found" />);
 
     expect(markup).toContain('class="gf-status-page is-not-found"');
     expect(markup).not.toContain(">404<");
@@ -46,9 +41,7 @@ describe("AppStatusPage", () => {
       expect(page.className).toContain("is-error");
       expect(page.getAttribute("role")).toBe("alert");
       expect(page.textContent).toContain("Grafit could not be loaded.");
-      expect(page.textContent).toContain(
-        "Something went wrong while loading Grafit.",
-      );
+      expect(page.textContent).toContain("Something went wrong while loading Grafit.");
       expect(page.textContent).not.toContain("course data");
       expect(page.textContent).not.toContain("This is a preview");
 
@@ -64,14 +57,9 @@ describe("AppStatusPage", () => {
   });
 
   test("matches the 404 surface without an error background or icon tile", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
-    const page =
-      css.match(/\n\.gf-status-page \{([\s\S]*?)\n\}/)?.[1] ?? "";
-    const icon =
-      css.match(/\n\.gf-status-page-icon \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const page = css.match(/\n\.gf-status-page \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const icon = css.match(/\n\.gf-status-page-icon \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const errorIcon =
       css.match(
         /\n\.gf-status-page\.is-error \.gf-status-page-icon \{([\s\S]*?)\n\}/,
@@ -86,24 +74,16 @@ describe("AppStatusPage", () => {
   });
 
   test("centers every element on both status pages", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
-    const centered =
-      css.match(/\n\.gf-status-page-inner \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const centered = css.match(/\n\.gf-status-page-inner \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(centered).toContain("align-items: center");
     expect(centered).toContain("text-align: center");
   });
 
   test("does not apply page sizing to the shared status icons", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
-    const pageIcon =
-      css.match(/\n\.gf-status-page-icon \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const pageIcon = css.match(/\n\.gf-status-page-icon \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(pageIcon).toContain("width: 96px");
     expect(css).not.toMatch(/\n\.gf-status-icon \{/);
@@ -111,14 +91,8 @@ describe("AppStatusPage", () => {
 
   test("the dedicated entries select the not-found and error pages", () => {
     const html = readFileSync(new URL("../404.html", import.meta.url), "utf8");
-    const error = readFileSync(
-      new URL("../error.html", import.meta.url),
-      "utf8",
-    );
-    const main = readFileSync(
-      new URL("../src/main.tsx", import.meta.url),
-      "utf8",
-    );
+    const error = readFileSync(new URL("../error.html", import.meta.url), "utf8");
+    const main = readFileSync(new URL("../src/main.tsx", import.meta.url), "utf8");
 
     expect(html).toContain('data-grafit-page="not-found"');
     expect(html).toContain("Page not found");

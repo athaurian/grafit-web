@@ -47,9 +47,7 @@ export function DismissalProvider({ children }: Props) {
   }, []);
 
   return (
-    <DismissalContext.Provider value={value}>
-      {children}
-    </DismissalContext.Provider>
+    <DismissalContext.Provider value={value}>{children}</DismissalContext.Provider>
   );
 }
 

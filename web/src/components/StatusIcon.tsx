@@ -8,13 +8,7 @@ const STATUS_ICON: Record<Status, IconName> = {
   Missing: "cancel",
 };
 
-export function StatusIcon({
-  status,
-  size = 14,
-}: {
-  status: Status;
-  size?: number;
-}) {
+export function StatusIcon({ status, size = 14 }: { status: Status; size?: number }) {
   return (
     <Icon
       name={STATUS_ICON[status]}

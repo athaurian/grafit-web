@@ -15,10 +15,7 @@ const stateEntries = Object.fromEntries(
         name !== "index.html" &&
         !name.startsWith("server-build-missing-"),
     )
-    .map((name) => [
-      `state-${name.replace(/\.html$/, "")}`,
-      `${statesDir}/${name}`,
-    ]),
+    .map((name) => [`state-${name.replace(/\.html$/, "")}`, `${statesDir}/${name}`]),
 );
 
 export default defineConfig({

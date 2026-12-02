@@ -111,11 +111,7 @@ function SourcePill({ kind, label }: { kind: string; label: string }) {
   const style = SOURCE_PILLS[kind] ?? DEFAULT_SOURCE_PILL;
   return (
     <span className={`gf-source-pill is-${style.tone}`}>
-      <Icon
-        name={style.icon}
-        size={12}
-        className="gf-source-pill-icon"
-      />
+      <Icon name={style.icon} size={12} className="gf-source-pill-icon" />
       {label}
     </span>
   );
@@ -158,28 +154,17 @@ function StudyItemRow({
         {item.note && <span className="gf-study-row-note">{item.note}</span>}
       </span>
       {item.url ? (
-        <Icon
-          name="arrow-outward"
-          size={16}
-          className="gf-study-row-arrow"
-        />
+        <Icon name="arrow-outward" size={16} className="gf-study-row-arrow" />
       ) : (
         <span className="gf-sr-only">{STUDY_NO_PUBLIC_LINK}</span>
       )}
-      {item.url && (
-        <span className="gf-sr-only">{STUDY_EXTERNAL_LINK}</span>
-      )}
+      {item.url && <span className="gf-sr-only">{STUDY_EXTERNAL_LINK}</span>}
     </>
   );
 
   if (item.url) {
     return (
-      <a
-        className="gf-study-row"
-        href={item.url}
-        target="_blank"
-        rel="noreferrer"
-      >
+      <a className="gf-study-row" href={item.url} target="_blank" rel="noreferrer">
         {body}
       </a>
     );
@@ -189,9 +174,7 @@ function StudyItemRow({
 
 function MaterialRow({ material }: { material: StudyMaterial }) {
   const meta =
-    material.slide_numbers.length > 0
-      ? deckSlidePointer(material.slide_numbers)
-      : "";
+    material.slide_numbers.length > 0 ? deckSlidePointer(material.slide_numbers) : "";
   return (
     <div className="gf-study-row">
       <span className="gf-study-row-copy">
@@ -219,17 +202,11 @@ function SourceRow({ entry }: { entry: BibliographyEntry }) {
         />
       </span>
       {entry.url ? (
-        <Icon
-          name="arrow-outward"
-          size={16}
-          className="gf-study-row-arrow"
-        />
+        <Icon name="arrow-outward" size={16} className="gf-study-row-arrow" />
       ) : (
         <span className="gf-sr-only">{STUDY_NO_PUBLIC_LINK}</span>
       )}
-      {entry.url && (
-        <span className="gf-sr-only">{STUDY_EXTERNAL_LINK}</span>
-      )}
+      {entry.url && <span className="gf-sr-only">{STUDY_EXTERNAL_LINK}</span>}
     </>
   );
 
@@ -262,9 +239,7 @@ export function StudyView({
   const status = statuses[topic.id] ?? "Missing";
   const prerequisites = view.prerequisites[topic.id] ?? [];
   const bibliography = course.bibliography;
-  const topicTitles = new Map(
-    course.topics.map((item) => [item.id, item.title]),
-  );
+  const topicTitles = new Map(course.topics.map((item) => [item.id, item.title]));
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
@@ -280,9 +255,7 @@ export function StudyView({
     >
       <article className="gf-page gf-reading-page gf-study">
         <header className="gf-study-head gf-reading-head">
-          <h2 className="gf-page-title">
-            {polishedTopicLabel(topic.id, topic.title)}
-          </h2>
+          <h2 className="gf-page-title">{polishedTopicLabel(topic.id, topic.title)}</h2>
           <div className="gf-study-context">
             <div className="gf-study-meta">
               <span className="gf-study-meta-item">
@@ -293,9 +266,7 @@ export function StudyView({
                 <Icon name="calendar-month" size={16} />
                 {weekDetail(topic.week)}
               </span>
-              <span
-                className={`gf-study-meta-item is-${status.toLowerCase()}`}
-              >
+              <span className={`gf-study-meta-item is-${status.toLowerCase()}`}>
                 <StatusIcon status={status} size={16} />
                 {status}
               </span>
@@ -389,9 +360,7 @@ export function StudyView({
             >
               <Icon name="chevron-right" size={16} />
               <span>{STUDY_BIBLIOGRAPHY}</span>
-              <span className="gf-study-bibliography-count">
-                {bibliography.length}
-              </span>
+              <span className="gf-study-bibliography-count">{bibliography.length}</span>
             </button>
             <Collapse
               open={bibliographyOpen}
@@ -402,9 +371,7 @@ export function StudyView({
               {bibliography.length === 0 ? (
                 <p className="gf-study-empty">{STUDY_EMPTY_BIBLIOGRAPHY}</p>
               ) : (
-                bibliography.map((entry) => (
-                  <SourceRow key={entry.id} entry={entry} />
-                ))
+                bibliography.map((entry) => <SourceRow key={entry.id} entry={entry} />)
               )}
             </Collapse>
           </section>

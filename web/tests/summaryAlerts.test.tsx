@@ -43,9 +43,7 @@ function viewWithWarnings(count: number): ViewData {
 
 function renderBanner(count: number): string {
   const view = viewWithWarnings(count);
-  return renderToStaticMarkup(
-    <SummaryAlerts view={view} onInspect={() => {}} />,
-  );
+  return renderToStaticMarkup(<SummaryAlerts view={view} onInspect={() => {}} />);
 }
 
 describe("SummaryAlerts prerequisite warnings", () => {
@@ -80,9 +78,7 @@ describe("SummaryAlerts prerequisite warnings", () => {
 
       expect(toggle.getAttribute("aria-expanded")).toBe("true");
       expect(
-        toggle
-          .querySelector(".gf-warning-chevron")
-          ?.classList.contains("is-open"),
+        toggle.querySelector(".gf-warning-chevron")?.classList.contains("is-open"),
       ).toBe(true);
 
       const body = runtime.query(".gf-warning-body");
@@ -96,9 +92,9 @@ describe("SummaryAlerts prerequisite warnings", () => {
       expect(body.textContent).toContain(
         "Topic topic-1 is marked Covered, but Prerequisite prerequisite-1 is not Covered.",
       );
-      const inspectLabels = Array.from(
-        body.querySelectorAll(".gf-warning-action"),
-      ).map((button) => button.getAttribute("aria-label"));
+      const inspectLabels = Array.from(body.querySelectorAll(".gf-warning-action")).map(
+        (button) => button.getAttribute("aria-label"),
+      );
       expect(inspectLabels).toEqual([
         "Inspect Prerequisite prerequisite-0",
         "Inspect Prerequisite prerequisite-1",
@@ -122,10 +118,8 @@ describe("SummaryAlerts prerequisite warnings", () => {
 
   test("uses polished topic labels in warning copy and inspect names", () => {
     const view = viewWithWarnings(1);
-    view.labels["ddp1-w06-functions"] =
-      "Week 6, Functions, Parameters, and Type Hints";
-    view.labels["ddp1-w05-text-files"] =
-      "Week 5, Text Files and Exception Handling";
+    view.labels["ddp1-w06-functions"] = "Week 6, Functions, Parameters, and Type Hints";
+    view.labels["ddp1-w05-text-files"] = "Week 5, Text Files and Exception Handling";
     view.recommendation.warnings = [
       {
         topic_id: "ddp1-w06-functions",
@@ -139,9 +133,7 @@ describe("SummaryAlerts prerequisite warnings", () => {
     expect(markup).toContain(
       "Functions, parameter passing, and type hints is marked Covered, but Text files and exception handling is not Covered.",
     );
-    expect(markup).toContain(
-      'aria-label="Inspect Text files and exception handling"',
-    );
+    expect(markup).toContain('aria-label="Inspect Text files and exception handling"');
     expect(markup).not.toContain("Functions, Parameters, and Type Hints");
     expect(markup).not.toContain("Text Files and Exception Handling");
   });
@@ -162,9 +154,7 @@ describe("SummaryAlerts actions", () => {
       await act(async () => {
         runtime
           .query(".gf-warning-action")
-          .dispatchEvent(
-            new runtime.window.MouseEvent("click", { bubbles: true }),
-          );
+          .dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
       });
 
       expect(inspected).toEqual(["prerequisite-0"]);
@@ -176,10 +166,7 @@ describe("SummaryAlerts actions", () => {
 
 describe("SummaryAlerts marker", () => {
   test("aligns the bullet with the first line of warning text", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const bullet = css.match(/\.gf-warning-bullet \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const text = css.match(/\.gf-warning-text \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const icon = css.match(/\.gf-warning svg \{([\s\S]*?)\n\}/)?.[1] ?? "";

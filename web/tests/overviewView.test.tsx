@@ -70,9 +70,7 @@ describe("OverviewView portfolio", () => {
     expect(markup).toContain(
       'aria-label="Open Test course, Current course, 50% covered"',
     );
-    expect(markup).toContain(
-      'aria-label="Open Second course, 100% covered"',
-    );
+    expect(markup).toContain('aria-label="Open Second course, 100% covered"');
     expect(markup).not.toContain("gf-course-progress-header");
     expect(markup).not.toContain("gf-course-progress-code");
     expect(markup).not.toContain("gf-course-progress-current");
@@ -102,20 +100,11 @@ describe("OverviewView portfolio", () => {
       const percentClass = 'class="gf-course-progress-percent"';
       const meterClass = 'class="gf-meter"';
 
-      expect(card.indexOf(identityClass)).toBeLessThan(
-        card.indexOf(countsClass),
-      );
-      expect(card.indexOf(countsClass)).toBeLessThan(
-        card.indexOf(percentClass),
-      );
-      expect(card.indexOf(percentClass)).toBeLessThan(
-        card.indexOf(meterClass),
-      );
+      expect(card.indexOf(identityClass)).toBeLessThan(card.indexOf(countsClass));
+      expect(card.indexOf(countsClass)).toBeLessThan(card.indexOf(percentClass));
+      expect(card.indexOf(percentClass)).toBeLessThan(card.indexOf(meterClass));
 
-      const counts = card.slice(
-        card.indexOf(countsClass),
-        card.indexOf(percentClass),
-      );
+      const counts = card.slice(card.indexOf(countsClass), card.indexOf(percentClass));
       const coveredIndex = counts.indexOf(
         'class="gf-course-progress-count is-covered"',
       );
@@ -137,13 +126,8 @@ describe("OverviewView portfolio", () => {
   });
 
   test("keeps the overall summary details left and the percentage right", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
-    const summary = [...css.matchAll(
-      /\.gf-progress-page-summary \{([\s\S]*?)\n\}/g,
-    )]
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const summary = [...css.matchAll(/\.gf-progress-page-summary \{([\s\S]*?)\n\}/g)]
       .map((match) => match[1])
       .find((block) => block.includes("grid-template-areas"));
     expect(summary).toBeDefined();
@@ -153,9 +137,7 @@ describe("OverviewView portfolio", () => {
       ".gf-progress-page-summary .gf-progress-counts {\n  justify-self: start;",
     );
     expect(summary).toContain("--gf-meter-height: 10px");
-    expect(summary).toContain(
-      "--gf-meter-gap: calc(var(--gf-meter-height) * 4 / 3)",
-    );
+    expect(summary).toContain("--gf-meter-gap: calc(var(--gf-meter-height) * 4 / 3)");
     expect(summary).toContain("row-gap: var(--gf-meter-gap)");
     expect(css).toContain(
       ".gf-progress-page-summary .gf-meter {\n  height: var(--gf-meter-height);",
@@ -167,44 +149,29 @@ describe("OverviewView portfolio", () => {
       ".gf-progress-number > span {\n  margin-left: var(--gf-space-2);",
     );
     expect(css).toContain("line-height: 1;");
-    const progressHead = css.match(
-      /\.gf-progress-section-head \{([\s\S]*?)\n\}/,
-    )?.[1];
+    const progressHead = css.match(/\.gf-progress-section-head \{([\s\S]*?)\n\}/)?.[1];
     expect(progressHead).toBeDefined();
     expect(progressHead).toContain("margin-bottom: var(--gf-heading-gap)");
   });
 
   test("uses compact grid spacing and hides card labels at narrow widths", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
-    const card = css.match(
-      /\.gf-course-progress-card \{([\s\S]*?)\n\}/,
-    )?.[1];
-    const narrow = css.match(
-      /@media \(max-width: 359px\) \{([\s\S]*?)\n\}/,
-    )?.[1];
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const card = css.match(/\.gf-course-progress-card \{([\s\S]*?)\n\}/)?.[1];
+    const narrow = css.match(/@media \(max-width: 359px\) \{([\s\S]*?)\n\}/)?.[1];
     expect(card).toBeDefined();
     expect(card).toContain("display: grid");
     expect(card).toContain('"identity action"');
     expect(card).toContain('"counts percent"');
     expect(card).toContain('"meter meter"');
     expect(card).toContain("--gf-meter-height: var(--gf-space-6)");
-    expect(card).toContain(
-      "--gf-meter-gap: calc(var(--gf-meter-height) * 4 / 3)",
-    );
+    expect(card).toContain("--gf-meter-gap: calc(var(--gf-meter-height) * 4 / 3)");
     expect(card).toContain("row-gap: 0");
     expect(css).toContain(".gf-course-progress-card > .gf-meter");
     expect(css).toContain("height: var(--gf-meter-height)");
     expect(css).toContain("margin-top: var(--gf-meter-gap)");
-    expect(css).toContain(
-      ".gf-course-progress-percent {\n  grid-area: percent;",
-    );
+    expect(css).toContain(".gf-course-progress-percent {\n  grid-area: percent;");
     expect(css).toContain("line-height: 24px");
-    expect(css).toContain(
-      ".gf-course-progress-count-label {\n  display: none;",
-    );
+    expect(css).toContain(".gf-course-progress-count-label {\n  display: none;");
     const grid = css.match(/\.gf-course-progress-grid \{([\s\S]*?)\n\}/)?.[1];
     expect(grid).toBeDefined();
     expect(grid).toContain("gap: var(--gf-space-8)");
@@ -214,26 +181,15 @@ describe("OverviewView portfolio", () => {
   });
 
   test("lifts hovered cards above the page instead of matching it", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
-    const hover = css.match(
-      /\.gf-course-progress-card:hover \{([\s\S]*?)\n\}/,
-    )?.[1];
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const hover = css.match(/\.gf-course-progress-card:hover \{([\s\S]*?)\n\}/)?.[1];
     const body = css.match(/body \{([\s\S]*?)\n\}/)?.[1];
 
     expect(hover).toBeDefined();
     expect(body).toContain("background: var(--md-sys-color-surface)");
-    expect(hover).toContain(
-      "background: var(--md-sys-color-surface-container-high)",
-    );
-    expect(hover).not.toContain(
-      "background: var(--md-sys-color-surface-container);",
-    );
-    expect(hover).toContain(
-      "border-color: var(--md-sys-color-outline-variant)",
-    );
+    expect(hover).toContain("background: var(--md-sys-color-surface-container-high)");
+    expect(hover).not.toContain("background: var(--md-sys-color-surface-container);");
+    expect(hover).toContain("border-color: var(--md-sys-color-outline-variant)");
   });
 
   test("shows app-wide data controls", () => {
@@ -250,9 +206,7 @@ describe("OverviewView portfolio", () => {
     expect(markup).not.toContain("gf-progress-manage-chevron");
     expect(markup).not.toContain("gf-progress-manage-scope");
     expect(markup).not.toContain("All courses");
-    expect(markup).toContain(
-      "Export, import, and reset apply to every course.",
-    );
+    expect(markup).toContain("Export, import, and reset apply to every course.");
     expect(markup).toContain("Download JSON");
     expect(markup).toContain("Load JSON");
     expect(markup).toContain("Reset all progress");
@@ -261,16 +215,9 @@ describe("OverviewView portfolio", () => {
   });
 
   test("keeps the Manage data heading on the section rhythm", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
-    const summary = css.match(
-      /\.gf-progress-manage-summary \{([\s\S]*?)\n\}/,
-    )?.[1];
-    const scope = css.match(
-      /\.gf-progress-data-scope \{([\s\S]*?)\n\}/,
-    )?.[1];
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const summary = css.match(/\.gf-progress-manage-summary \{([\s\S]*?)\n\}/)?.[1];
+    const scope = css.match(/\.gf-progress-data-scope \{([\s\S]*?)\n\}/)?.[1];
 
     expect(summary).toContain("padding: var(--gf-space-16) 0 0");
     expect(scope).toContain("margin: var(--gf-heading-gap) 0 0");
@@ -282,21 +229,14 @@ describe("OverviewView portfolio", () => {
 
     try {
       await runtime.render(
-        <OverviewView
-          {...baseProps}
-          onOpenCourse={(id) => opened.push(id)}
-        />,
+        <OverviewView {...baseProps} onOpenCourse={(id) => opened.push(id)} />,
       );
       const card = Array.from(
-        runtime.container.querySelectorAll<HTMLElement>(
-          ".gf-course-progress-card",
-        ),
+        runtime.container.querySelectorAll<HTMLElement>(".gf-course-progress-card"),
       ).find((item) => item.textContent?.includes("Second course"));
       if (!card) throw new Error("Missing Second course card");
       expect(card.tagName.toLowerCase()).toBe("button");
-      expect(card.getAttribute("aria-label")).toBe(
-        "Open Second course, 100% covered",
-      );
+      expect(card.getAttribute("aria-label")).toBe("Open Second course, 100% covered");
       expect(card.getAttribute("aria-current")).toBeNull();
       const icon = card.querySelector(".gf-course-progress-open");
       expect(icon?.parentElement).toBe(card);
@@ -418,9 +358,9 @@ describe("OverviewView confirmations", () => {
       });
       expect(reset).toBe(1);
       expect(closed).toBe(2);
-      expect(
-        runtime.query<HTMLElement>('.gf-msg[role="status"]').textContent,
-      ).toBe("All progress reset. Every topic is now Missing.");
+      expect(runtime.query<HTMLElement>('.gf-msg[role="status"]').textContent).toBe(
+        "All progress reset. Every topic is now Missing.",
+      );
 
       await act(async () => {
         dialog.dispatchEvent(new runtime.window.Event("closed"));

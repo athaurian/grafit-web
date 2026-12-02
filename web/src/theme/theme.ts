@@ -10,10 +10,7 @@ export function themeFromSystem(lightPreferred: boolean): Theme {
   return lightPreferred ? "light" : "dark";
 }
 
-export function resolveTheme(
-  stored: string | null,
-  lightPreferred: boolean,
-): Theme {
+export function resolveTheme(stored: string | null, lightPreferred: boolean): Theme {
   return parseTheme(stored) ?? themeFromSystem(lightPreferred);
 }
 

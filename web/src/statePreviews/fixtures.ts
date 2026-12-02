@@ -242,10 +242,7 @@ export function warningView(count: number): ViewData {
 
 export const validationErrorView: ViewData = {
   ...previewView,
-  errors: [
-    "cycle in prerequisite graph",
-    "status for unknown topic: topic-omega",
-  ],
+  errors: ["cycle in prerequisite graph", "status for unknown topic: topic-omega"],
 };
 
 export const mixedView: ViewData = {
@@ -305,9 +302,6 @@ export const zeroProgressStatuses: Record<string, Status> = {
   "topic-delta": "Missing",
 };
 
-export const previewStatusesByCourse: Record<
-  string,
-  Record<string, Status>
-> = {
+export const previewStatusesByCourse: Record<string, Record<string, Status>> = {
   "preview-course": previewStatuses,
 };

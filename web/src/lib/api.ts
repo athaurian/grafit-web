@@ -35,11 +35,7 @@ export const api = {
   course: (courseId: string) =>
     request<Course>(`/api/courses/${encodeURIComponent(courseId)}`),
 
-  view: (
-    courseId: string,
-    statuses: Record<string, Status>,
-    selectedTopic: string,
-  ) =>
+  view: (courseId: string, statuses: Record<string, Status>, selectedTopic: string) =>
     request<ViewData>(`/api/courses/${encodeURIComponent(courseId)}/view`, {
       method: "POST",
       body: JSON.stringify({
@@ -55,8 +51,8 @@ export const api = {
     }),
 
   importProgress: (document: string) =>
-    request<{ courses: Record<string, CourseStatuses> }>(
-      "/api/progress/import",
-      { method: "POST", body: JSON.stringify({ document }) },
-    ),
+    request<{ courses: Record<string, CourseStatuses> }>("/api/progress/import", {
+      method: "POST",
+      body: JSON.stringify({ document }),
+    }),
 };

@@ -26,8 +26,7 @@ export const APP_MATRIX = "Matrix";
 export const APP_GRAPH = "Graph";
 export const APP_STUDY = "Study";
 export const APP_OVERVIEW = "Overview";
-export const APP_CHAIN_TITLE =
-  "Show the selected topic with its earlier topics";
+export const APP_CHAIN_TITLE = "Show the selected topic with its earlier topics";
 
 // Ribbon
 export const RIBBON_NAV_ARIA = "Main navigation";
@@ -49,8 +48,7 @@ export const MATRIX_BREAK = "Midterm break";
 export const MATRIX_WEEK = "Week";
 export const MATRIX_TOPIC = "Topic";
 export const MATRIX_TITLE = "Weekly matrix";
-export const MATRIX_SUBTITLE =
-  "Select a topic, then use Details to update its status.";
+export const MATRIX_SUBTITLE = "Select a topic, then use Details to update its status.";
 
 export function weekRange(from: number, to: number): string {
   return from === to ? String(from) : `${from}-${to}`;
@@ -70,8 +68,7 @@ export const DAG_ZOOM_ARIA = "Graph zoom";
 export const DAG_ZOOM_IN = "Zoom in";
 export const DAG_ZOOM_OUT = "Zoom out";
 export const DAG_ZOOM_FIT = "Fit graph";
-export const DAG_METRICS_ERROR =
-  "The graph cannot measure text in this browser.";
+export const DAG_METRICS_ERROR = "The graph cannot measure text in this browser.";
 
 export function zoomPercent(percent: number): string {
   return `${percent}%`;
@@ -134,8 +131,7 @@ export const PROGRESS_EXPORT = "Download JSON";
 export const PROGRESS_LOAD = "Load JSON";
 export const PROGRESS_RESET = "Reset all progress";
 export const PROGRESS_EXPORTED = "All progress downloaded as JSON.";
-export const PROGRESS_RESET_DONE =
-  "All progress reset. Every topic is now Missing.";
+export const PROGRESS_RESET_DONE = "All progress reset. Every topic is now Missing.";
 export const PROGRESS_STORAGE = "Progress is stored only in this browser.";
 export const PROGRESS_CONFIRM_LOAD_TITLE = "Load progress JSON?";
 export const PROGRESS_CONFIRM_RESET_TITLE = "Reset all progress?";
@@ -166,10 +162,7 @@ export function progressConfirmResetBody(): string {
   return "This sets every topic in every course to Missing.";
 }
 
-export function progressImportSummary(
-  changed: number,
-  courses: number,
-): string {
+export function progressImportSummary(changed: number, courses: number): string {
   if (changed === 0) {
     return `Progress loaded. No status changes across ${courseCountLabel(courses)}.`;
   }
@@ -189,14 +182,11 @@ export const STUDY_NO_PUBLIC_LINK = "No public link";
 export const STUDY_EXTERNAL_LINK = "Opens in a new tab";
 export const STUDY_PREREQUISITES = "Prerequisites";
 export const STUDY_NO_PREREQUISITES = "Foundational topic";
-export const STUDY_EMPTY_READINGS =
-  "No published readings for this topic yet.";
-export const STUDY_EMPTY_EXERCISES =
-  "No published exercises for this topic yet.";
+export const STUDY_EMPTY_READINGS = "No published readings for this topic yet.";
+export const STUDY_EMPTY_EXERCISES = "No published exercises for this topic yet.";
 export const STUDY_EMPTY_RECOMMENDED =
   "No published recommendations for this topic yet.";
-export const STUDY_EMPTY_MATERIALS =
-  "No published materials for this topic yet.";
+export const STUDY_EMPTY_MATERIALS = "No published materials for this topic yet.";
 export const STUDY_EMPTY_BIBLIOGRAPHY =
   "No sources have been published for this course yet.";
 
@@ -275,8 +265,7 @@ export const ABOUT_TITLE = "About Grafit";
 export const ABOUT_BACK = "Back to app";
 export const ABOUT_APPEARANCE_TITLE = "Appearance";
 export const ABOUT_THEME_LABEL = "Light mode";
-export const ABOUT_THEME_DESCRIPTION =
-  "Switch between the dark and light themes.";
+export const ABOUT_THEME_DESCRIPTION = "Switch between the dark and light themes.";
 export const ABOUT_INTRO =
   "Grafit is a curated study navigator for first-year Fasilkom UI courses.";
 export const ABOUT_MEANING: ReadonlyArray<{
@@ -296,7 +285,7 @@ export const ABOUT_MEANING: ReadonlyArray<{
     ],
   },
   {
-    term: "\"graph it\"",
+    term: '"graph it"',
     description: [{ text: "How the name reads in English." }],
   },
 ];
@@ -323,8 +312,7 @@ export const ABOUT_CONTRIBUTORS_TITLE = "Contributors";
 export const ABOUT_CONTRIBUTOR_NAME = "Hanif Ilham Athaurrahman";
 export const ABOUT_CONTRIBUTOR_ROLE = "Project author";
 export const ABOUT_GITHUB = "GitHub";
-export const ABOUT_CONTRIBUTOR_LINK =
-  "Hanif Ilham Athaurrahman on GitHub";
+export const ABOUT_CONTRIBUTOR_LINK = "Hanif Ilham Athaurrahman on GitHub";
 export const ABOUT_ATTRIBUTIONS_TITLE = "Attributions";
 export const ABOUT_ATTRIBUTIONS_INTRO =
   "Grafit takes cues from these projects. Credit goes to their authors.";
@@ -332,8 +320,7 @@ export const ABOUT_REFERENCE_CS_UI = "CourseViz";
 export const ABOUT_REFERENCE_CS_UI_DESCRIPTION =
   "Interactive curriculum map with course prerequisites";
 export const ABOUT_REFERENCE_ALGEBRICA = "Algebrica";
-export const ABOUT_REFERENCE_ALGEBRICA_DESCRIPTION =
-  "Open mathematical knowledge base";
+export const ABOUT_REFERENCE_ALGEBRICA_DESCRIPTION = "Open mathematical knowledge base";
 export const ABOUT_REFERENCE_OBSIDIAN = "Obsidian";
 export const ABOUT_REFERENCE_OBSIDIAN_DESCRIPTION =
   "Connected notes and local-first knowledge graphs";
@@ -357,10 +344,8 @@ export const HELP_MATRIX = "Matrix";
 export const HELP_MATRIX_INTERACTIONS =
   "Browse topics by week and track status at a glance";
 export const HELP_CLICK_TOPIC = "Click topic";
-export const HELP_OPEN_SEARCH =
-  "Open quick search across topics in all courses";
-export const HELP_SWITCH_VIEW =
-  "Switch between matrix, graph, and study views";
+export const HELP_OPEN_SEARCH = "Open quick search across topics in all courses";
+export const HELP_SWITCH_VIEW = "Switch between matrix, graph, and study views";
 export const HELP_SEARCH_ALT_KEY = "Ctrl O";
 export const HELP_SWITCH_VIEW_KEY = "Ctrl G";
 export const HELP_MOVE_UP_KEY = "↑";
@@ -370,8 +355,7 @@ export const HELP_FOCUS_KEY = "Focus";
 export const HELP_MOVE_RESULTS = "Move through search results";
 export const HELP_OPEN_TOPIC = "Open the selected topic";
 export const HELP_SHOW_REFERENCES = "Inspect the selected topic in Details";
-export const HELP_OPEN_IN_STUDY =
-  "Open the selected topic in Study from Details";
+export const HELP_OPEN_IN_STUDY = "Open the selected topic in Study from Details";
 export const HELP_STUDY = "Study";
 export const HELP_STUDY_INTERACTIONS =
   "Open readings, exercises, recommended resources, and materials for the selected topic";

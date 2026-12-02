@@ -11,12 +11,7 @@ export type BibliographyKind =
   | "website"
   | "tool";
 
-export type ExerciseKind =
-  | "textbook"
-  | "practice_set"
-  | "past_exam"
-  | "quiz"
-  | "lab";
+export type ExerciseKind = "textbook" | "practice_set" | "past_exam" | "quiz" | "lab";
 
 export const STATUSES: Status[] = ["Covered", "Partial", "Missing"];
 
@@ -102,8 +97,10 @@ export interface CourseMeta {
   audit_status: string;
 }
 
-export interface Course
-  extends Omit<CourseMeta, "topic_count" | "topic_ids" | "topic_labels"> {
+export interface Course extends Omit<
+  CourseMeta,
+  "topic_count" | "topic_ids" | "topic_labels"
+> {
   reviewed_on: string;
   source_scope_label: string;
   topics: Topic[];

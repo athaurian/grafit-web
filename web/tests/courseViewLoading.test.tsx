@@ -8,9 +8,7 @@ describe("CourseViewLoading", () => {
 
     expect(markup).toContain('class="gf-scroll"');
     expect(markup).toContain('aria-busy="true"');
-    expect(markup).toContain(
-      'class="gf-page gf-reading-page gf-study-loading"',
-    );
+    expect(markup).toContain('class="gf-page gf-reading-page gf-study-loading"');
     expect(markup).not.toContain('class="gf-view-loading"');
   });
 

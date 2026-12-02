@@ -79,10 +79,7 @@ export function Ribbon({
       }
       const width = Math.ceil(rail.getBoundingClientRect().width);
       if (width > 0) {
-        document.documentElement.style.setProperty(
-          "--gf-rail-width",
-          `${width}px`,
-        );
+        document.documentElement.style.setProperty("--gf-rail-width", `${width}px`);
       } else {
         document.documentElement.style.removeProperty("--gf-rail-width");
       }
@@ -105,10 +102,7 @@ export function Ribbon({
     <nav ref={railRef} className="gf-rail" aria-label={RIBBON_NAV_ARIA}>
       <RailItem
         icon={
-          <Icon
-            name={sidebarOpen ? "left-panel-close" : "left-panel-open"}
-            size={24}
-          />
+          <Icon name={sidebarOpen ? "left-panel-close" : "left-panel-open"} size={24} />
         }
         label={SIDEBAR_TITLE}
         controls="course-sidebar"

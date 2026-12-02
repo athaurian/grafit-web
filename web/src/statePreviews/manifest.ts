@@ -15,8 +15,7 @@ export const REACT_PREVIEWS = [
     id: "boot-loading",
     group: "Full page",
     title: "Boot loading",
-    description:
-      "The full viewport loading state before the course list arrives.",
+    description: "The full viewport loading state before the course list arrives.",
   },
   {
     id: "boot-error",
@@ -49,22 +48,19 @@ export const REACT_PREVIEWS = [
     id: "view-loading-matrix",
     group: "Loading",
     title: "Matrix view loading",
-    description:
-      "The Matrix skeleton with two shimmer bars and Loading Grafit text.",
+    description: "The Matrix skeleton with two shimmer bars and Loading Grafit text.",
   },
   {
     id: "view-loading-graph",
     group: "Loading",
     title: "Graph view loading",
-    description:
-      "The graph viewport skeleton before a view response is available.",
+    description: "The graph viewport skeleton before a view response is available.",
   },
   {
     id: "view-loading-study",
     group: "Loading",
     title: "Study view loading",
-    description:
-      "The reading-page skeleton with title, meta, and body shimmer bars.",
+    description: "The reading-page skeleton with title, meta, and body shimmer bars.",
   },
   {
     id: "detail-loading",
@@ -77,8 +73,7 @@ export const REACT_PREVIEWS = [
     id: "status-pending",
     group: "Loading",
     title: "Status bar pending",
-    description:
-      "The Updating view status used while a view refresh is in flight.",
+    description: "The Updating view status used while a view refresh is in flight.",
   },
   {
     id: "graph-measuring",
@@ -114,8 +109,7 @@ export const REACT_PREVIEWS = [
     compact: true,
     group: "Error",
     title: "Stale content error banner",
-    description:
-      "The compact floating content error banner over stale Matrix content.",
+    description: "The compact floating content error banner over stale Matrix content.",
   },
   {
     id: "storage-error",
@@ -129,15 +123,13 @@ export const REACT_PREVIEWS = [
     compact: true,
     group: "Error",
     title: "Storage error banner",
-    description:
-      "The compact floating storage warning when progress cannot be saved.",
+    description: "The compact floating storage warning when progress cannot be saved.",
   },
   {
     id: "graph-measurement-error",
     group: "Error",
     title: "Graph measurement error",
-    description:
-      "The graph viewport error when text measurement is unavailable.",
+    description: "The graph viewport error when text measurement is unavailable.",
   },
   {
     id: "overview-data-error",
@@ -150,8 +142,7 @@ export const REACT_PREVIEWS = [
     id: "view-validation-error",
     group: "Error",
     title: "View validation errors",
-    description:
-      "Backend validation errors rendered above the Matrix table.",
+    description: "Backend validation errors rendered above the Matrix table.",
   },
   {
     id: "warning-mixed",
@@ -164,15 +155,13 @@ export const REACT_PREVIEWS = [
     id: "warning-single",
     group: "Warning",
     title: "Single prerequisite warning",
-    description:
-      "One standalone warning row with coverage copy and an Inspect action.",
+    description: "One standalone warning row with coverage copy and an Inspect action.",
   },
   {
     id: "warning-multiple-collapsed",
     group: "Warning",
     title: "Multiple warnings collapsed",
-    description:
-      "The collapsed prerequisite warning group with a Review summary.",
+    description: "The collapsed prerequisite warning group with a Review summary.",
   },
   {
     id: "warning-multiple-expanded",
@@ -197,15 +186,13 @@ export const REACT_PREVIEWS = [
     id: "overview-no-courses",
     group: "Empty",
     title: "Overview no courses",
-    description:
-      "The Overview Courses section without course progress entries.",
+    description: "The Overview Courses section without course progress entries.",
   },
   {
     id: "overview-zero-progress",
     group: "Empty",
     title: "Overview zero progress",
-    description:
-      "The Overview summary and course cards when every topic is Missing.",
+    description: "The Overview summary and course cards when every topic is Missing.",
   },
   {
     id: "detail-no-prerequisites",
@@ -225,15 +212,13 @@ export const REACT_PREVIEWS = [
     id: "detail-no-unlocks-expanded",
     group: "Empty",
     title: "Details no unlocks expanded",
-    description:
-      "The Details Unlocks section expanded to show No unlocked topics.",
+    description: "The Details Unlocks section expanded to show No unlocked topics.",
   },
   {
     id: "study-no-prerequisites",
     group: "Empty",
     title: "Study foundational topic",
-    description:
-      "The Study prerequisites line with its Foundational topic fallback.",
+    description: "The Study prerequisites line with its Foundational topic fallback.",
   },
   {
     id: "study-empty-readings",
@@ -251,8 +236,7 @@ export const REACT_PREVIEWS = [
     id: "study-empty-recommended",
     group: "Empty",
     title: "Study empty recommended resources",
-    description:
-      "The Study Recommended resources section with zero published items.",
+    description: "The Study Recommended resources section with zero published items.",
   },
   {
     id: "study-empty-materials",
@@ -271,15 +255,13 @@ export const REACT_PREVIEWS = [
     id: "study-empty-bibliography-expanded",
     group: "Empty",
     title: "Study empty bibliography expanded",
-    description:
-      "The expanded course bibliography with its no published sources copy.",
+    description: "The expanded course bibliography with its no published sources copy.",
   },
   {
     id: "matrix-break-row",
     group: "Empty",
     title: "Matrix midterm break row",
-    description:
-      "The full-width non-teaching week row between topic weeks.",
+    description: "The full-width non-teaching week row between topic weeks.",
   },
 ] as const satisfies readonly PreviewMeta[];
 
@@ -297,10 +279,9 @@ export const STATIC_PREVIEWS = [
     id: "server-build-missing-not-found",
     group: "Full page",
     title: "Server diagnostic: missing 404 build",
-    description:
-      "The plain FastAPI 404 response when web/dist/404.html is missing.",
+    description: "The plain FastAPI 404 response when web/dist/404.html is missing.",
     bodyHtml:
-      '<h1>Page not found</h1>\n<p>The address may be mistyped, or the page may have moved.</p>',
+      "<h1>Page not found</h1>\n<p>The address may be mistyped, or the page may have moved.</p>",
   },
   {
     id: "server-build-missing-error",

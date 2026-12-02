@@ -100,11 +100,7 @@ export function SummaryAlerts({ view, onInspect }: Props) {
               />
             </span>
           </button>
-          <Collapse
-            open={warningsOpen}
-            id={warningsId}
-            className="gf-warning-body"
-          >
+          <Collapse open={warningsOpen} id={warningsId} className="gf-warning-body">
             <ul className="gf-warning-list">{warningRows}</ul>
           </Collapse>
         </div>

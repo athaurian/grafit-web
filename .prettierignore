@@ -1,0 +1,19 @@
+# Dependencies and build output
+web/node_modules/
+web/dist/
+web/states-dist/
+web/bun.lock
+.venv/
+.cache/
+.pytest_cache/
+.ruff_cache/
+research/
+notes/
+
+# Generated files
+web/src/icons.ts
+web/states/
+
+# Curated data
+data/
+

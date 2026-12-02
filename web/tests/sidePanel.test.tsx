@@ -12,13 +12,7 @@ describe("SidePanel", () => {
 
     try {
       await runtime.render(
-        <SidePanel
-          side="start"
-          mode="docked"
-          open
-          label="Courses"
-          onClose={() => {}}
-        >
+        <SidePanel side="start" mode="docked" open label="Courses" onClose={() => {}}>
           <Body label="Docked" />
         </SidePanel>,
       );
@@ -62,20 +56,12 @@ describe("SidePanel", () => {
           <Body label="Overlay" />
         </SidePanel>,
       );
-      const drawer = runtime.query<HTMLDialogElement>(
-        "dialog.gf-drawer.is-end",
-      );
+      const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer.is-end");
       expect(drawer.open || drawer.hasAttribute("open")).toBe(false);
       expect(drawer.textContent).toBe("Overlay");
 
       await runtime.render(
-        <SidePanel
-          side="end"
-          mode="overlay"
-          open
-          label="Details"
-          onClose={() => {}}
-        >
+        <SidePanel side="end" mode="overlay" open label="Details" onClose={() => {}}>
           <Body label="Overlay" />
         </SidePanel>,
       );

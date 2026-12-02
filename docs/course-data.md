@@ -8,41 +8,41 @@ This guide covers the course data structure and curation workflow.
 
 ## Current datasets
 
-| Course | File | Data state |
-| :----- | :--- | :--------- |
-| DDP 1 | `ddp1.json` | Curated with published Study content |
-| Discrete Mathematics 1 | `dm1.json` | Sanitized curated dataset with published Study content |
-| Calculus 1 | `calc1.json` | Unverified archive with published public Study content |
-| Introduction to Digital Systems | `psd.json` | Unverified archive with published public Study content |
+| Course                          | File         | Data state                                             |
+| :------------------------------ | :----------- | :----------------------------------------------------- |
+| DDP 1                           | `ddp1.json`  | Curated with published Study content                   |
+| Discrete Mathematics 1          | `dm1.json`   | Sanitized curated dataset with published Study content |
+| Calculus 1                      | `calc1.json` | Unverified archive with published public Study content |
+| Introduction to Digital Systems | `psd.json`   | Unverified archive with published public Study content |
 
 All archive references remain unaudited. Every course publishes Study content through per-item readiness flags.
 
 ## Schema shape
 
-| Part | Key fields |
-| :--- | :--------- |
-| Top level | `schema_version`, `course`, `nodes`, `edges` |
-| Course | `id`, `code`, `name`, `term`, `reviewed_on`, `source_scope_label`, `audit_status`, optional publication metadata, and `bibliography` |
-| Node | `id`, `week`, `sub_cpmk`, `title`, `prerequisites`, `reference`, and optional `study` |
-| Reference | `availability`, `audit_status`, `slide_file_titles`, `slide_numbers_by_key`, `lab_topic`, `location_label`, `question_codes`, `provenance`, `publication_ready`, and optional material pointers |
-| Bibliography entry | `id`, `kind`, `title`, optional authors, edition, year, publisher, url, and `publication_ready` |
-| Study item | `id`, `title`, optional bibliography_id, source, locator, url, note, and `publication_ready` |
-| Study exercise | Study item fields plus required `kind` |
-| Study material | `key` and `publication_ready` |
-| Edge | `from`, `to`, `basis`, `audit_status` |
+| Part               | Key fields                                                                                                                                                                                      |
+| :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Top level          | `schema_version`, `course`, `nodes`, `edges`                                                                                                                                                    |
+| Course             | `id`, `code`, `name`, `term`, `reviewed_on`, `source_scope_label`, `audit_status`, optional publication metadata, and `bibliography`                                                            |
+| Node               | `id`, `week`, `sub_cpmk`, `title`, `prerequisites`, `reference`, and optional `study`                                                                                                           |
+| Reference          | `availability`, `audit_status`, `slide_file_titles`, `slide_numbers_by_key`, `lab_topic`, `location_label`, `question_codes`, `provenance`, `publication_ready`, and optional material pointers |
+| Bibliography entry | `id`, `kind`, `title`, optional authors, edition, year, publisher, url, and `publication_ready`                                                                                                 |
+| Study item         | `id`, `title`, optional bibliography_id, source, locator, url, note, and `publication_ready`                                                                                                    |
+| Study exercise     | Study item fields plus required `kind`                                                                                                                                                          |
+| Study material     | `key` and `publication_ready`                                                                                                                                                                   |
+| Edge               | `from`, `to`, `basis`, `audit_status`                                                                                                                                                           |
 
 `course.source_scope_label` describes the source inventory. Workflow state remains in `course.publication_status`.
 
 ### Shared enums
 
-| Enum | Values |
-| :--- | :----- |
-| `availability` | `present`, `none` |
-| `audit_status` | `Not Audited`, `Audited` |
-| Material kinds | `slide`, `lab`, `material`, `practice` |
-| Bibliography kinds | `book`, `open_textbook`, `course_notes`, `documentation`, `video`, `website`, `tool` |
-| Exercise kinds | `textbook`, `practice_set`, `past_exam`, `quiz`, `lab` |
-| `basis`, `publication_status`, `data_tier` | Defined in the schema file |
+| Enum                                       | Values                                                                               |
+| :----------------------------------------- | :----------------------------------------------------------------------------------- |
+| `availability`                             | `present`, `none`                                                                    |
+| `audit_status`                             | `Not Audited`, `Audited`                                                             |
+| Material kinds                             | `slide`, `lab`, `material`, `practice`                                               |
+| Bibliography kinds                         | `book`, `open_textbook`, `course_notes`, `documentation`, `video`, `website`, `tool` |
+| Exercise kinds                             | `textbook`, `practice_set`, `past_exam`, `quiz`, `lab`                               |
+| `basis`, `publication_status`, `data_tier` | Defined in the schema file                                                           |
 
 ### Study content
 
@@ -58,10 +58,10 @@ All archive references remain unaudited. Every course publishes Study content th
 
 ### Publication coverage
 
-| Rule | Value |
-| :--- | :---- |
-| Minimum per topic | 2 published readings, 2 published exercises, and 1 published recommendation |
-| Source policy | Public HTTPS links with verified locators and no copied source text |
+| Rule              | Value                                                                             |
+| :---------------- | :-------------------------------------------------------------------------------- |
+| Minimum per topic | 2 published readings, 2 published exercises, and 1 published recommendation       |
+| Source policy     | Public HTTPS links with verified locators and no copied source text               |
 | Archive materials | DDP 1 slide and lab titles are published. Other archive pointers stay unpublished |
 
 ## Discovery and loading
@@ -75,25 +75,25 @@ All archive references remain unaudited. Every course publishes Study content th
 
 ## Offline curation pipeline
 
-| Builder | Input | Output |
-| :------ | :---- | :----- |
-| `scripts/build_ddp1_dataset.py` | Local research metadata and authored Study content | `data/courses/ddp1.json` |
-| `scripts/build_dm1_dataset.py` | Reviewed sanitized metadata | `data/courses/dm1.json` |
-| `scripts/build_calc1_dataset.py` | Local inventories and sidecars | `data/courses/calc1.json` |
-| `scripts/build_psd_dataset.py` | Local inventories and sidecars | `data/courses/psd.json` |
+| Builder                          | Input                                              | Output                    |
+| :------------------------------- | :------------------------------------------------- | :------------------------ |
+| `scripts/build_ddp1_dataset.py`  | Local research metadata and authored Study content | `data/courses/ddp1.json`  |
+| `scripts/build_dm1_dataset.py`   | Reviewed sanitized metadata                        | `data/courses/dm1.json`   |
+| `scripts/build_calc1_dataset.py` | Local inventories and sidecars                     | `data/courses/calc1.json` |
+| `scripts/build_psd_dataset.py`   | Local inventories and sidecars                     | `data/courses/psd.json`   |
 
 The builders write course JSON directly and run offline. Run a builder from the repository root with `uv run python scripts/<builder>.py` after its local inputs are in place.
 
 ### Curated source inputs
 
-| Source input | Curated use |
-| :----------- | :---------- |
-| Course lecture plan | Weekly topic boundaries and English topic titles |
-| Curriculum plan | Supportable Sub-CPMK labels |
-| Local material inventory | Material coverage and stable identities |
-| Slide text sidecars | Topic assignment and sanitized English material titles |
-| Deck metadata | DDP 1 slide indices and review date |
-| Public study source | Verified citation, locator, and reuse terms |
+| Source input             | Curated use                                            |
+| :----------------------- | :----------------------------------------------------- |
+| Course lecture plan      | Weekly topic boundaries and English topic titles       |
+| Curriculum plan          | Supportable Sub-CPMK labels                            |
+| Local material inventory | Material coverage and stable identities                |
+| Slide text sidecars      | Topic assignment and sanitized English material titles |
+| Deck metadata            | DDP 1 slide indices and review date                    |
+| Public study source      | Verified citation, locator, and reuse terms            |
 
 The builders read local inputs at build time. The Discrete Mathematics 1 builder stores reviewed mappings directly so protected source details stay outside tracked artifacts. Public Study sources are authored in each builder.
 

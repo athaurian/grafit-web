@@ -115,9 +115,7 @@ const CANVAS_PADDING = 28;
 const NODE_PADDING = 4;
 
 function positiveNumber(value: number | undefined, fallback: number): number {
-  return value !== undefined && Number.isFinite(value) && value > 0
-    ? value
-    : fallback;
+  return value !== undefined && Number.isFinite(value) && value > 0 ? value : fallback;
 }
 
 function labelRules(options?: NetworkLayoutOptions): LabelRules {
@@ -159,10 +157,7 @@ export function estimateTextWidth(value: string): number {
   return width;
 }
 
-function measuredWidth(
-  value: string,
-  measureText: (value: string) => number,
-): number {
+function measuredWidth(value: string, measureText: (value: string) => number): number {
   const width = measureText(value);
   return Number.isFinite(width) && width >= 0 ? width : estimateTextWidth(value);
 }
@@ -243,15 +238,9 @@ export function nodeDisplayBounds(node: NetworkNode): NetworkBounds {
   const label = networkNodeLabelRect(node);
   return {
     left: Math.min(node.x - node.radius, label?.left ?? Number.POSITIVE_INFINITY),
-    right: Math.max(
-      node.x + node.radius,
-      label?.right ?? Number.NEGATIVE_INFINITY,
-    ),
+    right: Math.max(node.x + node.radius, label?.right ?? Number.NEGATIVE_INFINITY),
     top: Math.min(node.y - node.radius, label?.top ?? Number.POSITIVE_INFINITY),
-    bottom: Math.max(
-      node.y + node.radius,
-      label?.bottom ?? Number.NEGATIVE_INFINITY,
-    ),
+    bottom: Math.max(node.y + node.radius, label?.bottom ?? Number.NEGATIVE_INFINITY),
   };
 }
 
@@ -273,11 +262,7 @@ function validEdges(
   const ids = new Set(topics.map((topic) => topic.id));
   const valid: PreparedEdge[] = [];
   edges.forEach((edge, index) => {
-    if (
-      edge.source !== edge.target &&
-      ids.has(edge.source) &&
-      ids.has(edge.target)
-    ) {
+    if (edge.source !== edge.target && ids.has(edge.source) && ids.has(edge.target)) {
       valid.push({ source: edge.source, target: edge.target, index });
     }
   });
@@ -319,12 +304,10 @@ function prepareTopics(
       measureText,
     );
     const incomingIds = [...(incoming.get(topic.id) ?? [])].sort(
-      (first, second) =>
-        (orderById.get(first) ?? 0) - (orderById.get(second) ?? 0),
+      (first, second) => (orderById.get(first) ?? 0) - (orderById.get(second) ?? 0),
     );
     const outgoingIds = [...(outgoing.get(topic.id) ?? [])].sort(
-      (first, second) =>
-        (orderById.get(first) ?? 0) - (orderById.get(second) ?? 0),
+      (first, second) => (orderById.get(first) ?? 0) - (orderById.get(second) ?? 0),
     );
     const outgoingCount = outDegree.get(topic.id) ?? 0;
     const role = roleFor(incomingIds.length, outgoingCount);
@@ -345,16 +328,13 @@ function prepareTopics(
 
 function breadthFirstLayers(prepared: PreparedTopic[]): PreparedTopic[][] {
   const byId = new Map(prepared.map((entry) => [entry.topic.id, entry]));
-  const orderById = new Map(
-    prepared.map((entry) => [entry.topic.id, entry.index]),
-  );
+  const orderById = new Map(prepared.map((entry) => [entry.topic.id, entry.index]));
   const depthById = new Map<string, number>();
   const queue: string[] = [];
   let head = 0;
   const sortedTargets = (ids: string[]): string[] =>
     [...ids].sort(
-      (first, second) =>
-        (orderById.get(first) ?? 0) - (orderById.get(second) ?? 0),
+      (first, second) => (orderById.get(first) ?? 0) - (orderById.get(second) ?? 0),
     );
   const enqueueRoot = (entry: PreparedTopic) => {
     if (depthById.has(entry.topic.id)) return;
@@ -448,7 +428,7 @@ function orderLayers(
   initialLayers: PreparedTopic[][],
   edges: PreparedEdge[],
 ): PreparedTopic[][] {
-  let current = initialLayers.map((layer) => [...layer]);
+  const current = initialLayers.map((layer) => [...layer]);
   let best = current.map((layer) => [...layer]);
   let bestCrossings = countAdjacentCrossings(current, edges);
 
@@ -470,9 +450,7 @@ function orderLayers(
     for (let depth = 1; depth < current.length; depth += 1) {
       const orderById = new Map<string, number>();
       current.forEach((layer) => {
-        layer.forEach((entry, index) =>
-          orderById.set(entry.topic.id, index),
-        );
+        layer.forEach((entry, index) => orderById.set(entry.topic.id, index));
       });
       current[depth] = sortLayer(current[depth], (entry) =>
         averageOrder(entry.incoming, orderById),
@@ -487,9 +465,7 @@ function orderLayers(
     for (let depth = current.length - 2; depth >= 0; depth -= 1) {
       const orderById = new Map<string, number>();
       current.forEach((layer) => {
-        layer.forEach((entry, index) =>
-          orderById.set(entry.topic.id, index),
-        );
+        layer.forEach((entry, index) => orderById.set(entry.topic.id, index));
       });
       current[depth] = sortLayer(current[depth], (entry) =>
         averageOrder(entry.outgoing, orderById),
@@ -505,9 +481,7 @@ function orderLayers(
   return best;
 }
 
-function dedupePoints(
-  points: { x: number; y: number }[],
-): { x: number; y: number }[] {
+function dedupePoints(points: { x: number; y: number }[]): { x: number; y: number }[] {
   const result: { x: number; y: number }[] = [];
   for (const point of points) {
     const previous = result[result.length - 1];
@@ -577,8 +551,7 @@ function buildEdgeSegments(
         const source = nodeById.get(edge.source)!;
         const target = nodeById.get(edge.target)!;
         return (
-          Math.min(source.y, target.y) <= top &&
-          Math.max(source.y, target.y) >= bottom
+          Math.min(source.y, target.y) <= top && Math.max(source.y, target.y) >= bottom
         );
       });
       if (covering.length === 0) continue;
@@ -667,21 +640,13 @@ export function layoutNetwork(
 
   const rootLabelWidth = leftLabelWidth(layers[0], 0);
   const columnPositions = [
-    Math.ceil(
-      CANVAS_PADDING +
-        (rootLabelWidth > 0 ? rootLabelWidth + LABEL_GAP : 3),
-    ),
+    Math.ceil(CANVAS_PADDING + (rootLabelWidth > 0 ? rootLabelWidth + LABEL_GAP : 3)),
   ];
   for (let depth = 1; depth <= maximumDepth; depth += 1) {
     const leftNeed = leftLabelWidth(layers[depth], depth);
     columnPositions.push(
       columnPositions[depth - 1] +
-        Math.ceil(
-          Math.max(
-            MINIMUM_PITCH,
-            leftNeed + LABEL_GAP + MINIMUM_VISIBLE_EDGE,
-          ),
-        ),
+        Math.ceil(Math.max(MINIMUM_PITCH, leftNeed + LABEL_GAP + MINIMUM_VISIBLE_EDGE)),
     );
   }
 

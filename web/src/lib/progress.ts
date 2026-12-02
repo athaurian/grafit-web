@@ -30,10 +30,7 @@ export function buildExportRequest(
     courses.map((course) => [
       course.id,
       {
-        statuses: statusesForTopics(
-          course.topic_ids,
-          statusesByCourse[course.id],
-        ),
+        statuses: statusesForTopics(course.topic_ids, statusesByCourse[course.id]),
       },
     ]),
   );
@@ -81,9 +78,7 @@ export function summarizeCourseProgress(
   }));
 }
 
-export function combineCourseProgress(
-  courses: CourseProgress[],
-): ProgressCounts {
+export function combineCourseProgress(courses: CourseProgress[]): ProgressCounts {
   return summarizeProgressFromCounts(
     courses.reduce(
       (total, item) => ({

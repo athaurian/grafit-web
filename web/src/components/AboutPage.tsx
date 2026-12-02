@@ -107,9 +107,7 @@ export function AboutPage({
               height={36}
             />
             Grafit{" "}
-            <span className="gf-about-pronunciation">
-              {ABOUT_NAME_PRONUNCIATION}
-            </span>
+            <span className="gf-about-pronunciation">{ABOUT_NAME_PRONUNCIATION}</span>
           </h1>
           <p className="gf-about-intro">{ABOUT_INTRO}</p>
           <ul className="gf-bullet-list gf-about-meaning">
@@ -194,9 +192,7 @@ export function AboutPage({
           aria-labelledby="about-attributions-title"
         >
           <h2 id="about-attributions-title">{ABOUT_ATTRIBUTIONS_TITLE}</h2>
-          <p className="gf-about-attributions-intro">
-            {ABOUT_ATTRIBUTIONS_INTRO}
-          </p>
+          <p className="gf-about-attributions-intro">{ABOUT_ATTRIBUTIONS_INTRO}</p>
           <a
             className="gf-about-card gf-about-reference"
             href="https://course.csui.dev"
@@ -211,9 +207,7 @@ export function AboutPage({
               height={40}
             />
             <span className="gf-about-reference-copy">
-              <span className="gf-about-reference-name">
-                {ABOUT_REFERENCE_CS_UI}
-              </span>
+              <span className="gf-about-reference-name">{ABOUT_REFERENCE_CS_UI}</span>
               <span className="gf-about-reference-description">
                 {ABOUT_REFERENCE_CS_UI_DESCRIPTION}
               </span>
@@ -280,9 +274,7 @@ export function AboutPage({
               height={196}
             />
             <span className="gf-about-reference-copy">
-              <span className="gf-about-reference-name">
-                {ABOUT_REFERENCE_ROADMAP}
-              </span>
+              <span className="gf-about-reference-name">{ABOUT_REFERENCE_ROADMAP}</span>
               <span className="gf-about-reference-description">
                 {ABOUT_REFERENCE_ROADMAP_DESCRIPTION}
               </span>
@@ -307,9 +299,7 @@ export function AboutPage({
               className="gf-about-theme-switch"
               aria-label={ABOUT_THEME_LABEL}
               selected={theme === "light"}
-              onChange={() =>
-                onToggleTheme(theme === "light" ? "dark" : "light")
-              }
+              onChange={() => onToggleTheme(theme === "light" ? "dark" : "light")}
             />
           </label>
         </section>

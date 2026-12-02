@@ -3,9 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { HelpPage } from "../src/components/HelpPage";
 
 function renderHelpPage(): string {
-  return renderToStaticMarkup(
-    <HelpPage onOpenAbout={() => {}} onClose={() => {}} />,
-  );
+  return renderToStaticMarkup(<HelpPage onOpenAbout={() => {}} onClose={() => {}} />);
 }
 
 describe("HelpPage content", () => {
@@ -43,9 +41,7 @@ describe("HelpPage content", () => {
     )?.[1];
 
     expect(shortcuts).toBeDefined();
-    expect(shortcuts).toContain(
-      "Open quick search across topics in all courses",
-    );
+    expect(shortcuts).toContain("Open quick search across topics in all courses");
     expect(shortcuts).toContain("Switch between matrix, graph, and study views");
     expect(shortcuts).toContain("Move through search results");
     expect(shortcuts).toContain("Open the selected topic");
@@ -54,9 +50,7 @@ describe("HelpPage content", () => {
       expect(shortcuts).toContain(`<span class="gf-kbd">${key}</span>`);
     }
     expect(shortcuts).not.toContain('<span class="gf-kbd">Graph</span>');
-    expect(shortcuts).not.toContain(
-      '<span class="gf-kbd">Touch or compact</span>',
-    );
+    expect(shortcuts).not.toContain('<span class="gf-kbd">Touch or compact</span>');
   });
 
   test("includes Matrix and the existing view interaction guidance", () => {
@@ -97,9 +91,7 @@ describe("HelpPage content", () => {
     expect(views).toContain(
       "Review combined and per-course coverage, then open a course or manage local progress for every course",
     );
-    expect(views).toContain(
-      "Open the selected topic in Study from Details",
-    );
+    expect(views).toContain("Open the selected topic in Study from Details");
   });
 
   test("explains topic statuses and graph edges", () => {
@@ -107,9 +99,7 @@ describe("HelpPage content", () => {
 
     expect(markup).toContain("Topic statuses");
     expect(markup).toContain("<strong>Covered:</strong> the topic is complete");
-    expect(markup).toContain(
-      "<strong>Partial:</strong> the topic is in progress",
-    );
+    expect(markup).toContain("<strong>Partial:</strong> the topic is in progress");
     expect(markup).toContain(
       "<strong>Missing:</strong> the topic has no recorded progress",
     );
@@ -123,9 +113,7 @@ describe("HelpPage content", () => {
     const markup = renderHelpPage();
 
     expect(markup).toContain("Progress and data");
-    expect(markup).toContain(
-      "Export, import, and reset apply to every course.",
-    );
+    expect(markup).toContain("Export, import, and reset apply to every course.");
     expect(markup).toContain(
       "Progress is stored only in this browser. Use the progress JSON file to move it between browsers or devices.",
     );

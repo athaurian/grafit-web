@@ -1,9 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import {
-  REACT_PREVIEWS,
-  STATIC_PREVIEWS,
-} from "../src/statePreviews/manifest.ts";
+import { REACT_PREVIEWS, STATIC_PREVIEWS } from "../src/statePreviews/manifest.ts";
 
 const statesDir = fileURLToPath(new URL("../states", import.meta.url));
 mkdirSync(statesDir, { recursive: true });
@@ -155,7 +152,8 @@ const gallery = `<!doctype html>
       <ul>
         ${entries
           .map(
-            (preview) => `<li><a href="./${preview.id}.html"><strong>${escapeHtml(preview.title)}</strong><span>${escapeHtml(preview.description)}</span></a></li>`,
+            (preview) =>
+              `<li><a href="./${preview.id}.html"><strong>${escapeHtml(preview.title)}</strong><span>${escapeHtml(preview.description)}</span></a></li>`,
           )
           .join("\n        ")}
       </ul>

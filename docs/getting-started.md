@@ -4,11 +4,11 @@ This guide covers local setup and common setup failures.
 
 ## Requirements
 
-| Tool | Requirement |
-| :--- | :---------- |
-| Python | Version 3.11 or newer |
-| [`uv`](https://docs.astral.sh/uv/) | Current release |
-| [`bun`](https://bun.sh/) | Current release |
+| Tool                               | Requirement           |
+| :--------------------------------- | :-------------------- |
+| Python                             | Version 3.11 or newer |
+| [`uv`](https://docs.astral.sh/uv/) | Current release       |
+| [`bun`](https://bun.sh/)           | Current release       |
 
 ## Install and build
 
@@ -46,13 +46,13 @@ Open <http://127.0.0.1:8000/>. FastAPI serves the built frontend at `/` and for 
 
 ## Troubleshooting
 
-| Symptom | Cause | Action |
-| :------ | :---- | :----- |
-| The page reports that the Grafit UI has not been built | `web/dist/index.html` is absent | Run `bun run build` from `web/` |
-| A new course does not appear | The API cached course discovery at import time | Restart the API process |
-| The Vite development server cannot load course data | Vite has no API proxy | Start the API and open its production build |
-| Port 8000 is unavailable | Another process uses the port | Choose another port and open the matching URL |
-| Progress does not persist | Browser storage is unavailable or the browser changed | Export all progress as JSON and import it in the target browser |
+| Symptom                                                | Cause                                                 | Action                                                          |
+| :----------------------------------------------------- | :---------------------------------------------------- | :-------------------------------------------------------------- |
+| The page reports that the Grafit UI has not been built | `web/dist/index.html` is absent                       | Run `bun run build` from `web/`                                 |
+| A new course does not appear                           | The API cached course discovery at import time        | Restart the API process                                         |
+| The Vite development server cannot load course data    | Vite has no API proxy                                 | Start the API and open its production build                     |
+| Port 8000 is unavailable                               | Another process uses the port                         | Choose another port and open the matching URL                   |
+| Progress does not persist                              | Browser storage is unavailable or the browser changed | Export all progress as JSON and import it in the target browser |
 
 ## Next steps
 

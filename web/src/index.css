@@ -170,9 +170,12 @@
   --gf-control-height-xl: 48px;
 
   /* Elevation */
-  --md-sys-elevation-level1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
-  --md-sys-elevation-level2: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
-  --md-sys-elevation-level3: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+  --md-sys-elevation-level1:
+    0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --md-sys-elevation-level2:
+    0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --md-sys-elevation-level3:
+    0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
 
   /* Motion */
   --md-sys-motion-duration-short1: 50ms;
@@ -197,9 +200,7 @@
   --md-sys-motion-duration-short: var(--md-sys-motion-duration-short2);
   --md-sys-motion-duration-medium: var(--md-sys-motion-duration-short4);
   --md-sys-motion-duration-long: var(--md-sys-motion-duration-medium2);
-  --md-sys-motion-easing-decelerate: var(
-    --md-sys-motion-easing-standard-decelerate
-  );
+  --md-sys-motion-easing-decelerate: var(--md-sys-motion-easing-standard-decelerate);
 
   /* Panel motion shared by docked panes and modal drawers */
   --gf-panel-duration: var(--md-sys-motion-duration-short4);
@@ -627,7 +628,8 @@ select:focus-visible,
   align-items: center;
   justify-content: center;
   border-radius: var(--md-sys-shape-corner-full);
-  transition: background var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+  transition: background var(--md-sys-motion-duration-medium)
+    var(--md-sys-motion-easing-standard);
 }
 .gf-rail-item:hover .gf-rail-icon {
   background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
@@ -691,8 +693,7 @@ md-outlined-text-field.gf-field {
   transition:
     background-color var(--md-sys-motion-duration-short2)
       var(--md-sys-motion-easing-standard),
-    color var(--md-sys-motion-duration-short2)
-      var(--md-sys-motion-easing-standard);
+    color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
 }
 .gf-side-row + .gf-side-row {
   margin-top: var(--gf-space-8);
@@ -717,8 +718,7 @@ md-outlined-text-field.gf-field {
   transition:
     background-color var(--md-sys-motion-duration-short2)
       var(--md-sys-motion-easing-standard),
-    color var(--md-sys-motion-duration-short2)
-      var(--md-sys-motion-easing-standard);
+    color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
 }
 .gf-side-row.is-active .gf-side-leading {
   background: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
@@ -749,10 +749,8 @@ md-outlined-text-field.gf-field {
   text-overflow: ellipsis;
   white-space: nowrap;
   transition:
-    color var(--md-sys-motion-duration-short2)
-      var(--md-sys-motion-easing-standard),
-    opacity var(--md-sys-motion-duration-short2)
-      var(--md-sys-motion-easing-standard);
+    color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+    opacity var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
 }
 .gf-side-row.is-active .gf-side-meta {
   color: var(--md-sys-color-on-primary-container);
@@ -812,8 +810,7 @@ md-tabs.gf-tabs md-primary-tab {
   transition:
     background-color var(--md-sys-motion-duration-short2)
       var(--md-sys-motion-easing-standard),
-    color var(--md-sys-motion-duration-short2)
-      var(--md-sys-motion-easing-standard);
+    color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
 }
 #chain-toggle.is-active {
   color: var(--md-sys-color-on-primary-container);
@@ -892,8 +889,12 @@ md-tabs.gf-tabs md-primary-tab {
   border-radius: var(--md-sys-shape-corner-small);
 }
 @keyframes gf-loading {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
 .gf-study-loading {
   gap: var(--gf-space-24);
@@ -1050,7 +1051,8 @@ md-text-button.gf-warning-action {
 }
 .gf-warning-summary .gf-warning-chevron {
   margin-top: 0;
-  transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+  transition: transform var(--md-sys-motion-duration-medium)
+    var(--md-sys-motion-easing-standard);
 }
 .gf-warning-chevron.is-open {
   transform: rotate(180deg);
@@ -1166,13 +1168,18 @@ md-text-button.gf-warning-action {
 .gf-table tbody tr {
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
   cursor: pointer;
-  transition: background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  transition: background var(--md-sys-motion-duration-short)
+    var(--md-sys-motion-easing-standard);
 }
 .gf-table tbody tr:last-child {
   border-bottom: 0;
 }
 .gf-table tbody tr:hover {
-  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-low));
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 8%,
+    var(--md-sys-color-surface-container-low)
+  );
 }
 .gf-table tbody tr.is-selected {
   background: var(--md-sys-color-primary-container);
@@ -1276,15 +1283,18 @@ md-text-button.gf-warning-action {
   transition:
     background-color var(--md-sys-motion-duration-short2)
       var(--md-sys-motion-easing-standard),
-    color var(--md-sys-motion-duration-short2)
-      var(--md-sys-motion-easing-standard);
+    color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
 }
 .gf-status-trigger .gf-status-icon {
   transition: color var(--md-sys-motion-duration-short2)
     var(--md-sys-motion-easing-standard);
 }
 .gf-status-trigger:hover {
-  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-high));
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 8%,
+    var(--md-sys-color-surface-container-high)
+  );
 }
 .gf-status-caret {
   margin-left: auto;
@@ -1353,7 +1363,11 @@ md-menu {
 .gf-main.is-graph .gf-dag-viewport {
   flex: 1;
   min-height: 280px;
-  border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 68%, transparent);
+  border-color: color-mix(
+    in srgb,
+    var(--md-sys-color-outline-variant) 68%,
+    transparent
+  );
   background-color: var(--md-sys-color-surface-container-lowest);
 }
 .gf-dag-toolbar {
@@ -1372,7 +1386,11 @@ md-menu {
   align-items: center;
   padding: var(--gf-space-2) var(--gf-space-8);
   border-radius: var(--md-sys-shape-corner-small);
-  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 88%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) 88%,
+    transparent
+  );
   color: var(--md-sys-color-outline);
   font-family: var(--font-sans);
   font-size: 11px;
@@ -1393,8 +1411,16 @@ md-menu {
   cursor: grabbing;
 }
 .gf-dag {
-  --gf-dag-edge-color: color-mix(in srgb, var(--md-sys-color-outline) 58%, var(--md-sys-color-surface-container-lowest));
-  --gf-dag-edge-dim-color: color-mix(in srgb, var(--gf-dag-edge-color) 18%, var(--md-sys-color-surface-container-lowest));
+  --gf-dag-edge-color: color-mix(
+    in srgb,
+    var(--md-sys-color-outline) 58%,
+    var(--md-sys-color-surface-container-lowest)
+  );
+  --gf-dag-edge-dim-color: color-mix(
+    in srgb,
+    var(--gf-dag-edge-color) 18%,
+    var(--md-sys-color-surface-container-lowest)
+  );
   display: block;
   visibility: hidden;
   width: 100%;
@@ -1504,7 +1530,8 @@ md-menu {
   stroke-linejoin: round;
   transition:
     stroke var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
-    stroke-width var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+    stroke-width var(--md-sys-motion-duration-medium)
+      var(--md-sys-motion-easing-standard);
 }
 .gf-dag-edge.is-covered {
   --gf-dag-edge-status: var(--gf-status-covered);
@@ -1643,7 +1670,8 @@ md-menu {
   stroke-width: calc(3px / var(--gf-dag-scale, 1));
   stroke-opacity: 0.86;
   stroke-linejoin: round;
-  transition: fill var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+  transition: fill var(--md-sys-motion-duration-medium)
+    var(--md-sys-motion-easing-standard);
 }
 .gf-dag-node-label.is-left {
   text-anchor: end;
@@ -1943,7 +1971,11 @@ button.gf-text-link {
   border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-on-surface-variant);
   text-decoration: none;
-  transition: color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard), border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard), background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  transition:
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short)
+      var(--md-sys-motion-easing-standard),
+    background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 .gf-contributor-github:hover {
   border-color: var(--md-sys-color-primary);
@@ -1982,7 +2014,8 @@ button.gf-text-link {
   text-decoration: none;
   transition:
     color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short)
+      var(--md-sys-motion-easing-standard),
     background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 .gf-about-reference:hover {
@@ -2217,11 +2250,7 @@ button.gf-text-link {
 }
 .gf-study-row + .gf-study-row {
   border-top: 1px solid
-    color-mix(
-      in srgb,
-      var(--md-sys-color-outline-variant) 72%,
-      transparent
-    );
+    color-mix(in srgb, var(--md-sys-color-outline-variant) 72%, transparent);
 }
 .gf-study-list .gf-study-row:first-child {
   padding-top: 0;
@@ -2350,7 +2379,8 @@ a.gf-study-row:focus-visible {
   flex: none;
   align-self: center;
   color: var(--md-sys-color-on-surface-variant);
-  transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+  transition: transform var(--md-sys-motion-duration-medium)
+    var(--md-sys-motion-easing-standard);
 }
 .gf-study-bibliography-head.is-open svg {
   transform: rotate(90deg);
@@ -2712,7 +2742,8 @@ a.gf-study-row:focus-visible {
 }
 .gf-section-head svg {
   align-self: center;
-  transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+  transition: transform var(--md-sys-motion-duration-medium)
+    var(--md-sys-motion-easing-standard);
 }
 .gf-section-head.is-open svg {
   transform: rotate(90deg);
@@ -2921,10 +2952,7 @@ md-dialog.gf-confirm-dialog {
 @media (max-width: 599px) {
   md-dialog.gf-command-dialog,
   .gf-command-dialog .gf-dialog-body {
-    max-height: min(
-      50dvh,
-      calc(var(--gf-visible-height, 100dvh) - var(--gf-space-24))
-    );
+    max-height: min(50dvh, calc(var(--gf-visible-height, 100dvh) - var(--gf-space-24)));
   }
 }
 .gf-dialog-head {
@@ -3279,9 +3307,18 @@ md-dialog.gf-confirm-dialog {
     gap: var(--gf-space-8);
     padding: var(--gf-space-6) var(--gf-space-12);
     box-shadow: var(--md-sys-elevation-level2);
-    border: 1px solid color-mix(in srgb, var(--md-sys-color-error) 40%, var(--md-sys-color-outline-variant));
+    border: 1px solid
+      color-mix(
+        in srgb,
+        var(--md-sys-color-error) 40%,
+        var(--md-sys-color-outline-variant)
+      );
     border-radius: var(--md-sys-shape-corner-medium);
-    background: color-mix(in srgb, var(--md-sys-color-error) 12%, var(--md-sys-color-surface-container-high));
+    background: color-mix(
+      in srgb,
+      var(--md-sys-color-error) 12%,
+      var(--md-sys-color-surface-container-high)
+    );
     color: var(--md-sys-color-error);
     font-size: 12px;
     line-height: 16px;
@@ -3507,11 +3544,7 @@ md-dialog.gf-confirm-dialog {
   color: var(--md-sys-color-primary);
 }
 .gf-status-page.is-error .gf-status-page-icon {
-  color: color-mix(
-    in srgb,
-    var(--md-sys-color-error) 72%,
-    var(--md-sys-color-surface)
-  );
+  color: color-mix(in srgb, var(--md-sys-color-error) 72%, var(--md-sys-color-surface));
 }
 .gf-status-page .gf-page-title {
   color: inherit;

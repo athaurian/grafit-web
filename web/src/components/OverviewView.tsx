@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { MdDialog } from "@material/web/dialog/dialog.js";
 import { api } from "../lib/api";
-import {
-  getDialogCloseAnimation,
-  getDialogOpenAnimation,
-} from "../theme/dialogMotion";
+import { getDialogCloseAnimation, getDialogOpenAnimation } from "../theme/dialogMotion";
 import {
   buildExportRequest,
   combineCourseProgress,
@@ -85,9 +82,7 @@ export function OverviewView({
       ? PROGRESS_CONFIRM_RESET_TITLE
       : PROGRESS_CONFIRM_LOAD_TITLE;
   const confirmBody =
-    confirmation === "reset"
-      ? progressConfirmResetBody()
-      : progressConfirmLoadBody();
+    confirmation === "reset" ? progressConfirmResetBody() : progressConfirmLoadBody();
 
   useEffect(() => {
     const dialog = dialogRef.current as MdDialog | null;
@@ -176,11 +171,7 @@ export function OverviewView({
   }
 
   return (
-    <div
-      className="gf-scroll"
-      role="region"
-      aria-label={PROGRESS_ARIA}
-    >
+    <div className="gf-scroll" role="region" aria-label={PROGRESS_ARIA}>
       <article className="gf-page gf-progress-page">
         <section aria-labelledby="progress-overall-title">
           <div className="gf-progress-section-head">
@@ -209,11 +200,7 @@ export function OverviewView({
                   aria-label={`${PROGRESS_OPEN} ${item.name}${item.id === course.id ? `, ${PROGRESS_CURRENT}` : ""}, ${counts.percent}% covered`}
                   onClick={() => onOpenCourse(item.id)}
                 >
-                  <Icon
-                    name="route"
-                    size={20}
-                    className="gf-course-progress-open"
-                  />
+                  <Icon name="route" size={20} className="gf-course-progress-open" />
                   <span className="gf-course-progress-identity">
                     <span className="gf-course-progress-name">
                       <strong>{item.name}</strong>
@@ -221,11 +208,13 @@ export function OverviewView({
                     <span className="gf-course-progress-term">{item.term}</span>
                   </span>
                   <span className="gf-course-progress-counts">
-                    {([
-                      ["Covered", counts.covered],
-                      ["Partial", counts.partial],
-                      ["Missing", counts.missing],
-                    ] as const).map(([status, value]) => (
+                    {(
+                      [
+                        ["Covered", counts.covered],
+                        ["Partial", counts.partial],
+                        ["Missing", counts.missing],
+                      ] as const
+                    ).map(([status, value]) => (
                       <span
                         key={status}
                         className={`gf-course-progress-count is-${status.toLowerCase()}`}
@@ -233,9 +222,7 @@ export function OverviewView({
                         title={`${status}: ${value}`}
                       >
                         <StatusIcon status={status} size={14} />
-                        <span className="gf-course-progress-count-value">
-                          {value}
-                        </span>
+                        <span className="gf-course-progress-count-value">{value}</span>
                         <span
                           className="gf-course-progress-count-label"
                           aria-hidden="true"
@@ -258,10 +245,7 @@ export function OverviewView({
           )}
         </section>
 
-        <section
-          className="gf-progress-manage"
-          aria-labelledby="progress-manage-title"
-        >
+        <section className="gf-progress-manage" aria-labelledby="progress-manage-title">
           <div className="gf-progress-manage-summary">
             <h2 id="progress-manage-title" className="gf-progress-manage-label">
               {PROGRESS_MANAGE_DATA}
@@ -320,11 +304,7 @@ export function OverviewView({
         aria-labelledby="progress-confirm-title"
         aria-describedby="progress-confirm-body"
       >
-        <h2
-          slot="headline"
-          id="progress-confirm-title"
-          className="gf-dialog-head"
-        >
+        <h2 slot="headline" id="progress-confirm-title" className="gf-dialog-head">
           {confirmTitle}
         </h2>
         <div
@@ -335,19 +315,14 @@ export function OverviewView({
           {confirmBody}
         </div>
         <div slot="actions" className="gf-confirm-actions">
-          <md-text-button
-            class="gf-dialog-cancel"
-            onClick={closeConfirmation}
-          >
+          <md-text-button class="gf-dialog-cancel" onClick={closeConfirmation}>
             {PROGRESS_CONFIRM_CANCEL}
           </md-text-button>
           <md-text-button
             class={`gf-dialog-confirm${confirmation === "reset" ? " gf-danger-text-btn" : ""}`}
             onClick={confirmAction}
           >
-            {confirmation === "reset"
-              ? PROGRESS_CONFIRM_ACTION
-              : PROGRESS_LOAD}
+            {confirmation === "reset" ? PROGRESS_CONFIRM_ACTION : PROGRESS_LOAD}
           </md-text-button>
         </div>
       </md-dialog>

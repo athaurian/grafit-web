@@ -65,10 +65,7 @@ function rect(top: number, bottom: number): DOMRect {
 
 describe("QuickSwitcher row spacing", () => {
   test("matches the leading icon gap to the row inset", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const row = css.match(/\n\.gf-switch-row \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(row).toContain("gap: var(--gf-space-12)");
@@ -113,9 +110,7 @@ describe("QuickSwitcher topic labels", () => {
       const field = runtime.query<HTMLInputElement>(".gf-switch-field");
       field.value = "parameter passing";
       await act(async () => {
-        field.dispatchEvent(
-          new runtime.window.Event("input", { bubbles: true }),
-        );
+        field.dispatchEvent(new runtime.window.Event("input", { bubbles: true }));
       });
 
       expect(
@@ -139,7 +134,9 @@ describe("QuickSwitcher topic labels", () => {
       />,
     );
     const rows = Array.from(
-      markup.matchAll(/<button[^>]*class="gf-switch-row[^"]*"[^>]*>([\s\S]*?)<\/button>/g),
+      markup.matchAll(
+        /<button[^>]*class="gf-switch-row[^"]*"[^>]*>([\s\S]*?)<\/button>/g,
+      ),
       (match) => match[1],
     );
 
@@ -210,9 +207,7 @@ describe("QuickSwitcher topic labels", () => {
       />,
     );
 
-    expect(markup).toContain(
-      '<p class="gf-empty">No matching topics.</p>',
-    );
+    expect(markup).toContain('<p class="gf-empty">No matching topics.</p>');
   });
 
   test("uses sticky edge dividers for scrollable results", () => {
@@ -225,10 +220,7 @@ describe("QuickSwitcher topic labels", () => {
         onSelect={() => {}}
       />,
     );
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const edge =
       css.match(
         /\n\.gf-switch-list::before,\n\.gf-switch-list::after \{([\s\S]*?)\n\}/,
@@ -259,13 +251,10 @@ describe("QuickSwitcher topic labels", () => {
   });
 
   test("lets the mobile result list fill the visible viewport", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const mobileList =
       css.match(
-        /\n  \.gf-command-dialog \.gf-switch-list \{([\s\S]*?)\n  \}/,
+        /\n {2}\.gf-command-dialog \.gf-switch-list \{([\s\S]*?)\n {2}\}/,
       )?.[1] ?? "";
 
     expect(mobileList).toContain("flex: 1 1 auto");
@@ -275,13 +264,10 @@ describe("QuickSwitcher topic labels", () => {
   });
 
   test("caps the compact dialog at half the viewport", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const capped =
       css.match(
-        /@media \(max-width: 599px\) \{\n  md-dialog\.gf-command-dialog,\n  \.gf-command-dialog \.gf-dialog-body \{\n    max-height: min\(\n      50dvh,\n      calc\(var\(--gf-visible-height, 100dvh\) - var\(--gf-space-24\)\)\n    \);\n  \}\n\}/,
+        /@media \(max-width: 599px\) \{\n {2}md-dialog\.gf-command-dialog,[\s\S]*?\n\}/,
       )?.[0] ?? "";
 
     expect(capped).toContain("50dvh");
@@ -324,9 +310,7 @@ describe("QuickSwitcher topic labels", () => {
       const field = runtime.query<HTMLInputElement>(".gf-switch-field");
       field.value = "d";
       await act(async () => {
-        field.dispatchEvent(
-          new runtime.window.Event("input", { bubbles: true }),
-        );
+        field.dispatchEvent(new runtime.window.Event("input", { bubbles: true }));
       });
 
       expect(
@@ -355,9 +339,7 @@ describe("QuickSwitcher topic labels", () => {
       const field = runtime.query<HTMLInputElement>(".gf-switch-field");
       field.value = "paramter";
       await act(async () => {
-        field.dispatchEvent(
-          new runtime.window.Event("input", { bubbles: true }),
-        );
+        field.dispatchEvent(new runtime.window.Event("input", { bubbles: true }));
       });
 
       expect(
@@ -386,25 +368,17 @@ describe("QuickSwitcher topic labels", () => {
       const field = runtime.query<HTMLInputElement>(".gf-switch-field");
       field.value = "parameter";
       await act(async () => {
-        field.dispatchEvent(
-          new runtime.window.Event("input", { bubbles: true }),
-        );
+        field.dispatchEvent(new runtime.window.Event("input", { bubbles: true }));
       });
 
       const label = runtime.query<HTMLElement>(".gf-switch-label");
       expect(label.innerHTML).toBe(
         'Functions, <mark class="gf-switch-match">parameter</mark> passing, and type hints',
       );
-      expect(label.textContent).toBe(
-        "Functions, parameter passing, and type hints",
-      );
+      expect(label.textContent).toBe("Functions, parameter passing, and type hints");
 
-      const css = readFileSync(
-        new URL("../src/index.css", import.meta.url),
-        "utf8",
-      );
-      const mark =
-        css.match(/\n\.gf-switch-match \{([\s\S]*?)\n\}/)?.[1] ?? "";
+      const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+      const mark = css.match(/\n\.gf-switch-match \{([\s\S]*?)\n\}/)?.[1] ?? "";
       expect(mark).toContain("--md-sys-color-tertiary-container");
       expect(mark).toContain("--md-sys-color-on-tertiary-container");
     } finally {
@@ -426,9 +400,7 @@ describe("QuickSwitcher topic labels", () => {
         />,
       );
       const list = runtime.query<HTMLDivElement>(".gf-switch-list");
-      const rows = Array.from(
-        list.querySelectorAll<HTMLElement>('[role="option"]'),
-      );
+      const rows = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'));
       expect(rows).toHaveLength(3);
 
       runtime.mockProperty(list, "scrollTop", 0);

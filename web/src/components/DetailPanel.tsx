@@ -19,12 +19,7 @@ import {
   STATUS_LABEL,
   weekDetail,
 } from "../strings";
-import {
-  type Course,
-  type Status,
-  type Topic,
-  type ViewData,
-} from "../types";
+import { type Course, type Status, type Topic, type ViewData } from "../types";
 import { polishedTopicLabel } from "../graph/dagLabels";
 import { Collapse } from "./Collapse";
 import { useDismissLayer } from "./DismissalProvider";
@@ -124,9 +119,7 @@ export function TransparencyDetails({
         label={DETAIL_PUBLICATION_READY}
         value={reference.publication_ready ? DETAIL_YES : DETAIL_NO}
       />
-      <p className="gf-footnote">
-        {sourceFootnote(reference.provenance)}
-      </p>
+      <p className="gf-footnote">{sourceFootnote(reference.provenance)}</p>
     </div>
   );
 }
@@ -145,9 +138,7 @@ export function DetailPanel({
   const statusMenuAnchor = useRef<HTMLElement | null>(null);
   const restoreStatusMenuFocus = useRef(false);
   const [statusMenuOpen, setStatusMenuOpen] = useState(false);
-  const topicTitles = new Map(
-    course.topics.map((item) => [item.id, item.title]),
-  );
+  const topicTitles = new Map(course.topics.map((item) => [item.id, item.title]));
 
   useEffect(() => {
     const menu = statusMenuRef.current;
@@ -203,11 +194,7 @@ export function DetailPanel({
   }
 
   return (
-    <aside
-      id="detail-panel"
-      className="gf-detail"
-      aria-label={DETAIL_ARIA}
-    >
+    <aside id="detail-panel" className="gf-detail" aria-label={DETAIL_ARIA}>
       <div className="gf-detail-top">
         <div className="gf-detail-title">
           <span>{polishedTopicLabel(topic.id, topic.title)}</span>
@@ -221,9 +208,7 @@ export function DetailPanel({
           <Icon name="close" size={18} />
         </md-icon-button>
       </div>
-      <p className="gf-detail-sub">
-        {weekDetail(topic.week)}
-      </p>
+      <p className="gf-detail-sub">{weekDetail(topic.week)}</p>
 
       <div className="gf-detail-status">
         <span className="gf-detail-status-label">{STATUS_LABEL}</span>
@@ -236,11 +221,7 @@ export function DetailPanel({
         >
           <StatusIcon status={status} />
           <span>{status}</span>
-          <Icon
-            name="keyboard-arrow-down"
-            size={14}
-            className="gf-status-caret"
-          />
+          <Icon name="keyboard-arrow-down" size={14} className="gf-status-caret" />
         </button>
       </div>
 
@@ -249,11 +230,7 @@ export function DetailPanel({
         {DETAIL_OPEN_STUDY}
       </md-outlined-button>
 
-      <Section
-        title={DETAIL_PREREQUISITES}
-        count={prerequisites.length}
-        defaultOpen
-      >
+      <Section title={DETAIL_PREREQUISITES} count={prerequisites.length} defaultOpen>
         {prerequisites.length === 0 ? (
           <p className="gf-footnote">{DETAIL_NO_PREREQUISITES}</p>
         ) : (
@@ -266,10 +243,7 @@ export function DetailPanel({
             >
               <Icon name="arrow-back" size={16} />
               <span className="gf-link-row">
-                {polishedTopicLabel(
-                  id,
-                  topicTitles.get(id) ?? view.labels[id] ?? id,
-                )}
+                {polishedTopicLabel(id, topicTitles.get(id) ?? view.labels[id] ?? id)}
               </span>
             </button>
           ))
@@ -289,10 +263,7 @@ export function DetailPanel({
             >
               <Icon name="arrow-forward" size={16} />
               <span className="gf-link-row">
-                {polishedTopicLabel(
-                  id,
-                  topicTitles.get(id) ?? view.labels[id] ?? id,
-                )}
+                {polishedTopicLabel(id, topicTitles.get(id) ?? view.labels[id] ?? id)}
               </span>
             </button>
           ))
@@ -303,11 +274,7 @@ export function DetailPanel({
         <TransparencyDetails course={course} topic={topic} />
       </Section>
 
-      <StatusMenu
-        ref={statusMenuRef}
-        current={status}
-        onSelect={chooseStatus}
-      />
+      <StatusMenu ref={statusMenuRef} current={status} onSelect={chooseStatus} />
     </aside>
   );
 }

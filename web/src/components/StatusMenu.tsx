@@ -25,11 +25,7 @@ export const StatusMenu = forwardRef<HTMLElement, Props>(function StatusMenu(
             <StatusIcon status={status} size={16} />
             <span>{status}</span>
             {status === current && (
-              <Icon
-                name="check-circle"
-                size={16}
-                className="gf-menu-check"
-              />
+              <Icon name="check-circle" size={16} className="gf-menu-check" />
             )}
           </span>
         </md-menu-item>

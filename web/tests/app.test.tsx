@@ -11,7 +11,12 @@ interface AppRuntime extends Runtime {
   setWidth(width: number): Promise<void>;
 }
 
-function topic(id: string, week: number, title: string, prerequisites: string[]): Topic {
+function topic(
+  id: string,
+  week: number,
+  title: string,
+  prerequisites: string[],
+): Topic {
   return {
     id,
     week,
@@ -143,7 +148,7 @@ function jsonResponse(value: unknown): Response {
   });
 }
 
-async function settle(runtime: Runtime): Promise<void> {
+async function settle(_runtime: Runtime): Promise<void> {
   await act(async () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
   });
@@ -274,9 +279,7 @@ async function selectView(runtime: Runtime, index: number): Promise<void> {
 
 async function click(runtime: Runtime, element: Element): Promise<void> {
   await act(async () => {
-    element.dispatchEvent(
-      new runtime.window.MouseEvent("click", { bubbles: true }),
-    );
+    element.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
   });
 }
 
@@ -302,9 +305,9 @@ async function openOverview(runtime: Runtime): Promise<void> {
 }
 
 function switcherRow(runtime: Runtime, text: string): Element {
-  const row = Array.from(
-    runtime.container.querySelectorAll(".gf-switch-row"),
-  ).find((item) => item.textContent?.includes(text));
+  const row = Array.from(runtime.container.querySelectorAll(".gf-switch-row")).find(
+    (item) => item.textContent?.includes(text),
+  );
   if (!row) throw new Error(`Missing switcher row for ${text}`);
   return row;
 }
@@ -326,13 +329,13 @@ describe("App overview portfolio", () => {
       expect(runtime.container.querySelector(".gf-course-head h1")?.textContent).toBe(
         "Overview",
       );
-      expect(runtime.container.querySelector(".gf-main")?.classList.contains("is-overview")).toBe(
-        true,
-      );
+      expect(
+        runtime.container.querySelector(".gf-main")?.classList.contains("is-overview"),
+      ).toBe(true);
       expect(runtime.container.querySelector("md-tabs.gf-tabs")).toBeNull();
-      expect(runtime.query("button[aria-label='Overview']").getAttribute("aria-pressed")).toBe(
-        "true",
-      );
+      expect(
+        runtime.query("button[aria-label='Overview']").getAttribute("aria-pressed"),
+      ).toBe("true");
       expect(runtime.query(".gf-progress-number").textContent).toBe("50%");
       expect(
         runtime.container.querySelectorAll(".gf-course-progress-card"),
@@ -351,16 +354,14 @@ describe("App overview portfolio", () => {
       expect(currentCard.querySelector(".gf-course-progress-code")).toBeNull();
       expect(currentCard.querySelector(".gf-course-progress-current")).toBeNull();
       expect(currentCard.querySelector(".gf-course-progress-header")).toBeNull();
-      expect(
-        currentCard.querySelector(".gf-course-progress-open")?.parentElement,
-      ).toBe(currentCard);
+      expect(currentCard.querySelector(".gf-course-progress-open")?.parentElement).toBe(
+        currentCard,
+      );
       const secondCard = Array.from(
         runtime.container.querySelectorAll(".gf-course-progress-card"),
       ).find((card) => card.textContent?.includes("Second course"));
       expect(secondCard?.getAttribute("aria-current")).toBeNull();
-      expect(runtime.query(".gf-progress-manage").textContent).toContain(
-        "Manage data",
-      );
+      expect(runtime.query(".gf-progress-manage").textContent).toContain("Manage data");
       expect(runtime.query(".gf-progress-manage").textContent).not.toContain(
         "All courses",
       );
@@ -371,9 +372,7 @@ describe("App overview portfolio", () => {
       await click(runtime, runtime.query(".gf-dialog-confirm"));
       expect(runtime.query(".gf-progress-number").textContent).toBe("0%");
       expect(
-        runtime.query(".gf-course-progress-card.is-current").getAttribute(
-          "aria-label",
-        ),
+        runtime.query(".gf-course-progress-card.is-current").getAttribute("aria-label"),
       ).toContain("0% covered");
       expect(
         Array.from(
@@ -413,9 +412,7 @@ describe("App overview portfolio", () => {
       const fileInput = runtime.query<HTMLInputElement>(".gf-file");
       runtime.mockProperty(fileInput, "click", () => {});
       const loadButton = Array.from(
-        runtime.container.querySelectorAll<HTMLElement>(
-          "md-outlined-button",
-        ),
+        runtime.container.querySelectorAll<HTMLElement>("md-outlined-button"),
       ).find((button) => button.textContent?.includes("Load JSON"));
       if (!loadButton) throw new Error("Missing Load JSON button");
       await click(runtime, loadButton);
@@ -440,9 +437,7 @@ describe("App overview portfolio", () => {
       );
       runtime.mockProperty(fileInput, "files", [file]);
       await act(async () => {
-        fileInput.dispatchEvent(
-          new runtime.window.Event("change", { bubbles: true }),
-        );
+        fileInput.dispatchEvent(new runtime.window.Event("change", { bubbles: true }));
       });
       await settle(runtime);
       await settle(runtime);
@@ -473,37 +468,25 @@ describe("App adaptive scaffold", () => {
     ] as const) {
       const runtime = await renderApp(width);
       try {
-        const sidebarDock = runtime.container.querySelector(
-          ".gf-dock.is-start",
-        );
+        const sidebarDock = runtime.container.querySelector(".gf-dock.is-start");
         const detailDock = runtime.container.querySelector(".gf-dock.is-end");
-        const sidebarDrawer =
-          runtime.container.querySelector<HTMLDialogElement>(
-            "dialog.gf-drawer.is-start",
-          );
-        const detailDrawer =
-          runtime.container.querySelector<HTMLDialogElement>(
-            "dialog.gf-drawer.is-end",
-          );
+        const sidebarDrawer = runtime.container.querySelector<HTMLDialogElement>(
+          "dialog.gf-drawer.is-start",
+        );
+        const detailDrawer = runtime.container.querySelector<HTMLDialogElement>(
+          "dialog.gf-drawer.is-end",
+        );
         const sidebarIsOpen = sidebarDock
           ? sidebarDock.classList.contains("is-open")
-          : Boolean(
-              sidebarDrawer?.open || sidebarDrawer?.hasAttribute("open"),
-            );
+          : Boolean(sidebarDrawer?.open || sidebarDrawer?.hasAttribute("open"));
         const detailIsOpen = detailDock
           ? detailDock.classList.contains("is-open")
-          : Boolean(
-              detailDrawer?.open || detailDrawer?.hasAttribute("open"),
-            );
+          : Boolean(detailDrawer?.open || detailDrawer?.hasAttribute("open"));
 
         expect(sidebarIsOpen).toBe(sidebarOpen);
         expect(detailIsOpen).toBe(detailOpen);
-        expect(
-          runtime.container.querySelector("#course-sidebar"),
-        ).not.toBeNull();
-        expect(
-          runtime.container.querySelector("#detail-panel"),
-        ).not.toBeNull();
+        expect(runtime.container.querySelector("#course-sidebar")).not.toBeNull();
+        expect(runtime.container.querySelector("#detail-panel")).not.toBeNull();
       } finally {
         await runtime.cleanup();
       }
@@ -513,9 +496,7 @@ describe("App adaptive scaffold", () => {
   test("toggles the docked Course list at large widths", async () => {
     const runtime = await renderApp(1200);
     try {
-      const courses = runtime.query<HTMLButtonElement>(
-        "button[aria-label='Courses']",
-      );
+      const courses = runtime.query<HTMLButtonElement>("button[aria-label='Courses']");
       const dock = runtime.query(".gf-dock.is-start");
       expect(courses.disabled).toBe(false);
       expect(courses.getAttribute("aria-pressed")).toBe("true");
@@ -543,9 +524,7 @@ describe("App adaptive scaffold", () => {
   test("toggles the docked Details pane at large widths", async () => {
     const runtime = await renderApp(1200);
     try {
-      const details = runtime.query<HTMLButtonElement>(
-        "button[aria-label='Details']",
-      );
+      const details = runtime.query<HTMLButtonElement>("button[aria-label='Details']");
       const dock = runtime.query(".gf-dock.is-end");
       expect(dock.classList.contains("is-open")).toBe(true);
 
@@ -581,14 +560,12 @@ describe("App adaptive scaffold", () => {
       const field = runtime.query<HTMLInputElement>(".gf-field");
       field.value = "no-such-course";
       await act(async () => {
-        field.dispatchEvent(
-          new runtime.window.Event("input", { bubbles: true }),
-        );
+        field.dispatchEvent(new runtime.window.Event("input", { bubbles: true }));
       });
 
-      expect(
-        runtime.query(".gf-side-list > .gf-empty").textContent,
-      ).toBe("No matches.");
+      expect(runtime.query(".gf-side-list > .gf-empty").textContent).toBe(
+        "No matches.",
+      );
     } finally {
       await runtime.cleanup();
     }
@@ -597,14 +574,10 @@ describe("App adaptive scaffold", () => {
   test("opens the Course list as a modal drawer below the large threshold", async () => {
     const runtime = await renderApp(1199);
     try {
-      const drawer = runtime.query<HTMLDialogElement>(
-        "dialog.gf-drawer.is-start",
-      );
+      const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer.is-start");
       expect(drawer.open || drawer.hasAttribute("open")).toBe(false);
       expect(drawer.querySelector("#course-sidebar")).not.toBeNull();
-      const courses = runtime.query<HTMLButtonElement>(
-        "button[aria-label='Courses']",
-      );
+      const courses = runtime.query<HTMLButtonElement>("button[aria-label='Courses']");
       courses.focus();
 
       await click(runtime, courses);
@@ -617,9 +590,7 @@ describe("App adaptive scaffold", () => {
         drawer.querySelector("#course-sidebar")?.firstElementChild?.className,
       ).toBe("gf-side-search-wrap");
       expect(drawer.contains(runtime.window.document.activeElement)).toBe(true);
-      expect(
-        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.query(".gf-dock.is-end").classList.contains("is-open")).toBe(true);
 
       await act(async () => {
         runtime.window.dispatchEvent(
@@ -634,9 +605,7 @@ describe("App adaptive scaffold", () => {
       expect(drawer.open || drawer.hasAttribute("open")).toBe(false);
       expect(drawer.querySelector("#course-sidebar")).not.toBeNull();
       expect(runtime.window.document.activeElement).toBe(courses);
-      expect(
-        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.query(".gf-dock.is-end").classList.contains("is-open")).toBe(true);
     } finally {
       await runtime.cleanup();
     }
@@ -702,12 +671,10 @@ describe("App dismissal layers", () => {
       expect(runtime.window.document.activeElement).toBe(
         runtime.query(".gf-status-trigger"),
       );
-      expect(
-        runtime.query(".gf-dock.is-start").classList.contains("is-open"),
-      ).toBe(true);
-      expect(
-        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.query(".gf-dock.is-start").classList.contains("is-open")).toBe(
+        true,
+      );
+      expect(runtime.query(".gf-dock.is-end").classList.contains("is-open")).toBe(true);
     } finally {
       await runtime.cleanup();
     }
@@ -718,15 +685,11 @@ describe("App dismissal layers", () => {
     try {
       await click(runtime, runtime.query("button[aria-label='Help']"));
       await click(runtime, runtime.query(".gf-help-about"));
-      expect(runtime.query(".gf-main").classList.contains("is-about")).toBe(
-        true,
-      );
+      expect(runtime.query(".gf-main").classList.contains("is-about")).toBe(true);
 
       await escape(runtime);
 
-      expect(runtime.query(".gf-main").classList.contains("is-about")).toBe(
-        false,
-      );
+      expect(runtime.query(".gf-main").classList.contains("is-about")).toBe(false);
       expect(runtime.window.document.activeElement).toBe(
         runtime.query("button[aria-label='Help']"),
       );
@@ -741,22 +704,16 @@ describe("App dismissal layers", () => {
       await click(runtime, runtime.query("button[aria-label='Help']"));
       await click(runtime, runtime.query(".gf-help-about"));
 
-      const control = runtime.query<HTMLElement>(
-        "md-switch.gf-about-theme-switch",
-      );
+      const control = runtime.query<HTMLElement>("md-switch.gf-about-theme-switch");
       expect(control.hasAttribute("selected")).toBe(false);
 
       await act(async () => {
-        control.dispatchEvent(
-          new runtime.window.Event("change", { bubbles: true }),
-        );
+        control.dispatchEvent(new runtime.window.Event("change", { bubbles: true }));
       });
       await settle(runtime);
 
       expect(runtime.window.localStorage.getItem("grafit:theme")).toBe("light");
-      expect(runtime.window.document.documentElement.dataset.theme).toBe(
-        "light",
-      );
+      expect(runtime.window.document.documentElement.dataset.theme).toBe("light");
       expect(
         runtime
           .query<HTMLElement>("md-switch.gf-about-theme-switch")
@@ -771,18 +728,12 @@ describe("App dismissal layers", () => {
     const runtime = await renderApp(390);
     try {
       await openOverview(runtime);
-      expect(runtime.query(".gf-main").classList.contains("is-overview")).toBe(
-        true,
-      );
+      expect(runtime.query(".gf-main").classList.contains("is-overview")).toBe(true);
 
       await escape(runtime);
 
-      expect(runtime.query(".gf-main").classList.contains("is-overview")).toBe(
-        false,
-      );
-      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(
-        true,
-      );
+      expect(runtime.query(".gf-main").classList.contains("is-overview")).toBe(false);
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
     } finally {
       await runtime.cleanup();
     }
@@ -857,13 +808,7 @@ describe("App information navigation", () => {
       const railLabels = Array.from(
         runtime.container.querySelectorAll(".gf-rail-item"),
       ).map((item) => item.getAttribute("aria-label"));
-      expect(railLabels).toEqual([
-        "Courses",
-        "Overview",
-        "Search",
-        "Details",
-        "Help",
-      ]);
+      expect(railLabels).toEqual(["Courses", "Overview", "Search", "Details", "Help"]);
       expect(runtime.container.querySelector("button[aria-label='About']")).toBeNull();
       expect(runtime.container.querySelector("#detail-panel")).not.toBeNull();
 
@@ -877,22 +822,24 @@ describe("App information navigation", () => {
       expect(runtime.query(".gf-course-meta").textContent).toBe(
         "Shortcuts and interactions",
       );
-      expect(runtime.container.querySelector(".gf-main > .gf-scroll .gf-help-page")).not.toBeNull();
-      expect(runtime.query("button[aria-label='Help']").getAttribute("aria-pressed")).toBe(
-        "true",
-      );
-      expect(runtime.query("button[aria-label='Help']").classList.contains("is-active")).toBe(
-        true,
-      );
+      expect(
+        runtime.container.querySelector(".gf-main > .gf-scroll .gf-help-page"),
+      ).not.toBeNull();
+      expect(
+        runtime.query("button[aria-label='Help']").getAttribute("aria-pressed"),
+      ).toBe("true");
+      expect(
+        runtime.query("button[aria-label='Help']").classList.contains("is-active"),
+      ).toBe(true);
       expect(runtime.container.querySelector("md-tabs.gf-tabs")).toBeNull();
       expect(runtime.container.querySelector("#help-dialog")).toBeNull();
       expect(runtime.container.querySelector(".gf-matrix-card")).toBeNull();
       const detailDock = runtime.query(".gf-dock.is-end");
       expect(detailDock.classList.contains("is-open")).toBe(false);
       expect(detailDock.hasAttribute("inert")).toBe(true);
-      expect(runtime.query<HTMLButtonElement>("button[aria-label='Details']").disabled).toBe(
-        true,
-      );
+      expect(
+        runtime.query<HTMLButtonElement>("button[aria-label='Details']").disabled,
+      ).toBe(true);
 
       const status = Array.from(
         runtime.container.querySelectorAll(".gf-statusbar-side:first-child .gf-stat"),
@@ -907,7 +854,9 @@ describe("App information navigation", () => {
       expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
       expect(runtime.container.querySelector(".gf-help-page")).toBeNull();
       expect(runtime.container.querySelector("md-tabs.gf-tabs")).not.toBeNull();
-      expect(runtime.query("button[aria-label='Help']").getAttribute("aria-pressed")).toBe("false");
+      expect(
+        runtime.query("button[aria-label='Help']").getAttribute("aria-pressed"),
+      ).toBe("false");
 
       await openOverview(runtime);
       await click(runtime, runtime.query("button[aria-label='Help']"));
@@ -922,9 +871,7 @@ describe("App information navigation", () => {
     const runtime = await renderApp(1340);
     try {
       await click(runtime, runtime.query("button[aria-label='Help']"));
-      expect(runtime.query(".gf-help-about").textContent).toContain(
-        "About Grafit",
-      );
+      expect(runtime.query(".gf-help-about").textContent).toContain("About Grafit");
       await click(runtime, runtime.query(".gf-help-about"));
 
       expect(runtime.query(".gf-main").classList.contains("is-about")).toBe(true);
@@ -932,24 +879,19 @@ describe("App information navigation", () => {
         "About Grafit",
       );
       expect(runtime.container.querySelector(".gf-help-page")).toBeNull();
-      expect(runtime.query("button[aria-label='Help']").getAttribute("aria-pressed")).toBe("false");
-      expect(runtime.query(".gf-about-back").textContent).toContain(
-        "Back to app",
-      );
       expect(
-        runtime.query(".gf-about-back").getAttribute("href"),
-      ).toBe("#app");
+        runtime.query("button[aria-label='Help']").getAttribute("aria-pressed"),
+      ).toBe("false");
+      expect(runtime.query(".gf-about-back").textContent).toContain("Back to app");
+      expect(runtime.query(".gf-about-back").getAttribute("href")).toBe("#app");
       expect(runtime.window.document.activeElement).toBe(
         runtime.query(".gf-about-back"),
       );
       expect(
-        runtime.query<HTMLButtonElement>("button[aria-label='Details']")
-          .disabled,
+        runtime.query<HTMLButtonElement>("button[aria-label='Details']").disabled,
       ).toBe(true);
       const aboutStatus = Array.from(
-        runtime.container.querySelectorAll(
-          ".gf-statusbar-side:first-child .gf-stat",
-        ),
+        runtime.container.querySelectorAll(".gf-statusbar-side:first-child .gf-stat"),
       ).find((item) => item.textContent?.trim() === "about");
       expect(aboutStatus).toBeDefined();
       expect(aboutStatus!.querySelector("svg")).toBeNull();
@@ -1019,7 +961,9 @@ describe("App information navigation", () => {
       expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
       expect(runtime.container.querySelector(".gf-help-page")).toBeNull();
       expect(runtime.container.querySelector("md-tabs.gf-tabs")).not.toBeNull();
-      expect(runtime.query("button[aria-label='Help']").getAttribute("aria-pressed")).toBe("false");
+      expect(
+        runtime.query("button[aria-label='Help']").getAttribute("aria-pressed"),
+      ).toBe("false");
     } finally {
       await runtime.cleanup();
     }
@@ -1051,7 +995,9 @@ describe("App information navigation", () => {
         "Test course",
       );
       expect(tabs.activeTabIndex).toBe(0);
-      expect(runtime.query("button[aria-label='Help']").getAttribute("aria-pressed")).toBe("false");
+      expect(
+        runtime.query("button[aria-label='Help']").getAttribute("aria-pressed"),
+      ).toBe("false");
     } finally {
       await runtime.cleanup();
     }
@@ -1076,9 +1022,7 @@ describe("App information navigation", () => {
       expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
       expect(runtime.container.querySelector(".gf-help-page")).toBeNull();
       expect(runtime.container.querySelector("#detail-panel")).not.toBeNull();
-      expect(
-        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.query(".gf-dock.is-end").classList.contains("is-open")).toBe(true);
       expect(runtime.container.querySelector("#detail-panel")?.textContent).toContain(
         "Second topic",
       );
@@ -1096,13 +1040,9 @@ describe("App cross-course quick switcher", () => {
 
     try {
       await click(runtime, runtime.query("button[aria-label='Search']"));
-      const rows = Array.from(
-        runtime.container.querySelectorAll(".gf-switch-row"),
-      );
+      const rows = Array.from(runtime.container.querySelectorAll(".gf-switch-row"));
 
-      expect(
-        rows[0]?.querySelector(".gf-switch-course")?.textContent,
-      ).toBe("SECOND");
+      expect(rows[0]?.querySelector(".gf-switch-course")?.textContent).toBe("SECOND");
     } finally {
       await runtime.cleanup();
     }
@@ -1119,15 +1059,9 @@ describe("App cross-course quick switcher", () => {
       await click(runtime, row);
       await settle(runtime);
 
-      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(
-        true,
-      );
-      expect(runtime.query(".gf-course-head h1").textContent).toBe(
-        "Test course",
-      );
-      expect(
-        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      expect(runtime.query(".gf-course-head h1").textContent).toBe("Test course");
+      expect(runtime.query(".gf-dock.is-end").classList.contains("is-open")).toBe(true);
       const detail = runtime.query("#detail-panel");
       expect(detail.textContent).toContain("Second topic");
       expect(detail.querySelector(".gf-detail-study")).not.toBeNull();
@@ -1153,12 +1087,10 @@ describe("App cross-course quick switcher", () => {
       await settle(runtime);
       await settle(runtime);
 
-      expect(
-        runtime.query("#detail-panel .gf-detail-title").textContent,
-      ).toBe("Second topic");
-      expect(
-        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.query("#detail-panel .gf-detail-title").textContent).toBe(
+        "Second topic",
+      );
+      expect(runtime.query(".gf-dock.is-end").classList.contains("is-open")).toBe(true);
     } finally {
       await runtime.cleanup();
     }
@@ -1172,35 +1104,21 @@ describe("App cross-course quick switcher", () => {
 
     try {
       await click(runtime, runtime.query("button[aria-label='Help']"));
-      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(
-        true,
-      );
+      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(true);
 
       await click(runtime, runtime.query("button[aria-label='Search']"));
       const row = switcherRow(runtime, "Fourth topic");
-      expect(row.querySelector(".gf-switch-course")?.textContent).toBe(
-        "SECOND",
-      );
-      expect(row.querySelector(".gf-status-icon")?.className).toContain(
-        "is-covered",
-      );
+      expect(row.querySelector(".gf-switch-course")?.textContent).toBe("SECOND");
+      expect(row.querySelector(".gf-status-icon")?.className).toContain("is-covered");
 
       await click(runtime, row);
       await settle(runtime);
       await settle(runtime);
 
-      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(
-        true,
-      );
-      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(
-        false,
-      );
-      expect(runtime.query(".gf-course-head h1").textContent).toBe(
-        "Second course",
-      );
-      expect(
-        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(false);
+      expect(runtime.query(".gf-course-head h1").textContent).toBe("Second course");
+      expect(runtime.query(".gf-dock.is-end").classList.contains("is-open")).toBe(true);
       const detail = runtime.query("#detail-panel");
       expect(detail.querySelector(".gf-detail-title")?.textContent).toBe(
         "Fourth topic",
@@ -1221,16 +1139,12 @@ describe("App Study navigation", () => {
 
     try {
       expect(runtime.container.querySelector("#detail-panel")).not.toBeNull();
-      expect(
-        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.query(".gf-dock.is-end").classList.contains("is-open")).toBe(true);
 
       await click(runtime, runtime.query(".gf-detail-study"));
       await settle(runtime);
 
-      expect(runtime.query(".gf-main").classList.contains("is-study")).toBe(
-        true,
-      );
+      expect(runtime.query(".gf-main").classList.contains("is-study")).toBe(true);
       const detailDock = runtime.query(".gf-dock.is-end");
       expect(detailDock.classList.contains("is-open")).toBe(false);
       expect(detailDock.hasAttribute("inert")).toBe(true);
@@ -1264,9 +1178,7 @@ describe("App Study navigation", () => {
 
     try {
       const detailDock = runtime.query(".gf-dock.is-end");
-      const details = runtime.query<HTMLButtonElement>(
-        "button[aria-label='Details']",
-      );
+      const details = runtime.query<HTMLButtonElement>("button[aria-label='Details']");
 
       await selectView(runtime, 2);
       await settle(runtime);
@@ -1306,9 +1218,7 @@ describe("App panel state restoration", () => {
       const overview = runtime.query<HTMLButtonElement>(
         "button[aria-label='Overview']",
       );
-      const help = runtime.query<HTMLButtonElement>(
-        "button[aria-label='Help']",
-      );
+      const help = runtime.query<HTMLButtonElement>("button[aria-label='Help']");
 
       expect(detailDock.classList.contains("is-open")).toBe(true);
 
@@ -1345,12 +1255,10 @@ describe("App panel state restoration", () => {
 
     try {
       await runtime.setWidth(1200);
-      expect(
-        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
-      ).toBe(true);
-      expect(
-        runtime.query(".gf-dock.is-start").classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.query(".gf-dock.is-end").classList.contains("is-open")).toBe(true);
+      expect(runtime.query(".gf-dock.is-start").classList.contains("is-open")).toBe(
+        true,
+      );
     } finally {
       await runtime.cleanup();
     }
@@ -1360,12 +1268,8 @@ describe("App panel state restoration", () => {
     const runtime = await renderApp(1200);
 
     try {
-      const details = runtime.query<HTMLButtonElement>(
-        "button[aria-label='Details']",
-      );
-      const courses = runtime.query<HTMLButtonElement>(
-        "button[aria-label='Courses']",
-      );
+      const details = runtime.query<HTMLButtonElement>("button[aria-label='Details']");
+      const courses = runtime.query<HTMLButtonElement>("button[aria-label='Courses']");
       const detailDock = () => runtime.query(".gf-dock.is-end");
       const sidebarDock = () => runtime.query(".gf-dock.is-start");
 
@@ -1403,9 +1307,7 @@ describe("App graph inspection", () => {
       await click(runtime, node);
 
       expect(node.getAttribute("aria-pressed")).toBe("true");
-      const drawer = runtime.query<HTMLDialogElement>(
-        "dialog.gf-drawer.is-end",
-      );
+      const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer.is-end");
       expect(drawer.open || drawer.hasAttribute("open")).toBe(false);
       expect(runtime.query("#detail-panel .gf-detail-title").textContent).toBe(
         "Second topic",
@@ -1427,9 +1329,7 @@ describe("App graph inspection", () => {
       await click(runtime, runtime.query("[data-topic-id='two']"));
 
       expect(runtime.container.querySelector("#detail-panel")).not.toBeNull();
-      expect(
-        runtime.query(".gf-dock.is-end").classList.contains("is-open"),
-      ).toBe(true);
+      expect(runtime.query(".gf-dock.is-end").classList.contains("is-open")).toBe(true);
       expect(runtime.container.querySelector("dialog.gf-drawer.is-end")).toBeNull();
     } finally {
       await runtime.cleanup();
@@ -1445,9 +1345,7 @@ describe("App graph inspection", () => {
       expect(row).toBeDefined();
       await click(runtime, row!);
 
-      const drawer = runtime.query<HTMLDialogElement>(
-        "dialog.gf-drawer.is-end",
-      );
+      const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer.is-end");
       expect(row!.getAttribute("aria-selected")).toBe("true");
       expect(drawer.open || drawer.hasAttribute("open")).toBe(false);
       expect(runtime.query("#detail-panel .gf-detail-title").textContent).toBe(
@@ -1467,9 +1365,7 @@ describe("App graph inspection", () => {
   test("opens the closed docked Details pane from a matrix row", async () => {
     const runtime = await renderApp(1200);
     try {
-      const details = runtime.query<HTMLButtonElement>(
-        "button[aria-label='Details']",
-      );
+      const details = runtime.query<HTMLButtonElement>("button[aria-label='Details']");
       const dock = runtime.query(".gf-dock.is-end");
       await click(runtime, details);
       expect(dock.classList.contains("is-open")).toBe(false);
@@ -1505,9 +1401,7 @@ describe("App graph inspection", () => {
 
       expect(event.defaultPrevented).toBe(true);
       expect(dialog.hasAttribute("open")).toBe(false);
-      expect(runtime.query(".gf-main").classList.contains("is-overview")).toBe(
-        true,
-      );
+      expect(runtime.query(".gf-main").classList.contains("is-overview")).toBe(true);
     } finally {
       await runtime.cleanup();
     }
@@ -1583,10 +1477,7 @@ describe("App graph inspection", () => {
 
 describe("App shell rulers", () => {
   test("aligns the course title with scrolling content and removes rail tracking", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const header = css.match(/\.gf-course-head \{([\s\S]*?)\n\}/)?.[1];
     const scroll = css.match(
       /\.gf-main\.is-matrix \.gf-scroll,\n\.gf-main\.is-graph \.gf-scroll \{([\s\S]*?)\n\}/,
@@ -1608,15 +1499,18 @@ describe("App shell rulers", () => {
   });
 
   test("uses one bottom padding for every scrolling view and link height", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const scrollBlocks = [
       css.match(/\.gf-scroll \{([\s\S]*?)\n\}/)?.[1] ?? "",
-      css.match(/\.gf-main\.is-about \.gf-scroll,\n\.gf-main\.is-help \.gf-scroll \{([\s\S]*?)\n\}/)?.[1] ?? "",
-      css.match(/\.gf-main\.is-study \.gf-scroll,\n\.gf-main\.is-overview \.gf-scroll \{([\s\S]*?)\n\}/)?.[1] ?? "",
-      css.match(/\.gf-main\.is-matrix \.gf-scroll,\n\.gf-main\.is-graph \.gf-scroll \{([\s\S]*?)\n\}/)?.[1] ?? "",
+      css.match(
+        /\.gf-main\.is-about \.gf-scroll,\n\.gf-main\.is-help \.gf-scroll \{([\s\S]*?)\n\}/,
+      )?.[1] ?? "",
+      css.match(
+        /\.gf-main\.is-study \.gf-scroll,\n\.gf-main\.is-overview \.gf-scroll \{([\s\S]*?)\n\}/,
+      )?.[1] ?? "",
+      css.match(
+        /\.gf-main\.is-matrix \.gf-scroll,\n\.gf-main\.is-graph \.gf-scroll \{([\s\S]*?)\n\}/,
+      )?.[1] ?? "",
     ];
     const helpAbout = css.match(/\.gf-help-about \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const textLink = css.match(/\.gf-text-link \{([\s\S]*?)\n\}/)?.[1] ?? "";
@@ -1636,10 +1530,7 @@ describe("App shell rulers", () => {
   });
 
   test("aligns empty-state messages with the search field edge", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const empty = css.match(/\n\.gf-empty \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const sidebarEmpty =
       css.match(/\n\.gf-side-list > \.gf-empty \{([\s\S]*?)\n\}/)?.[1] ?? "";
@@ -1649,17 +1540,10 @@ describe("App shell rulers", () => {
   });
 
   test("aligns loading copy and keeps compact alert actions tight", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
 
-    expect(css).toContain(
-      ".gf-detail-loading .gf-footnote {\n  margin-top: 0;\n}",
-    );
-    expect(css).toContain(
-      "padding: var(--gf-space-6) var(--gf-space-12);",
-    );
+    expect(css).toContain(".gf-detail-loading .gf-footnote {\n  margin-top: 0;\n}");
+    expect(css).toContain("padding: var(--gf-space-6) var(--gf-space-12);");
     expect(css).toContain(".gf-mobile-alert .gf-text-link {");
   });
 });
@@ -1669,14 +1553,10 @@ describe("boot error page", () => {
     const runtime = await renderApp(390, { failCourses: true });
 
     try {
-      const page = runtime.container.querySelector(
-        ".gf-status-page.is-error",
-      );
+      const page = runtime.container.querySelector(".gf-status-page.is-error");
       expect(page).not.toBeNull();
       expect(page?.textContent).toContain("Grafit could not be loaded.");
-      expect(page?.textContent).toContain(
-        "Something went wrong while loading Grafit.",
-      );
+      expect(page?.textContent).toContain("Something went wrong while loading Grafit.");
       expect(page?.textContent).not.toContain("Courses unavailable");
       expect(runtime.container.querySelector(".gf-boot.is-error")).toBeNull();
     } finally {
@@ -1687,20 +1567,15 @@ describe("boot error page", () => {
 
 describe("shared page column", () => {
   test("centers all four reading pages on one width token", () => {
-    const css = readFileSync(
-      new URL("../src/index.css", import.meta.url),
-      "utf8",
-    );
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const page = css.match(/\.gf-page \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const wide =
-      css.match(
-        /@media \(min-width: 1600px\) \{[\s\S]*?:root \{([\s\S]*?)\n\}/,
-      )?.[1] ?? "";
+      css.match(/@media \(min-width: 1600px\) \{[\s\S]*?:root \{([\s\S]*?)\n\}/)?.[1] ??
+      "";
     const about = css.match(/\.gf-about \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const reading = css.match(/\.gf-reading-page \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const help = css.match(/\.gf-help-page \{([\s\S]*?)\n\}/)?.[1] ?? "";
-    const progress =
-      css.match(/\.gf-progress-page \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const progress = css.match(/\.gf-progress-page \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(css).toContain("--gf-page-width: 880px");
     expect(page).toContain("width: min(100%, var(--gf-page-width))");

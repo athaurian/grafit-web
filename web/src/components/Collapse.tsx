@@ -9,13 +9,7 @@ interface Props {
   children: ReactNode;
 }
 
-export function Collapse({
-  open,
-  id,
-  className,
-  innerClassName,
-  children,
-}: Props) {
+export function Collapse({ open, id, className, innerClassName, children }: Props) {
   const [rendered, setRendered] = useState(open);
   const [skipEntry, setSkipEntry] = useState(open);
 

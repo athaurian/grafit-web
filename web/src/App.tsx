@@ -81,10 +81,7 @@ function loadProgress(
   }
 }
 
-function saveProgress(
-  courseId: string,
-  statuses: Record<string, Status>,
-): boolean {
+function saveProgress(courseId: string, statuses: Record<string, Status>): boolean {
   try {
     localStorage.setItem(
       progressKey(courseId),
@@ -193,18 +190,15 @@ export default function App() {
         !aboutOpen &&
         desiredDetailOpen(viewModeRef.current),
     );
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- detail mode changes drive the pane reset
   }, [detailMode, overviewOpen, helpOpen, aboutOpen]);
 
   useLayoutEffect(() => {
     if (aboutOpen || !focusReturnOnAboutClose.current) return;
     focusReturnOnAboutClose.current = false;
-    const help = document.querySelector<HTMLButtonElement>(
-      "button[aria-label='Help']",
-    );
+    const help = document.querySelector<HTMLButtonElement>("button[aria-label='Help']");
     const target =
-      help && !help.disabled
-        ? help
-        : document.querySelector<HTMLElement>(".gf-main");
+      help && !help.disabled ? help : document.querySelector<HTMLElement>(".gf-main");
     target?.focus();
   }, [aboutOpen]);
 
@@ -212,13 +206,13 @@ export default function App() {
     if (!tabsElement) return;
     function onChange() {
       const index =
-        (tabsElement as HTMLElement & { activeTabIndex?: number })
-          .activeTabIndex ?? 0;
+        (tabsElement as HTMLElement & { activeTabIndex?: number }).activeTabIndex ?? 0;
       setOverviewOpen(false);
       changeViewMode(VIEW_MODES[index] ?? "matrix");
     }
     tabsElement.addEventListener("change", onChange);
     return () => tabsElement.removeEventListener("change", onChange);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the handler reads the latest view state through refs
   }, [tabsElement]);
 
   useEffect(() => {
@@ -257,10 +251,7 @@ export default function App() {
           Object.fromEntries(
             data.courses.map((item) => [
               item.id,
-              statusesForTopics(
-                item.topic_ids,
-                loadProgress(item.id, item.topic_ids),
-              ),
+              statusesForTopics(item.topic_ids, loadProgress(item.id, item.topic_ids)),
             ]),
           ),
         );
@@ -294,17 +285,12 @@ export default function App() {
         setBootError(null);
         setCourse(data);
         const topicIds = data.topics.map((topic) => topic.id);
-        const initial = statusesForTopics(
-          topicIds,
-          loadProgress(courseId, topicIds),
-        );
+        const initial = statusesForTopics(topicIds, loadProgress(courseId, topicIds));
         setAllStatuses((previous) => ({ ...previous, [courseId]: initial }));
         const queued = pendingTopic.current;
         pendingTopic.current = null;
         setSelectedTopic(
-          queued && topicIds.includes(queued)
-            ? queued
-            : (data.topics[0]?.id ?? ""),
+          queued && topicIds.includes(queued) ? queued : (data.topics[0]?.id ?? ""),
         );
         setChainOnly(false);
       })
@@ -319,8 +305,8 @@ export default function App() {
   const statuses = courseId ? allStatuses[courseId] : undefined;
   const activeCourse = course?.id === courseId ? course : null;
   const activeTopic = activeCourse
-    ? activeCourse.topics.find((topic) => topic.id === selectedTopic) ??
-      activeCourse.topics[0]
+    ? (activeCourse.topics.find((topic) => topic.id === selectedTopic) ??
+      activeCourse.topics[0])
     : null;
   const selectedCourse = courses.find((item) => item.id === courseId) ?? null;
   const contentError = viewError ?? bootError;
@@ -380,14 +366,13 @@ export default function App() {
           return;
         }
         const index = VIEW_MODES.indexOf(viewModeRef.current);
-        changeViewMode(
-          VIEW_MODES[(index + 1) % VIEW_MODES.length] ?? "matrix",
-        );
+        changeViewMode(VIEW_MODES[(index + 1) % VIEW_MODES.length] ?? "matrix");
         return;
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyboard actions read the latest view state through refs
   }, [helpOpen, aboutOpen, overviewOpen, detailMode]);
 
   function handleStatus(topicId: string, status: Status) {
@@ -399,9 +384,7 @@ export default function App() {
     });
   }
 
-  function persistCourses(
-    entries: Record<string, Record<string, Status>>,
-  ) {
+  function persistCourses(entries: Record<string, Record<string, Status>>) {
     let failed = false;
     for (const [id, value] of Object.entries(entries)) {
       if (!saveProgress(id, value)) failed = true;
@@ -649,7 +632,7 @@ export default function App() {
                       ? HELP_ARIA
                       : overviewOpen
                         ? APP_OVERVIEW
-                        : selectedCourse?.name ?? APP_LOADING}
+                        : (selectedCourse?.name ?? APP_LOADING)}
                 </h1>
                 {!aboutOpen && (helpOpen || selectedCourse) && (
                   <div className="gf-course-meta">
@@ -707,23 +690,16 @@ export default function App() {
               (storageError || (!overviewOpen && contentError)) && (
                 <CompactAlert
                   message={
-                    overviewOpen
-                      ? STATUS_NOT_SAVED
-                      : contentError ?? STATUS_NOT_SAVED
+                    overviewOpen ? STATUS_NOT_SAVED : (contentError ?? STATUS_NOT_SAVED)
                   }
                   onRetry={
-                    !overviewOpen && contentError
-                      ? handleContentRetry
-                      : undefined
+                    !overviewOpen && contentError ? handleContentRetry : undefined
                   }
                 />
               )}
 
             {!aboutOpen && helpOpen ? (
-              <HelpPage
-                onOpenAbout={handleOpenAbout}
-                onClose={handleCloseHelp}
-              />
+              <HelpPage onOpenAbout={handleOpenAbout} onClose={handleCloseHelp} />
             ) : !aboutOpen && overviewOpen && selectedCourse ? (
               <OverviewView
                 courses={courses}
@@ -769,10 +745,7 @@ export default function App() {
               </>
             ) : !aboutOpen && !overviewOpen ? (
               contentError ? (
-                <ErrorPane
-                  message={contentError}
-                  onRetry={handleContentRetry}
-                />
+                <ErrorPane message={contentError} onRetry={handleContentRetry} />
               ) : (
                 <CourseViewLoading mode={viewMode} />
               )
@@ -805,10 +778,7 @@ export default function App() {
           aboutOpen={aboutOpen}
           chainOnly={chainOnly}
           pending={
-            !overviewOpen &&
-            !helpOpen &&
-            !aboutOpen &&
-            (viewPending || !activeCourse)
+            !overviewOpen && !helpOpen && !aboutOpen && (viewPending || !activeCourse)
           }
           storageError={storageError}
           error={overviewOpen || helpOpen || aboutOpen ? null : contentError}

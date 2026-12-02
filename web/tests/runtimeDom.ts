@@ -96,10 +96,7 @@ export async function createRuntimeDom(): Promise<RuntimeDom> {
   }
 
   for (const [key, value] of Object.entries(globalValues)) {
-    globalDescriptors.set(
-      key,
-      Object.getOwnPropertyDescriptor(globalThis, key),
-    );
+    globalDescriptors.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
     Object.defineProperty(globalThis, key, {
       configurable: true,
       writable: true,

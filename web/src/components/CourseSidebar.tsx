@@ -1,10 +1,5 @@
 import { useMemo, useState } from "react";
-import {
-  SIDEBAR_ARIA,
-  SIDEBAR_FILTER,
-  SIDEBAR_NO_MATCH,
-  topicCount,
-} from "../strings";
+import { SIDEBAR_ARIA, SIDEBAR_FILTER, SIDEBAR_NO_MATCH, topicCount } from "../strings";
 import type { CourseMeta } from "../types";
 import { Icon } from "./Icon";
 
@@ -26,11 +21,7 @@ export function CourseSidebar({ courses, activeId, onSelect }: Props) {
   }, [courses, filter]);
 
   return (
-    <aside
-      id="course-sidebar"
-      className="gf-sidebar"
-      aria-label={SIDEBAR_ARIA}
-    >
+    <aside id="course-sidebar" className="gf-sidebar" aria-label={SIDEBAR_ARIA}>
       <div className="gf-side-search-wrap">
         <md-outlined-text-field
           class="gf-field"
@@ -66,9 +57,7 @@ export function CourseSidebar({ courses, activeId, onSelect }: Props) {
             </span>
           </button>
         ))}
-        {visible.length === 0 && (
-          <p className="gf-empty">{SIDEBAR_NO_MATCH}</p>
-        )}
+        {visible.length === 0 && <p className="gf-empty">{SIDEBAR_NO_MATCH}</p>}
       </div>
     </aside>
   );
