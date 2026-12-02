@@ -77,13 +77,14 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 
 The shell uses the Material 3 breakpoint scale.
 
-| Width            | Navigation | Course list  | Details      |
-| :--------------- | :--------- | :----------- | :----------- |
-| Below 600px      | Bottom bar | Modal sheet  | Modal sheet  |
-| 600px to 839px   | Rail       | Modal drawer | Modal drawer |
-| 840px to 1199px  | Rail       | Modal drawer | Docked pane  |
-| 1200px and above | Rail       | Docked pane  | Docked pane  |
+| Width            | Navigation               | Course list  | Details      |
+| :--------------- | :----------------------- | :----------- | :----------- |
+| Below 600px      | Bottom rail and view bar | Modal sheet  | Modal sheet  |
+| 600px to 839px   | Rail                     | Modal drawer | Modal drawer |
+| 840px to 1199px  | Rail                     | Modal drawer | Docked pane  |
+| 1200px and above | Rail                     | Docked pane  | Docked pane  |
 
+- Below 600px, Matrix, Graph, and Study are in a fixed bar above the bottom rail, and the chain toggle moves to the course header while its Matrix or Graph view is active
 - Docked panes keep their content at a fixed inline size, animate the dock width and content opacity, set `inert` while closed, and stay mounted so the close transition can finish and the Course list filter state persists across a toggle
 - Panels below their dock thresholds use native `<dialog>` elements that stay mounted, animate opacity, translate, and the scrim on both entry and exit, delay native `close()` until the close transition ends, and restore focus to the opener or a stable fallback
 - The rail toggles both panes at every width and reflects the current open state, and Details stays disabled on Help, About, and Overview

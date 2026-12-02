@@ -85,7 +85,7 @@ export function PreviewShell({
   return (
     <DismissalProvider>
       <div className="gf-app">
-        <div className="gf-workspace">
+        <div className={`gf-workspace${showTabs ? " has-view-bar" : ""}`}>
           <Ribbon
             sidebarOpen={sidebarOpen}
             detailOpen={detailOpen}

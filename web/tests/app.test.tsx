@@ -816,6 +816,9 @@ describe("App information navigation", () => {
       await click(runtime, runtime.query("button[aria-label='Help']"));
 
       expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(true);
+      expect(runtime.query(".gf-workspace").classList.contains("has-view-bar")).toBe(
+        false,
+      );
       expect(runtime.container.querySelector(".gf-course-head h1")?.textContent).toBe(
         "Help",
       );
@@ -852,6 +855,9 @@ describe("App information navigation", () => {
 
       await click(runtime, runtime.query("button[aria-label='Help']"));
       expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      expect(runtime.query(".gf-workspace").classList.contains("has-view-bar")).toBe(
+        true,
+      );
       expect(runtime.container.querySelector(".gf-help-page")).toBeNull();
       expect(runtime.container.querySelector("md-tabs.gf-tabs")).not.toBeNull();
       expect(
@@ -1545,6 +1551,48 @@ describe("App shell rulers", () => {
     expect(css).toContain(".gf-detail-loading .gf-footnote {\n  margin-top: 0;\n}");
     expect(css).toContain("padding: var(--gf-space-6) var(--gf-space-12);");
     expect(css).toContain(".gf-mobile-alert .gf-text-link {");
+  });
+
+  test("moves the view tabs above the mobile rail", () => {
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const pane = css.match(
+      /@media \(max-width: 599px\) \{[\s\S]*?\n {2}\.gf-pane-head \{([\s\S]*?)\n {2}\}/,
+    )?.[1];
+    const workspace = css.match(
+      /\.gf-workspace\.has-view-bar \{([\s\S]*?)\n {2}\}/,
+    )?.[1];
+
+    expect(pane).toBeDefined();
+    expect(workspace).toBeDefined();
+    expect(pane).toContain("position: fixed");
+    expect(pane).toContain("bottom: var(--gf-mobile-nav-height)");
+    expect(pane).toContain("border-top: 1px solid");
+    expect(pane).toContain("background: var(--md-sys-color-surface-container-low)");
+    expect(workspace).toContain(
+      "padding-bottom: calc(var(--gf-mobile-nav-height) + var(--gf-pane-head-height));",
+    );
+    expect(css).toContain(
+      "md-tabs.gf-tabs md-primary-tab {\n    min-width: 0;\n    flex: 1;\n  }",
+    );
+  });
+
+  test("renders a course-header chain toggle for the mobile view bar", async () => {
+    const runtime = await renderApp(1340);
+    try {
+      const mobile = runtime.container.querySelector(
+        ".gf-course-head-actions .gf-chain-toggle-mobile",
+      );
+      const desktop = runtime.container.querySelector(
+        ".gf-pane-actions .gf-chain-toggle-desktop",
+      );
+
+      expect(mobile).not.toBeNull();
+      expect(desktop).not.toBeNull();
+      expect(mobile?.getAttribute("id")).toBeNull();
+      expect(desktop?.getAttribute("id")).toBe("chain-toggle");
+    } finally {
+      await runtime.cleanup();
+    }
   });
 });
 

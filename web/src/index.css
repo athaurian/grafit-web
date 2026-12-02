@@ -802,7 +802,7 @@ md-tabs.gf-tabs md-primary-tab {
   align-items: center;
   gap: var(--gf-space-4);
 }
-#chain-toggle {
+.gf-chain-toggle {
   --md-icon-button-icon-size: 18px;
   --md-icon-button-state-layer-width: var(--gf-control-height-md);
   --md-icon-button-state-layer-height: var(--gf-control-height-md);
@@ -811,10 +811,14 @@ md-tabs.gf-tabs md-primary-tab {
       var(--md-sys-motion-easing-standard),
     color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
 }
-#chain-toggle.is-active {
+.gf-chain-toggle.is-active {
   color: var(--md-sys-color-on-primary-container);
   background: var(--md-sys-color-primary-container);
   border-radius: var(--md-sys-shape-corner-full);
+}
+.gf-chain-toggle-mobile,
+.gf-course-head-actions {
+  display: none;
 }
 
 /* ---------- course header ---------- */
@@ -3257,6 +3261,9 @@ md-dialog.gf-confirm-dialog {
   .gf-workspace {
     padding-bottom: var(--gf-mobile-nav-height);
   }
+  .gf-workspace.has-view-bar {
+    padding-bottom: calc(var(--gf-mobile-nav-height) + var(--gf-pane-head-height));
+  }
   .gf-rail {
     position: fixed;
     top: auto;
@@ -3342,18 +3349,42 @@ md-dialog.gf-confirm-dialog {
     width: 100%;
   }
   .gf-pane-head {
-    gap: var(--gf-space-4);
+    position: fixed;
+    right: 0;
+    bottom: var(--gf-mobile-nav-height);
+    left: 0;
+    z-index: 40;
+    gap: 0;
     padding: 0 var(--gf-space-8);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    border-bottom: 0;
+    background: var(--md-sys-color-surface-container-low);
+  }
+  md-tabs.gf-tabs {
+    flex: 1 1 auto;
+    width: 100%;
   }
   md-tabs.gf-tabs md-primary-tab {
-    min-width: 96px;
+    min-width: 0;
+    flex: 1;
   }
-  .gf-pane-actions md-icon-button {
-    --md-icon-button-state-layer-width: var(--gf-control-height-xl);
-    --md-icon-button-state-layer-height: var(--gf-control-height-xl);
+  .gf-pane-actions {
+    display: none;
   }
   .gf-course-head {
+    align-items: center;
+    gap: var(--gf-space-12);
     padding: var(--gf-space-16);
+  }
+  .gf-course-head-actions {
+    display: flex;
+    align-items: center;
+    flex: none;
+  }
+  .gf-chain-toggle-mobile {
+    display: inline-flex;
+    --md-icon-button-state-layer-width: var(--gf-control-height-xl);
+    --md-icon-button-state-layer-height: var(--gf-control-height-xl);
   }
   .gf-course-head h1 {
     font-size: 22px;

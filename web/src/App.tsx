@@ -587,10 +587,27 @@ export default function App() {
       <DetailLoading />
     );
 
+  const showViewBar = !aboutOpen && !helpOpen && !overviewOpen;
+
+  function renderChainToggle(className: string, id?: string) {
+    return (
+      <md-icon-button
+        id={id}
+        className={`gf-chain-toggle ${className}${chainOnly ? " is-active" : ""}`}
+        title={APP_CHAIN_TITLE}
+        aria-label={APP_CHAIN_TITLE}
+        aria-pressed={chainOnly}
+        onClick={() => setChainOnly((value) => !value)}
+      >
+        <Icon name="center-focus-strong" size={20} />
+      </md-icon-button>
+    );
+  }
+
   return (
     <DismissalProvider>
       <div className="gf-app">
-        <div className="gf-workspace">
+        <div className={`gf-workspace${showViewBar ? " has-view-bar" : ""}`}>
           <Ribbon
             sidebarOpen={sidebarOpen}
             detailOpen={detailOpen}
@@ -646,9 +663,14 @@ export default function App() {
                   </div>
                 )}
               </div>
+              {showViewBar && (viewMode === "matrix" || viewMode === "graph") && (
+                <div className="gf-course-head-actions">
+                  {renderChainToggle("gf-chain-toggle-mobile")}
+                </div>
+              )}
             </header>
 
-            {!aboutOpen && !helpOpen && !overviewOpen && (
+            {showViewBar && (
               <div className="gf-pane-head">
                 <md-tabs
                   ref={setTabsElement}
@@ -670,16 +692,7 @@ export default function App() {
                 </md-tabs>
                 {(viewMode === "matrix" || viewMode === "graph") && (
                   <div className="gf-pane-actions">
-                    <md-icon-button
-                      id="chain-toggle"
-                      className={chainOnly ? "is-active" : undefined}
-                      title={APP_CHAIN_TITLE}
-                      aria-label={APP_CHAIN_TITLE}
-                      aria-pressed={chainOnly}
-                      onClick={() => setChainOnly((value) => !value)}
-                    >
-                      <Icon name="center-focus-strong" size={20} />
-                    </md-icon-button>
+                    {renderChainToggle("gf-chain-toggle-desktop", "chain-toggle")}
                   </div>
                 )}
               </div>
