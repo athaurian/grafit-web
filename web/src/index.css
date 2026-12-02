@@ -2090,18 +2090,6 @@ button.gf-text-link {
   padding: var(--gf-space-4) 0;
   cursor: pointer;
 }
-.gf-help-theme-label {
-  color: var(--md-sys-color-on-surface);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-}
-.gf-help-theme-control {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gf-space-8);
-  flex: none;
-}
 .gf-help-theme-switch {
   flex: none;
 }

@@ -152,24 +152,18 @@ export function HelpPage({ theme, onToggleTheme, onOpenAbout, onClose }: Props) 
         <div className="gf-help-lead">
           <div className="gf-help-top">
             <label className="gf-help-theme-row">
-              <span className="gf-help-theme-label">{HELP_THEME_LABEL}</span>
-              <span className="gf-help-theme-control">
-                <md-switch
-                  className="gf-help-theme-switch"
-                  aria-label={HELP_THEME_LABEL}
-                  selected={theme === "light"}
-                  onChange={() => onToggleTheme(theme === "light" ? "dark" : "light")}
-                />
-                <span
-                  className="gf-help-theme-icon"
-                  data-icon={theme === "light" ? "light-mode" : "dark-mode"}
-                >
-                  <Icon
-                    name={theme === "light" ? "light-mode" : "dark-mode"}
-                    size={20}
-                  />
-                </span>
+              <span
+                className="gf-help-theme-icon"
+                data-icon={theme === "light" ? "light-mode" : "dark-mode"}
+              >
+                <Icon name={theme === "light" ? "light-mode" : "dark-mode"} size={20} />
               </span>
+              <md-switch
+                className="gf-help-theme-switch"
+                aria-label={HELP_THEME_LABEL}
+                selected={theme === "light"}
+                onChange={() => onToggleTheme(theme === "light" ? "dark" : "light")}
+              />
               <span className="gf-sr-only">{HELP_THEME_DESCRIPTION}</span>
             </label>
             <a
