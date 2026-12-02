@@ -122,6 +122,29 @@ describe("AboutPage typography", () => {
   });
 });
 
+describe("AboutPage card spacing", () => {
+  test("matches the leading gap to the 16px card inset", () => {
+    const css = readFileSync(
+      new URL("../src/index.css", import.meta.url),
+      "utf8",
+    );
+    const contributor =
+      css.match(/\n\.gf-contributor \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const heading =
+      css.match(/\n\.gf-about-card-heading \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const reference =
+      css.match(/\n\.gf-about-reference \{([\s\S]*?)\n\}/)?.[1] ?? "";
+
+    expect(contributor).toContain("gap: var(--gf-space-16)");
+    expect(heading).toContain("gap: var(--gf-space-16)");
+    expect(reference).toContain("gap: var(--gf-space-16)");
+    expect(reference).toContain(
+      "padding: var(--gf-space-12) var(--gf-space-16)",
+    );
+    expect(css.match(/\.gf-contributor \{/g)).toHaveLength(1);
+  });
+});
+
 describe("AboutPage references", () => {
   test("credits external reference projects with safe links", () => {
     const markup = renderAbout();

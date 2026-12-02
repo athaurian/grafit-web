@@ -987,7 +987,7 @@ md-tabs.gf-tabs md-primary-tab {
 .gf-warning {
   display: flex;
   align-items: flex-start;
-  gap: var(--gf-space-12);
+  gap: var(--gf-space-16);
   margin: var(--gf-space-12) 0;
   padding: var(--gf-space-16);
   border-radius: var(--md-sys-shape-corner-medium);
@@ -1870,7 +1870,7 @@ button.gf-text-link {
 .gf-about-card-heading {
   display: flex;
   align-items: center;
-  gap: var(--gf-space-12);
+  gap: var(--gf-space-16);
   margin-bottom: var(--gf-space-16);
 }
 .gf-about-limitations ul {
@@ -1888,7 +1888,7 @@ button.gf-text-link {
 .gf-contributor {
   display: flex;
   align-items: center;
-  gap: var(--gf-space-12);
+  gap: var(--gf-space-16);
   min-width: 0;
 }
 .gf-contributor-avatar {
@@ -1961,9 +1961,9 @@ button.gf-text-link {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--gf-space-12);
+  gap: var(--gf-space-16);
   min-width: 0;
-  padding: var(--gf-space-12) var(--gf-space-14);
+  padding: var(--gf-space-12) var(--gf-space-16);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-medium);
   color: var(--md-sys-color-on-surface);
@@ -2998,7 +2998,7 @@ md-dialog.gf-confirm-dialog {
   display: flex;
   align-items: center;
   gap: var(--gf-space-12);
-  padding: var(--gf-space-8) var(--gf-space-16);
+  padding: var(--gf-space-8) var(--gf-space-12);
   border: 0;
   border-radius: var(--md-sys-shape-corner-small);
   background: transparent;
@@ -3386,9 +3386,6 @@ md-dialog.gf-confirm-dialog {
   }
   .gf-about-contributors h2 {
     margin-bottom: var(--gf-heading-gap);
-  }
-  .gf-contributor {
-    gap: var(--gf-space-8);
   }
   .gf-contributor-avatar {
     width: 40px;

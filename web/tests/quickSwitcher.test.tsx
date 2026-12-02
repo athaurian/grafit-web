@@ -63,6 +63,19 @@ function rect(top: number, bottom: number): DOMRect {
   } as DOMRect;
 }
 
+describe("QuickSwitcher row spacing", () => {
+  test("matches the leading icon gap to the row inset", () => {
+    const css = readFileSync(
+      new URL("../src/index.css", import.meta.url),
+      "utf8",
+    );
+    const row = css.match(/\n\.gf-switch-row \{([\s\S]*?)\n\}/)?.[1] ?? "";
+
+    expect(row).toContain("gap: var(--gf-space-12)");
+    expect(row).toContain("padding: var(--gf-space-8) var(--gf-space-12)");
+  });
+});
+
 describe("QuickSwitcher topic labels", () => {
   test("shows polished labels for curated topics and original labels otherwise", () => {
     const markup = renderToStaticMarkup(

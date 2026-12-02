@@ -106,6 +106,7 @@ The shell uses the Material 3 breakpoint scale.
 - Material Web components supply the interactive UI controls
 - Material 3 system tokens define the visual design
 - Shared semantic type roles define hierarchy across pages and components
+- Cards and list rows pair the gap after a leading visual with their leading inset. A 16px inset uses a 16px gap, and a 12px inset uses 12px
 - Subsetted Adwaita Sans and Adwaita Mono are bundled locally
 - The app follows the system color scheme until a choice is saved in localStorage, then applies that theme through `:root[data-theme]`
 - M3 color roles and study pill tones have dark and light token values, and About renders a light mode switch with a matching favicon
@@ -262,6 +263,7 @@ Overview is a rail destination that presents browser-local progress across every
 - Opening About focuses the Back link
 - The Back link or Escape returns focus to the Help control
 - Ctrl+G from About returns to Matrix and focus to the Help control
+- Contributor avatar, Disclaimer icon, and attribution icons use a 16px gap that matches the card inset
 - CourseViz uses its bundled 256x256 transparent favicon in Attributions
 - Attribution cards show the project name and description without a visible URL, and each card remains the outbound link
 

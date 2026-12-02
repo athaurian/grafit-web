@@ -183,12 +183,14 @@ describe("SummaryAlerts marker", () => {
     const bullet = css.match(/\.gf-warning-bullet \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const text = css.match(/\.gf-warning-text \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const icon = css.match(/\.gf-warning svg \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const warning = css.match(/\.gf-warning \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(bullet).toContain("width: 16px");
     expect(bullet).toContain("font-size: 14px");
     expect(bullet).toContain("line-height: 20px");
     expect(bullet).not.toContain("margin-top");
     expect(text).toContain("flex: 1");
+    expect(warning).toContain("gap: var(--gf-space-16)");
     expect(css).toContain(
       ".gf-warning {\n  display: flex;\n  align-items: flex-start;",
     );
