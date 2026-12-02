@@ -6,14 +6,14 @@ import re
 import runpy
 from pathlib import Path
 
+import pytest
+
 from grafit_engine import load_course, validate
 from paths import ROOT
 
 DATASET = ROOT / "data" / "courses" / "dm1.json"
 BUILDER = ROOT / "scripts" / "build_dm1_dataset.py"
-INVENTORY = (
-    ROOT / "research" / "inventories" / "matematika-diskrit-1-files.csv"
-)
+INVENTORY = ROOT / "research" / "inventories" / "matematika-diskrit-1-files.csv"
 COURSE_LINKS = (
     ROOT / "research" / "inventories" / "matematika-diskrit-1-course-links.json"
 )
@@ -59,6 +59,10 @@ def test_builder_output_matches_the_dataset():
     assert builder["build"]() == read_dataset()
 
 
+@pytest.mark.skipif(
+    not INVENTORY.exists(),
+    reason="the ignored local research inventory is required",
+)
 def test_duplicate_cardinality_decks_collapse_to_one_assigned_key():
     duplicates = [
         row
@@ -85,6 +89,10 @@ def test_duplicate_cardinality_decks_collapse_to_one_assigned_key():
     assert raw["course"]["unassigned_materials"] == []
 
 
+@pytest.mark.skipif(
+    not INVENTORY.exists(),
+    reason="the ignored local research inventory is required",
+)
 def test_every_slide_key_has_verified_page_bounds():
     rows = sorted(read_rows("slides"), key=lambda row: row["file"])
     expected = {}
@@ -104,11 +112,14 @@ def test_every_slide_key_has_verified_page_bounds():
         if key.startswith("slide:")
     }
     assert set(assigned) == set(expected)
-    assert sum(
-        key.startswith("slide:")
-        for reference in references(read_dataset()).values()
-        for key in reference["material_keys"]
-    ) == 34
+    assert (
+        sum(
+            key.startswith("slide:")
+            for reference in references(read_dataset()).values()
+            for key in reference["material_keys"]
+        )
+        == 34
+    )
 
     for key, row in expected.items():
         pages = int(row["pages"])
@@ -130,6 +141,10 @@ def test_every_slide_key_has_verified_page_bounds():
         assert len(reference["slide_file_titles"]) == len(slide_keys)
 
 
+@pytest.mark.skipif(
+    not INVENTORY.exists() or not COURSE_LINKS.exists(),
+    reason="the ignored local research inventories are required",
+)
 def test_current_practice_evidence_excludes_solutions_and_exams():
     practice = read_rows("practice")
     exams = read_rows("exams")
@@ -148,15 +163,11 @@ def test_current_practice_evidence_excludes_solutions_and_exams():
     }
     assert current_practice == set(CURRENT_PRACTICE_FILES)
 
-    solution_folder = next(
-        item for item in links["items"] if item["id"] == "225047"
-    )
+    solution_folder = next(item for item in links["items"] if item["id"] == "225047")
     folder_solutions = {file["name"] for file in solution_folder["files"]}
     assert len(folder_solutions) == 6
     assert folder_solutions == {
-        row["source_name"]
-        for row in practice
-        if row["source_id"] == "225047"
+        row["source_name"] for row in practice if row["source_id"] == "225047"
     }
 
     raw = read_dataset()
@@ -168,8 +179,7 @@ def test_current_practice_evidence_excludes_solutions_and_exams():
     assert len(supporting) == 11
     assert all(material["kind"] == "practice" for material in supporting)
     assert all(
-        re.fullmatch(r"practice:md1-\d{3}", material["key"])
-        for material in supporting
+        re.fullmatch(r"practice:md1-\d{3}", material["key"]) for material in supporting
     )
     assert all(
         marker not in material["title"].lower()
@@ -233,18 +243,13 @@ def test_current_practice_pointers_match_verified_topic_mappings():
     for node in raw["nodes"]:
         reference = node["reference"]
         practice_keys = [
-            key
-            for key in reference["material_keys"]
-            if key.startswith("practice:")
+            key for key in reference["material_keys"] if key.startswith("practice:")
         ]
         assert practice_keys == [
-            material["key"]
-            for material in reference["supporting_materials"]
+            material["key"] for material in reference["supporting_materials"]
         ]
         slide_keys.extend(
-            key
-            for key in reference["material_keys"]
-            if key.startswith("slide:")
+            key for key in reference["material_keys"] if key.startswith("slide:")
         )
         for material in reference["supporting_materials"]:
             assert material["key"] not in actual
@@ -401,12 +406,9 @@ def test_draft_status_and_reference_contract_are_preserved():
         assert reference["publication_ready"] is False
         assert reference["question_codes"] == []
         assert reference["lab_topic"] is None
-        assert len(reference["material_keys"]) == len(
-            set(reference["material_keys"])
-        )
+        assert len(reference["material_keys"]) == len(set(reference["material_keys"]))
         assert {
-            material["key"]
-            for material in reference["supporting_materials"]
+            material["key"] for material in reference["supporting_materials"]
         } <= set(reference["material_keys"])
         assert all(
             material["kind"] == "practice"
@@ -423,10 +425,7 @@ def dm1_archive_claims_text(raw: dict) -> str:
         "course": {
             "unassigned_materials": raw["course"]["unassigned_materials"],
         },
-        "nodes": [
-            {"reference": node["reference"]}
-            for node in raw["nodes"]
-        ],
+        "nodes": [{"reference": node["reference"]} for node in raw["nodes"]],
     }
     return json.dumps(archive, ensure_ascii=False).lower()
 

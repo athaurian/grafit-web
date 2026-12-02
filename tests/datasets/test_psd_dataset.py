@@ -7,6 +7,7 @@ import runpy
 from collections import Counter
 
 import jsonschema
+import pytest
 
 from grafit_engine import discover_courses, load_course, validate
 from paths import ROOT
@@ -14,17 +15,9 @@ from paths import ROOT
 DATASET = ROOT / "data" / "courses" / "psd.json"
 BUILDER = ROOT / "scripts" / "build_psd_dataset.py"
 SCHEMA = ROOT / "data" / "courses" / "course.schema.json"
-FILES_CSV = (
-    ROOT
-    / "research"
-    / "inventories"
-    / "pengantar-sistem-digital-files.csv"
-)
+FILES_CSV = ROOT / "research" / "inventories" / "pengantar-sistem-digital-files.csv"
 COURSE_LINKS = (
-    ROOT
-    / "research"
-    / "inventories"
-    / "pengantar-sistem-digital-course-links.json"
+    ROOT / "research" / "inventories" / "pengantar-sistem-digital-course-links.json"
 )
 
 EXPECTED_WEEKS = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15]
@@ -103,6 +96,10 @@ def _references() -> dict[str, dict]:
     return {node["id"]: node["reference"] for node in _raw()["nodes"]}
 
 
+@pytest.mark.skipif(
+    not FILES_CSV.exists() or not COURSE_LINKS.exists(),
+    reason="the ignored local research inventories are required",
+)
 def test_psd_source_inventory_contract():
     with FILES_CSV.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
@@ -128,6 +125,10 @@ def test_psd_source_inventory_contract():
     assert links["counts"]["url"] == 12
 
 
+@pytest.mark.skipif(
+    not FILES_CSV.exists(),
+    reason="the ignored local file inventory is required",
+)
 def test_psd_builder_matches_the_committed_dataset():
     builder = runpy.run_path(str(BUILDER))
     assert builder["build"]() == _raw()
@@ -164,9 +165,7 @@ def test_psd_course_metadata_and_weekly_order():
             "reference",
             "study",
         }
-        assert re.fullmatch(
-            r"psd-w\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*", node["id"]
-        )
+        assert re.fullmatch(r"psd-w\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*", node["id"])
         assert node["id"].startswith(f"psd-w{node['week']:02d}-")
         assert set(node["reference"]) == {
             "availability",
@@ -194,9 +193,7 @@ def test_psd_mixed_term_caveat_is_preserved():
 def test_psd_authored_learning_progression():
     raw = _raw()
     weeks = {node["id"]: node["week"] for node in raw["nodes"]}
-    links = [
-        (weeks[edge["from"]], weeks[edge["to"]]) for edge in raw["edges"]
-    ]
+    links = [(weeks[edge["from"]], weeks[edge["to"]]) for edge in raw["edges"]]
     assert tuple(links) == EXPECTED_LEARNING_LINKS
     assert len(raw["edges"]) == 26
 
@@ -218,11 +215,7 @@ def test_psd_learning_graph_is_complete_connected_forward_and_acyclic():
     )
     roots = [topic_id for topic_id, sources in incoming.items() if not sources]
     assert roots == [EXPECTED_ROOT_ID]
-    assert all(
-        incoming[topic_id]
-        for topic_id in weeks
-        if topic_id != EXPECTED_ROOT_ID
-    )
+    assert all(incoming[topic_id] for topic_id in weeks if topic_id != EXPECTED_ROOT_ID)
 
     reached = {EXPECTED_ROOT_ID}
     pending = [EXPECTED_ROOT_ID]
@@ -251,21 +244,18 @@ def test_psd_prerequisites_mirror_incoming_edge_order():
     expected = {node["id"]: [] for node in raw["nodes"]}
     for edge in raw["edges"]:
         expected[edge["to"]].append(edge["from"])
-    assert {
-        node["id"]: node["prerequisites"] for node in raw["nodes"]
-    } == expected
+    assert {node["id"]: node["prerequisites"] for node in raw["nodes"]} == expected
 
     course = load_course(DATASET)
-    assert {
-        topic.id: topic.prerequisites for topic in course.topics
-    } == {topic_id: tuple(sources) for topic_id, sources in expected.items()}
+    assert {topic.id: topic.prerequisites for topic in course.topics} == {
+        topic_id: tuple(sources) for topic_id, sources in expected.items()
+    }
 
 
 def test_psd_edge_metadata_is_illustrative_and_unaudited():
     raw = _raw()
     assert all(
-        set(edge) == {"from", "to", "basis", "audit_status"}
-        for edge in raw["edges"]
+        set(edge) == {"from", "to", "basis", "audit_status"} for edge in raw["edges"]
     )
     assert all(
         edge["basis"] == "team_proposal_illustrative"
@@ -300,13 +290,9 @@ def test_psd_runtime_learning_progression_is_structurally_valid():
 def test_psd_material_keys_are_complete_unique_and_disjoint():
     raw = _raw()
     assigned = [
-        key
-        for node in raw["nodes"]
-        for key in node["reference"]["material_keys"]
+        key for node in raw["nodes"] for key in node["reference"]["material_keys"]
     ]
-    unassigned = [
-        material["key"] for material in raw["course"]["unassigned_materials"]
-    ]
+    unassigned = [material["key"] for material in raw["course"]["unassigned_materials"]]
     assert len(assigned) == len(set(assigned)) == 29
     assert len(unassigned) == len(set(unassigned)) == 0
     assert set(assigned) | set(unassigned) == EXPECTED_MATERIAL_KEYS
@@ -319,9 +305,7 @@ def test_psd_material_keys_are_complete_unique_and_disjoint():
 
 def test_psd_weekly_material_mappings():
     references = _references()
-    assert references["psd-w01-digital-systems-and-information"][
-        "material_keys"
-    ] == [
+    assert references["psd-w01-digital-systems-and-information"]["material_keys"] == [
         "slide:216105",
         "slide:216106",
         "slide:psd-session-01",
@@ -343,37 +327,32 @@ def test_psd_weekly_material_mappings():
     assert week2["location_label"] == (
         "Introduction to Digital Systems / Slides and Materials"
     )
-    assert references["psd-w03-binary-logic-and-optimization"][
-        "material_keys"
-    ] == [
+    assert references["psd-w03-binary-logic-and-optimization"]["material_keys"] == [
         "slide:216151",
         "slide:psd-session-05",
         "slide:psd-session-06",
         "lab:216175",
     ]
-    assert references["psd-w07-arithmetic-functions-and-review"][
-        "material_keys"
-    ] == [
+    assert references["psd-w07-arithmetic-functions-and-review"]["material_keys"] == [
         "slide:psd-session-13",
         "slide:psd-session-14",
     ]
     assert references["psd-w11-sequential-design-project"]["material_keys"] == [
         "lab:216261"
     ]
-    assert references["psd-w12-registers-and-register-transfers"][
+    assert references["psd-w12-registers-and-register-transfers"]["material_keys"] == [
+        "slide:216282",
+        "lab:216276",
+    ]
+    assert references["psd-w13-microoperations-shift-registers-and-counters"][
         "material_keys"
-    ] == ["slide:216282", "lab:216276"]
-    assert references[
-        "psd-w13-microoperations-shift-registers-and-counters"
-    ]["material_keys"] == ["slide:216265"]
+    ] == ["slide:216265"]
 
 
 def test_psd_supporting_materials_are_explicit_and_runtime_safe():
     raw = _raw()
     assert [
-        node["id"]
-        for node in raw["nodes"]
-        if node["reference"]["supporting_materials"]
+        node["id"] for node in raw["nodes"] if node["reference"]["supporting_materials"]
     ] == ["psd-w02-floating-point-numbers"]
     assert all(
         isinstance(node["reference"]["supporting_materials"], list)
@@ -396,17 +375,13 @@ def test_psd_reference_pointers_match_titles_and_labs():
         slide_keys = [
             key for key in reference["material_keys"] if key.startswith("slide:")
         ]
-        lab_keys = [
-            key for key in reference["material_keys"] if key.startswith("lab:")
-        ]
+        lab_keys = [key for key in reference["material_keys"] if key.startswith("lab:")]
         supporting_keys = [
             material["key"] for material in reference["supporting_materials"]
         ]
         assert len(slide_keys) == len(reference["slide_file_titles"])
         assert len(lab_keys) == (1 if reference["lab_topic"] else 0)
-        assert len(reference["material_keys"]) == len(
-            set(reference["material_keys"])
-        )
+        assert len(reference["material_keys"]) == len(set(reference["material_keys"]))
         assert len(supporting_keys) == len(set(supporting_keys))
         assert set(supporting_keys) <= set(reference["material_keys"])
         assert all(
@@ -444,10 +419,7 @@ def test_psd_display_metadata_is_sanitized_english():
         raw["course"]["name"],
         raw["course"]["term"],
         raw["course"]["source_scope_label"],
-        *(
-            material["title"]
-            for material in raw["course"]["unassigned_materials"]
-        ),
+        *(material["title"] for material in raw["course"]["unassigned_materials"]),
     ]
     for node in raw["nodes"]:
         reference = node["reference"]
@@ -457,10 +429,7 @@ def test_psd_display_metadata_is_sanitized_english():
                 node["sub_cpmk"],
                 reference["provenance"],
                 *reference["slide_file_titles"],
-                *(
-                    material["title"]
-                    for material in reference["supporting_materials"]
-                ),
+                *(material["title"] for material in reference["supporting_materials"]),
             ]
         )
         if reference["location_label"] is not None:
@@ -475,10 +444,7 @@ def psd_archive_claims_text(raw: dict) -> str:
         "course": {
             "unassigned_materials": raw["course"]["unassigned_materials"],
         },
-        "nodes": [
-            {"reference": node["reference"]}
-            for node in raw["nodes"]
-        ],
+        "nodes": [{"reference": node["reference"]} for node in raw["nodes"]],
     }
     return json.dumps(archive, ensure_ascii=False).lower()
 
