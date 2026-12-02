@@ -992,7 +992,7 @@ describe("DagView SSR", () => {
       [edge("root", "covered"), edge("covered", "partial"), edge("partial", "missing")],
     );
     const markup = renderDag(value, {
-      selectedTopic: "isolated",
+      selectedTopic: "",
       statuses: {
         root: "Covered",
         covered: "Partial",
@@ -1398,7 +1398,15 @@ describe("DagView runtime", () => {
       );
       const root = runtime.query<SVGGElement>('[data-topic-id="root"]');
       const branch = runtime.query<SVGGElement>('[data-topic-id="branch"]');
+      const left = runtime.query<SVGGElement>('[data-topic-id="left"]');
+      const right = runtime.query<SVGGElement>('[data-topic-id="right"]');
+      const outside = runtime.query<SVGGElement>('[data-topic-id="outside"]');
       expect(relationships()).toEqual(selectedRelationships);
+      expect(root.classList.contains("is-dimmed")).toBe(false);
+      expect(branch.classList.contains("is-dimmed")).toBe(false);
+      expect(outside.classList.contains("is-dimmed")).toBe(false);
+      expect(left.classList.contains("is-dimmed")).toBe(true);
+      expect(right.classList.contains("is-dimmed")).toBe(true);
 
       await act(async () => {
         branch.dispatchEvent(
@@ -1419,6 +1427,11 @@ describe("DagView runtime", () => {
         );
       });
       expect(relationships()).toEqual(selectedRelationships);
+      expect(root.classList.contains("is-dimmed")).toBe(false);
+      expect(branch.classList.contains("is-dimmed")).toBe(false);
+      expect(outside.classList.contains("is-dimmed")).toBe(false);
+      expect(left.classList.contains("is-dimmed")).toBe(true);
+      expect(right.classList.contains("is-dimmed")).toBe(true);
 
       await act(async () => {
         branch.focus();
@@ -1431,6 +1444,11 @@ describe("DagView runtime", () => {
         branch.blur();
       });
       expect(relationships()).toEqual(selectedRelationships);
+      expect(root.classList.contains("is-dimmed")).toBe(false);
+      expect(branch.classList.contains("is-dimmed")).toBe(false);
+      expect(outside.classList.contains("is-dimmed")).toBe(false);
+      expect(left.classList.contains("is-dimmed")).toBe(true);
+      expect(right.classList.contains("is-dimmed")).toBe(true);
     } finally {
       await runtime.cleanup();
     }

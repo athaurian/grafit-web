@@ -412,15 +412,16 @@ export function DagView({
   const [hoveredTopic, setHoveredTopic] = useState<string | null>(null);
   const [focusedTopic, setFocusedTopic] = useState<string | null>(null);
   const activeTopic = hoveredTopic ?? focusedTopic;
-  const activeTopicIds = useMemo(() => {
-    if (activeTopic === null) return null;
-    const ids = new Set([activeTopic]);
+  const focusTopic = activeTopic ?? (selectedGraphNode ? selectedTopic : null);
+  const focusTopicIds = useMemo(() => {
+    if (focusTopic === null) return null;
+    const ids = new Set([focusTopic]);
     for (const edge of course.edges) {
-      if (edge.source === activeTopic) ids.add(edge.target);
-      if (edge.target === activeTopic) ids.add(edge.source);
+      if (edge.source === focusTopic) ids.add(edge.target);
+      if (edge.target === focusTopic) ids.add(edge.source);
     }
     return ids;
-  }, [activeTopic, course.edges]);
+  }, [focusTopic, course.edges]);
 
   const chain = useMemo(() => new Set(Object.keys(view.chain)), [view.chain]);
 
@@ -1066,24 +1067,18 @@ export function DagView({
     if (chainOnly) {
       return edge.target === selectedTopic && edgeInChain(edge);
     }
-    const incident =
-      activeTopic === null ||
-      edge.source === activeTopic ||
-      edge.target === activeTopic;
-    return activeTopic === null
-      ? edge.source === selectedTopic || edge.target === selectedTopic
-      : incident;
+    if (focusTopic === null) {
+      return edge.source === selectedTopic || edge.target === selectedTopic;
+    }
+    return edge.source === focusTopic || edge.target === focusTopic;
   }
 
   function edgeDimmed(edge: (typeof graphLayout.edges)[number]): boolean {
     if (chainOnly) {
       return !edgeInChain(edge);
     }
-    const incident =
-      activeTopic === null ||
-      edge.source === activeTopic ||
-      edge.target === activeTopic;
-    return !incident;
+    if (focusTopic === null) return false;
+    return edge.source !== focusTopic && edge.target !== focusTopic;
   }
 
   // Cover the viewport at the zoom floor so the grid never ends while panning.
@@ -1102,7 +1097,7 @@ export function DagView({
     width: gridSpan,
     height: gridSpan,
   };
-  const relationshipTopic = activeTopic ?? selectedTopic;
+  const relationshipTopic = focusTopic ?? selectedTopic;
   const renderGroups = groupEdgeSegments(graphLayout.segments, (edge) => {
     const selected = edgeSelected(edge);
     return {
@@ -1210,7 +1205,7 @@ export function DagView({
                 !isSelected &&
                 (chainOnly
                   ? !inChain
-                  : activeTopicIds !== null && !activeTopicIds.has(topic.id));
+                  : focusTopicIds !== null && !focusTopicIds.has(topic.id));
               const prerequisites = view.prerequisites[topic.id] ?? [];
               const dependents = view.dependents[topic.id] ?? [];
               const relationshipDescriptions =
