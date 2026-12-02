@@ -63,6 +63,11 @@ function contrast(first: string, second: string): number {
   );
 }
 
+function lstar(color: string): number {
+  const value = luminance(color);
+  return value > 216 / 24389 ? 116 * Math.cbrt(value) - 16 : (24389 / 27) * value;
+}
+
 function blend(foreground: string, background: string, alpha: number): string {
   const foregroundRgb = rgb(foreground);
   const backgroundRgb = rgb(background);
@@ -128,6 +133,15 @@ const rolePairs: Array<[string, string]> = [
   ["--md-sys-color-inverse-primary", "--md-sys-color-inverse-surface"],
 ];
 
+const surfaceRoles = [
+  "--md-sys-color-surface-container-lowest",
+  "--md-sys-color-surface",
+  "--md-sys-color-surface-container-low",
+  "--md-sys-color-surface-container",
+  "--md-sys-color-surface-container-high",
+  "--md-sys-color-surface-container-highest",
+];
+
 const pillNames = [
   "book",
   "textbook",
@@ -157,6 +171,34 @@ describe("theme contrast", () => {
             `${mode} ${foregroundToken} on ${backgroundToken} is ${ratio.toFixed(2)} to 1`,
           );
         }
+      }
+    }
+  });
+
+  test("keeps the surface container scale distinct and monotonic", () => {
+    for (const [mode, source] of modes) {
+      const values = surfaceRoles.map((name) => lstar(token(source, name)));
+      const direction = Math.sign(values[values.length - 1] - values[0]);
+      if (direction === 0) {
+        throw new Error(`${mode} surface roles have no tonal range`);
+      }
+      for (let index = 1; index < values.length; index += 1) {
+        const delta = values[index] - values[index - 1];
+        if (Math.sign(delta) !== direction) {
+          throw new Error(`${mode} ${surfaceRoles[index]} breaks surface role order`);
+        }
+        if (Math.abs(delta) < 1.5) {
+          throw new Error(
+            `${mode} ${surfaceRoles[index - 1]} to ${surfaceRoles[index]} is ${Math.abs(delta).toFixed(2)} L*`,
+          );
+        }
+      }
+      const surface = lstar(token(source, "--md-sys-color-surface"));
+      const low = lstar(token(source, "--md-sys-color-surface-container-low"));
+      if (Math.abs(low - surface) < 2) {
+        throw new Error(
+          `${mode} surface-container-low is ${Math.abs(low - surface).toFixed(2)} L* from surface`,
+        );
       }
     }
   });

@@ -151,6 +151,7 @@ The shell uses the Material 3 breakpoint scale.
 
 - System roles use exact M3 HCT tones with each color family's existing hue and chroma
 - Text role pairs meet 4.5:1 in both themes
+- Surface container roles stay distinct and monotonic, and the `surface` to `surface-container-low` step is at least 2 L*
 - The graph grid uses `--gf-dag-grid-color` at a 2:1 floor against `surface-container-lowest`
 - The base graph edge uses `--gf-dag-edge-base` at a 3:1 floor against `surface-container-lowest`
 - Source pills use a 12% tint and meet 4.5:1 in both themes
