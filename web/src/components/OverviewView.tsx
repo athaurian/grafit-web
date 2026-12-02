@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MdDialog } from "@material/web/dialog/dialog.js";
 import { api } from "../lib/api";
 import { getDialogCloseAnimation, getDialogOpenAnimation } from "../theme/dialogMotion";
+import { Scrim, useDialogScrim } from "./Scrim";
 import {
   buildExportRequest,
   combineCourseProgress,
@@ -70,6 +71,7 @@ export function OverviewView({
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
+  const scrimOpen = useDialogScrim(confirmation !== null, dialogRef);
 
   useDismissLayer(true, onClose);
   const courseProgress = summarizeCourseProgress(courses, statusesByCourse);
@@ -172,6 +174,7 @@ export function OverviewView({
 
   return (
     <div className="gf-scroll" role="region" aria-label={PROGRESS_ARIA}>
+      <Scrim open={scrimOpen} scope="modal" />
       <article className="gf-page gf-progress-page">
         <section aria-labelledby="progress-overall-title">
           <div className="gf-progress-section-head">

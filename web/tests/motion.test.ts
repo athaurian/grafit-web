@@ -107,10 +107,8 @@ describe("motion tokens", () => {
     expect(drawer).toContain("opacity var(--gf-panel-duration)");
     expect(drawer).toContain("translate var(--gf-panel-duration)");
     expect(css).toContain(".gf-drawer:not(.is-open)");
-    expect(css).toContain(".gf-drawer:not(.is-open)::backdrop");
     expect(css).toContain(".gf-drawer[open].is-start");
     expect(css).toContain(".gf-drawer[open].is-end");
-    expect(css).toContain(".gf-drawer[open]::backdrop");
 
     const dock = css.match(/\n\.gf-dock \{([\s\S]*?)\n\}/)?.[1] ?? "";
     expect(dock).toContain("width: 0");

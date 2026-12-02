@@ -336,12 +336,16 @@ describe("OverviewView confirmations", () => {
       );
       expect(runtime.query(".gf-dialog-confirm").textContent).toBe("Confirm");
       expect(button.textContent).toContain("Reset all progress");
+      const scrim = runtime.window.document.querySelector(".gf-scrim.is-modal");
+      expect(scrim).not.toBeNull();
+      expect(scrim!.classList.contains("is-open")).toBe(true);
 
       await act(async () => {
         runtime.query<HTMLElement>(".gf-dialog-cancel").click();
       });
       expect(reset).toBe(0);
       expect(closed).toBe(1);
+      expect(scrim!.classList.contains("is-open")).toBe(false);
       expect(runtime.container.querySelector(".gf-msg")).toBeNull();
       expect(runtime.query("#progress-confirm-title").textContent).toBe(
         "Reset all progress?",

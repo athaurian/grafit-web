@@ -17,6 +17,7 @@ import type { CourseMeta, Status } from "../types";
 import { polishedTopicLabel } from "../graph/dagLabels";
 import { useDismissLayer } from "./DismissalProvider";
 import { Icon } from "./Icon";
+import { Scrim, useDialogScrim } from "./Scrim";
 import { StatusIcon } from "./StatusIcon";
 
 interface Props {
@@ -104,6 +105,7 @@ export function QuickSwitcher({
   const [moreAbove, setMoreAbove] = useState(false);
   const [moreBelow, setMoreBelow] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const scrimOpen = useDialogScrim(open, dialogRef);
 
   openRef.current = open;
   onCloseRef.current = onClose;
@@ -311,6 +313,7 @@ export function QuickSwitcher({
 
   return (
     <md-dialog ref={dialogRef} id="switcher-dialog" class="gf-command-dialog">
+      <Scrim open={scrimOpen} scope="modal" />
       <div slot="content" className="gf-dialog-body">
         <div className="gf-switch-field-wrap">
           <md-outlined-text-field

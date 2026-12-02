@@ -808,6 +808,9 @@ describe("App information navigation", () => {
         runtime.container.querySelectorAll(".gf-rail-item"),
       ).map((item) => item.getAttribute("aria-label"));
       expect(railLabels).toEqual(["Courses", "Overview", "Search", "Details", "Help"]);
+      expect(runtime.query(".gf-workspace").classList.contains("has-start-panel")).toBe(
+        true,
+      );
       expect(runtime.container.querySelector("button[aria-label='About']")).toBeNull();
       expect(runtime.container.querySelector("#detail-panel")).not.toBeNull();
 

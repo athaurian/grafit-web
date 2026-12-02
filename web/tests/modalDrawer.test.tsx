@@ -36,9 +36,12 @@ describe("ModalDrawer", () => {
       });
 
       const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer");
+      const scrim = runtime.window.document.querySelector(".gf-scrim.is-panel");
       expect(drawer.open).toBe(true);
       expect(drawer.getAttribute("aria-modal")).toBe("true");
       expect(drawer.contains(runtime.window.document.activeElement)).toBe(true);
+      expect(scrim).not.toBeNull();
+      expect(scrim!.classList.contains("is-open")).toBe(true);
 
       await act(async () => {
         drawer.dispatchEvent(new runtime.window.Event("cancel", { cancelable: true }));
@@ -46,6 +49,7 @@ describe("ModalDrawer", () => {
 
       expect(runtime.container.querySelector("dialog.gf-drawer")).toBe(drawer);
       expect(drawer.open).toBe(false);
+      expect(scrim!.classList.contains("is-open")).toBe(false);
       expect(runtime.window.document.activeElement).toBe(opener);
     } finally {
       await runtime.cleanup();

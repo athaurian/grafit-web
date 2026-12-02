@@ -200,6 +200,16 @@
   --gf-panel-easing: var(--md-sys-motion-easing-emphasized-decelerate);
   --gf-panel-shift: var(--gf-space-16);
 
+  /* Overlay scrim shared by drawers and modal dialogs */
+  --gf-scrim-z: 100;
+  --gf-scrim-color: color-mix(in srgb, var(--md-sys-color-scrim) 40%, transparent);
+  --gf-panel-edge-shadow-size: var(--gf-space-16);
+  --gf-panel-edge-shadow: color-mix(
+    in srgb,
+    var(--md-sys-color-shadow) 32%,
+    transparent
+  );
+
   --md-dialog-container-shape: 28px;
   --md-dialog-container-color: var(--md-sys-color-surface-container-high);
   --md-menu-container-color: var(--md-sys-color-surface-container-high);
@@ -446,6 +456,45 @@ select:focus-visible,
   width: min(100%, var(--gf-page-width));
   margin: 0 auto;
 }
+.gf-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--gf-scrim-z);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--gf-panel-duration) linear;
+}
+.gf-scrim.is-open {
+  opacity: 1;
+}
+.gf-scrim.is-modal {
+  background: var(--gf-scrim-color);
+}
+.gf-scrim.is-panel {
+  background: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--gf-rail-width),
+    var(--gf-scrim-color) var(--gf-rail-width),
+    var(--gf-scrim-color) 100%
+  );
+}
+@media (max-width: 599px) {
+  .gf-scrim.is-panel {
+    background: linear-gradient(
+      to top,
+      transparent 0,
+      transparent var(--gf-mobile-nav-height),
+      var(--gf-scrim-color) var(--gf-mobile-nav-height),
+      var(--gf-scrim-color) 100%
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gf-scrim {
+    transition-duration: var(--md-sys-motion-duration-short2);
+  }
+}
 .gf-drawer {
   position: fixed;
   margin: 0;
@@ -483,35 +532,7 @@ select:focus-visible,
   }
 }
 .gf-drawer::backdrop {
-  background: linear-gradient(
-    to right,
-    transparent 0,
-    transparent var(--gf-rail-width),
-    color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent) var(--gf-rail-width),
-    color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent) 100%
-  );
-  opacity: 1;
-  transition: opacity var(--gf-panel-duration) linear;
-}
-@media (max-width: 599px) {
-  .gf-drawer::backdrop {
-    background: linear-gradient(
-      to top,
-      transparent 0,
-      transparent var(--gf-mobile-nav-height),
-      color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent)
-        var(--gf-mobile-nav-height),
-      color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent) 100%
-    );
-  }
-}
-.gf-drawer:not(.is-open)::backdrop {
-  opacity: 0;
-}
-@starting-style {
-  .gf-drawer[open]::backdrop {
-    opacity: 0;
-  }
+  background: transparent;
 }
 .gf-drawer.is-start {
   inset: 0 auto var(--gf-statusbar-height) var(--gf-rail-width);
@@ -525,9 +546,26 @@ select:focus-visible,
 }
 .gf-drawer > .gf-sidebar,
 .gf-drawer > .gf-detail {
+  position: relative;
   width: 100%;
   height: 100%;
-  box-shadow: var(--md-sys-elevation-level3);
+}
+.gf-drawer > .gf-sidebar::after,
+.gf-drawer > .gf-detail::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--gf-panel-edge-shadow-size);
+  pointer-events: none;
+}
+.gf-drawer.is-start > .gf-sidebar::after {
+  left: 100%;
+  background: linear-gradient(to right, var(--gf-panel-edge-shadow), transparent);
+}
+.gf-drawer.is-end > .gf-detail::after {
+  right: 100%;
+  background: linear-gradient(to left, var(--gf-panel-edge-shadow), transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   .gf-drawer {
@@ -542,9 +580,6 @@ select:focus-visible,
     .gf-drawer[open].is-end {
       translate: none;
     }
-  }
-  .gf-drawer::backdrop {
-    transition-duration: var(--md-sys-motion-duration-short2);
   }
 }
 
@@ -617,6 +652,9 @@ select:focus-visible,
   padding: var(--gf-space-12) var(--gf-space-4);
   background: var(--md-sys-color-surface-container-low);
   border-right: 1px solid var(--md-sys-color-outline-variant);
+}
+.gf-workspace.has-start-panel .gf-rail {
+  border-right-color: transparent;
 }
 .gf-rail-item {
   position: relative;
@@ -2890,6 +2928,9 @@ md-outlined-button.gf-danger-btn {
 }
 
 /* ---------- dialogs ---------- */
+md-dialog {
+  --md-sys-color-scrim: transparent;
+}
 md-dialog.gf-command-dialog {
   --md-dialog-container-shape: var(--md-sys-shape-corner-extra-large);
   width: min(720px, calc(100vw - 48px));

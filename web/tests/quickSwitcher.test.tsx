@@ -63,6 +63,40 @@ function rect(top: number, bottom: number): DOMRect {
   } as DOMRect;
 }
 
+describe("QuickSwitcher scrim", () => {
+  test("uses the shared modal scrim while open", async () => {
+    const runtime = await createRuntimeDom();
+
+    try {
+      await runtime.render(
+        <QuickSwitcher
+          open
+          courses={[firstCourse]}
+          statusesByCourse={statusesByCourse}
+          onClose={() => {}}
+          onSelect={() => {}}
+        />,
+      );
+      const scrim = runtime.window.document.querySelector(".gf-scrim.is-modal");
+      expect(scrim).not.toBeNull();
+      expect(scrim!.classList.contains("is-open")).toBe(true);
+
+      await runtime.render(
+        <QuickSwitcher
+          open={false}
+          courses={[firstCourse]}
+          statusesByCourse={statusesByCourse}
+          onClose={() => {}}
+          onSelect={() => {}}
+        />,
+      );
+      expect(scrim!.classList.contains("is-open")).toBe(false);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+});
+
 describe("QuickSwitcher row spacing", () => {
   test("matches the leading icon gap to the row inset", () => {
     const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");

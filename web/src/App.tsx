@@ -621,7 +621,9 @@ export default function App() {
   return (
     <DismissalProvider>
       <div className="gf-app">
-        <div className={`gf-workspace${showViewBar ? " has-view-bar" : ""}`}>
+        <div
+          className={`gf-workspace${showViewBar ? " has-view-bar" : ""}${sidebarOpen ? " has-start-panel" : ""}`}
+        >
           <Ribbon
             sidebarOpen={sidebarOpen}
             detailOpen={detailOpen}

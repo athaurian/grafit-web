@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import { Scrim } from "./Scrim";
 
 interface Props {
   open: boolean;
@@ -170,6 +171,7 @@ export function ModalDrawer({
       }}
       onClick={handleClick}
     >
+      <Scrim open={open} scope="panel" />
       {children}
     </dialog>
   );
