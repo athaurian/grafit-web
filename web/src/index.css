@@ -483,9 +483,27 @@ select:focus-visible,
   }
 }
 .gf-drawer::backdrop {
-  background: color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent);
+  background: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--gf-rail-width),
+    color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent) var(--gf-rail-width),
+    color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent) 100%
+  );
   opacity: 1;
   transition: opacity var(--gf-panel-duration) linear;
+}
+@media (max-width: 599px) {
+  .gf-drawer::backdrop {
+    background: linear-gradient(
+      to top,
+      transparent 0,
+      transparent var(--gf-mobile-nav-height),
+      color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent)
+        var(--gf-mobile-nav-height),
+      color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent) 100%
+    );
+  }
 }
 .gf-drawer:not(.is-open)::backdrop {
   opacity: 0;
