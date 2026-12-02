@@ -91,7 +91,7 @@ The shell uses the Material 3 breakpoint scale.
 - Panels below their dock thresholds use native `<dialog>` elements that stay mounted, animate opacity and translate, delay native `close()` until the close transition ends, and restore focus to the opener or a stable fallback
 - Every overlay renders the shared `.gf-scrim` layer above the fixed view bar, rail, and alerts. Panel scopes cut out the rail or mobile bottom rail, modal scopes cover the full viewport, and both use the same 40% scrim color
 - Native dialog backdrops and Material Web dialog scrims stay transparent because the shared scrim layer renders all dimming
-- The Course list drawer casts its edge shadow only toward content, and the rail drops its content-facing border while the Course list is open, so the navigation column reads as one surface
+- Overlay panels have no edge shadow, the rail keeps its separator at every width, and the shared scrim alone dims the page behind the panel
 - The rail toggles both panes at every width and reflects the current open state, and Details stays disabled on Help, About, and Overview
 - Manual pane toggles persist across breakpoint changes. Entering overlay mode closes open panes without changing the explicit choice, and docked panes use the last explicit choice or the desktop default when none was made
 - The rail width follows its widest destination label, keeps a minimum width, and supplies the drawer offset

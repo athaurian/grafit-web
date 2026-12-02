@@ -83,35 +83,25 @@ describe("Scrim", () => {
     expect(css).toContain("transparent var(--gf-mobile-nav-height)");
   });
 
-  test("keeps native backdrops clear and drawer shadows directional", () => {
+  test("keeps native backdrops clear and drawer edges unshadowed", () => {
     const backdrop = css.match(/\n\.gf-drawer::backdrop \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const drawerPanel =
       css.match(
         /\n\.gf-drawer > \.gf-sidebar,\n\.gf-drawer > \.gf-detail \{([\s\S]*?)\n\}/,
       )?.[1] ?? "";
-    const startEdge =
-      css.match(
-        /\n\.gf-drawer\.is-start > \.gf-sidebar::after \{([\s\S]*?)\n\}/,
-      )?.[1] ?? "";
-    const endEdge =
-      css.match(/\n\.gf-drawer\.is-end > \.gf-detail::after \{([\s\S]*?)\n\}/)?.[1] ??
-      "";
+    const rail = css.match(/\n\.gf-rail \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const materialDialog = css.match(/\nmd-dialog \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(backdrop).toContain("background: transparent");
     expect(backdrop).not.toContain("linear-gradient");
-    expect(drawerPanel).toContain("position: relative");
     expect(drawerPanel).not.toContain("box-shadow");
-    expect(startEdge).toContain("left: 100%");
-    expect(startEdge).toContain(
-      "linear-gradient(to right, var(--gf-panel-edge-shadow), transparent)",
-    );
-    expect(endEdge).toContain("right: 100%");
-    expect(endEdge).toContain(
-      "linear-gradient(to left, var(--gf-panel-edge-shadow), transparent)",
-    );
+    expect(css).not.toContain("gf-panel-edge-shadow");
+    expect(css).not.toContain(".gf-drawer > .gf-sidebar::after");
     expect(materialDialog).toContain("--md-sys-color-scrim: transparent");
-    expect(css).toContain(".gf-workspace.has-start-panel .gf-rail {");
-    expect(css).toContain("border-right-color: transparent");
+    expect(rail).toContain(
+      "border-right: 1px solid var(--md-sys-color-outline-variant)",
+    );
+    expect(css).not.toContain(".gf-workspace.has-start-panel .gf-rail");
+    expect(css).not.toContain("border-right-color: transparent");
   });
 });
