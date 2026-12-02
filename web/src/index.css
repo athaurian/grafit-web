@@ -1705,6 +1705,18 @@ button.gf-text-link {
   cursor: pointer;
 }
 
+/* ---------- shared section count ---------- */
+.gf-section-count,
+.gf-study-section-count,
+.gf-study-bibliography-count {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+}
+
 /* ---------- reference pages ---------- */
 .gf-main.is-about .gf-scroll,
 .gf-main.is-help .gf-scroll {
@@ -2183,14 +2195,6 @@ button.gf-text-link {
   color: var(--md-sys-color-on-surface);
   font: var(--gf-type-section-title);
 }
-.gf-study-section-count,
-.gf-study-bibliography-count {
-  color: var(--md-sys-color-on-surface-variant);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  line-height: 16px;
-}
 .gf-study-empty {
   margin: 0;
   color: var(--md-sys-color-on-surface-variant);
@@ -2330,7 +2334,7 @@ a.gf-study-row:focus-visible {
 .gf-study-bibliography-head {
   display: flex;
   align-items: baseline;
-  gap: var(--gf-space-6);
+  gap: var(--gf-space-8);
   width: 100%;
   margin-bottom: var(--gf-heading-gap);
   padding: 0;
@@ -2712,13 +2716,6 @@ a.gf-study-row:focus-visible {
 }
 .gf-section-head.is-open svg {
   transform: rotate(90deg);
-}
-.gf-section-count {
-  margin-left: auto;
-  color: var(--md-sys-color-on-surface-variant);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 16px;
 }
 .gf-section-body > .gf-disclosure-inner {
   padding: var(--gf-space-16) 0 0 var(--gf-space-2);
