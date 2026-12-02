@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { api } from "./lib/api";
 import { AboutPage } from "./components/AboutPage";
 import { AppStatusPage } from "./components/AppStatusPage";
@@ -22,6 +23,7 @@ import { CourseViewLoading } from "./components/CourseViewLoading";
 import { DismissalProvider } from "./components/DismissalProvider";
 import { statusesForTopics } from "./lib/progress";
 import { useMediaQuery } from "./hooks/useMediaQuery";
+import { prefersReducedMotion } from "./theme/motion";
 import {
   applyTheme,
   prefersLight,
@@ -224,7 +226,7 @@ export default function App() {
     }
   }, [tabsElement, viewMode]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyTheme(theme);
   }, [theme]);
 
@@ -550,7 +552,19 @@ export default function App() {
 
   function handleToggleTheme(next: Theme) {
     writeStoredTheme(next);
-    setTheme(next);
+    const update = () => {
+      applyTheme(next);
+      flushSync(() => setTheme(next));
+    };
+    if (typeof document.startViewTransition !== "function" || prefersReducedMotion()) {
+      update();
+      return;
+    }
+    try {
+      document.startViewTransition(update);
+    } catch {
+      update();
+    }
   }
 
   function handleContentRetry() {

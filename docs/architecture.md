@@ -115,6 +115,7 @@ The shell uses the Material 3 breakpoint scale.
 - Subsetted Adwaita Sans and Adwaita Mono are bundled locally
 - The app follows the system color scheme until a choice is saved in localStorage, then applies that theme through `:root[data-theme]`
 - M3 color roles and study pill tones have dark and light token values, Help renders a compact light mode switch with a leading sun or moon state icon, and About swaps its favicon with the theme
+- Theme changes apply before paint and use a view transition crossfade when supported, with reduced-motion and unsupported-browser fallbacks
 - Matrix and graph views share view padding, flex gaps, and stable scrollbar gutters with the course header
 - Study, About, Help, and Overview share a centered page column driven by the `--gf-page-width` token, which is 880px and widens to 960px above 1600px
 - The 404 page reuses that column with the normal surface roles, centers every element, and links back to the app root
