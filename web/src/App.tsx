@@ -712,7 +712,12 @@ export default function App() {
               )}
 
             {!aboutOpen && helpOpen ? (
-              <HelpPage onOpenAbout={handleOpenAbout} onClose={handleCloseHelp} />
+              <HelpPage
+                theme={theme}
+                onToggleTheme={handleToggleTheme}
+                onOpenAbout={handleOpenAbout}
+                onClose={handleCloseHelp}
+              />
             ) : !aboutOpen && overviewOpen && selectedCourse ? (
               <OverviewView
                 courses={courses}
@@ -764,12 +769,7 @@ export default function App() {
               )
             ) : null}
 
-            <AboutPage
-              hidden={!aboutOpen}
-              theme={theme}
-              onBack={handleCloseAbout}
-              onToggleTheme={handleToggleTheme}
-            />
+            <AboutPage hidden={!aboutOpen} theme={theme} onBack={handleCloseAbout} />
           </main>
 
           <SidePanel

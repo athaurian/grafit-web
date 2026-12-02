@@ -2,9 +2,17 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { HelpPage } from "../src/components/HelpPage";
+import type { Theme } from "../src/theme/theme";
 
-function renderHelpPage(): string {
-  return renderToStaticMarkup(<HelpPage onOpenAbout={() => {}} onClose={() => {}} />);
+function renderHelpPage(theme: Theme = "dark"): string {
+  return renderToStaticMarkup(
+    <HelpPage
+      theme={theme}
+      onToggleTheme={() => {}}
+      onOpenAbout={() => {}}
+      onClose={() => {}}
+    />,
+  );
 }
 
 function symbolData(markup: string): Array<{ icon: string; label: string }> {
@@ -48,6 +56,25 @@ describe("HelpPage content", () => {
     expect(markup).toContain('class="gf-help-section gf-help-views"');
     expect(markup).toContain('class="gf-help-section gf-help-status"');
     expect(markup).toContain('class="gf-help-section gf-help-progress"');
+  });
+
+  test("offers the theme switch at the top of the page", () => {
+    const dark = renderHelpPage("dark");
+    const light = renderHelpPage("light");
+    const darkSwitch = dark.match(/<md-switch[^>]*>/)?.[0] ?? "";
+    const lightSwitch = light.match(/<md-switch[^>]*>/)?.[0] ?? "";
+
+    expect(dark).toContain('class="gf-help-theme-row"');
+    expect(dark).toContain('aria-label="Light mode"');
+    expect(dark).toContain("Switch between the dark and light themes.");
+    expect(darkSwitch).not.toContain("selected=");
+    expect(lightSwitch).toContain("selected=");
+    expect(dark.indexOf('class="gf-help-theme-row"')).toBeLessThan(
+      dark.indexOf('class="gf-help-intro"'),
+    );
+    expect(dark.indexOf('class="gf-help-theme-row"')).toBeLessThan(
+      dark.indexOf('class="gf-text-link gf-help-about"'),
+    );
   });
 
   test("keeps keyboard rows in the mobile-hidden shortcuts section", () => {
@@ -141,12 +168,16 @@ describe("HelpPage content", () => {
     );
     expect(progress).not.toContain("gf-help-about");
     expect(markup).toContain('class="gf-help-lead"');
-    expect(markup).toContain('class="gf-help-nav"');
+    expect(markup).toContain('class="gf-help-top"');
+    expect(markup).not.toContain('class="gf-help-nav"');
     expect(markup).toContain(
       '<a class="gf-text-link gf-help-about" href="#about">About Grafit',
     );
     expect(markup.indexOf('class="gf-text-link gf-help-about"')).toBeLessThan(
       markup.indexOf('<h2 id="help-shortcuts-title">'),
+    );
+    expect(markup.indexOf('class="gf-help-theme-row"')).toBeLessThan(
+      markup.indexOf('class="gf-help-intro"'),
     );
     expect(markup).toContain('width="16" height="16"');
     expect(markup).not.toContain("<md-text-button");
@@ -158,7 +189,7 @@ describe("HelpPage content", () => {
     const symbol = css.match(/\.gf-help-symbol \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const group = css.match(/\.gf-help-group > h3 \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const lead = css.match(/\.gf-help-lead \{([\s\S]*?)\n\}/)?.[1] ?? "";
-    const nav = css.match(/\.gf-help-nav \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const top = css.match(/\.gf-help-top \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
     expect(row).toContain("grid-template-columns: 160px minmax(0, 1fr)");
     expect(symbol).toContain("box-sizing: border-box");
@@ -172,7 +203,8 @@ describe("HelpPage content", () => {
     expect(group).toContain("font-size: 13px");
     expect(group).toContain("font-weight: 500");
     expect(lead).toContain("gap: var(--gf-space-8)");
-    expect(nav).toContain("justify-content: flex-end");
+    expect(top).toContain("flex-wrap: wrap");
+    expect(top).toContain("justify-content: space-between");
     expect(css).not.toContain(".gf-help-about {");
   });
 });

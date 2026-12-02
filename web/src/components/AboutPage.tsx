@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { useDismissLayer } from "./DismissalProvider";
 import type { Theme } from "../theme/theme";
 import {
-  ABOUT_APPEARANCE_TITLE,
   ABOUT_ATTRIBUTIONS_INTRO,
   ABOUT_BACK,
   ABOUT_ATTRIBUTIONS_TITLE,
@@ -27,8 +26,6 @@ import {
   ABOUT_MATRIX_TEXT,
   ABOUT_MATRIX_TITLE,
   ABOUT_NAME_PRONUNCIATION,
-  ABOUT_THEME_DESCRIPTION,
-  ABOUT_THEME_LABEL,
   ABOUT_REFERENCE_CS_UI,
   ABOUT_REFERENCE_CS_UI_DESCRIPTION,
   ABOUT_REFERENCE_ALGEBRICA,
@@ -65,12 +62,10 @@ export function AboutPage({
   hidden = false,
   theme,
   onBack,
-  onToggleTheme,
 }: {
   hidden?: boolean;
   theme: Theme;
   onBack: () => void;
-  onToggleTheme: (theme: Theme) => void;
 }) {
   const backRef = useRef<HTMLAnchorElement>(null);
 
@@ -281,27 +276,6 @@ export function AboutPage({
             </span>
             <Icon name="arrow-outward" size={18} />
           </a>
-        </section>
-
-        <section
-          className="gf-about-section gf-about-appearance"
-          aria-labelledby="about-appearance-title"
-        >
-          <h2 id="about-appearance-title">{ABOUT_APPEARANCE_TITLE}</h2>
-          <label className="gf-about-theme-row">
-            <span className="gf-about-theme-copy">
-              <span className="gf-about-theme-label">{ABOUT_THEME_LABEL}</span>
-              <span className="gf-about-theme-description">
-                {ABOUT_THEME_DESCRIPTION}
-              </span>
-            </span>
-            <md-switch
-              className="gf-about-theme-switch"
-              aria-label={ABOUT_THEME_LABEL}
-              selected={theme === "light"}
-              onChange={() => onToggleTheme(theme === "light" ? "dark" : "light")}
-            />
-          </label>
         </section>
 
         <p className="gf-about-fonts">{ABOUT_FONTS}</p>

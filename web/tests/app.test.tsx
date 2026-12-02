@@ -698,13 +698,12 @@ describe("App dismissal layers", () => {
     }
   });
 
-  test("toggles the stored theme from About", async () => {
+  test("toggles the stored theme from Help", async () => {
     const runtime = await renderApp(1340);
     try {
       await click(runtime, runtime.query("button[aria-label='Help']"));
-      await click(runtime, runtime.query(".gf-help-about"));
 
-      const control = runtime.query<HTMLElement>("md-switch.gf-about-theme-switch");
+      const control = runtime.query<HTMLElement>("md-switch.gf-help-theme-switch");
       expect(control.hasAttribute("selected")).toBe(false);
 
       await act(async () => {
@@ -716,7 +715,7 @@ describe("App dismissal layers", () => {
       expect(runtime.window.document.documentElement.dataset.theme).toBe("light");
       expect(
         runtime
-          .query<HTMLElement>("md-switch.gf-about-theme-switch")
+          .query<HTMLElement>("md-switch.gf-help-theme-switch")
           .hasAttribute("selected"),
       ).toBe(true);
     } finally {
@@ -1519,7 +1518,7 @@ describe("App shell rulers", () => {
       )?.[1] ?? "",
     ];
     const helpLead = css.match(/\.gf-help-lead \{([\s\S]*?)\n\}/)?.[1] ?? "";
-    const helpNav = css.match(/\.gf-help-nav \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const helpTop = css.match(/\.gf-help-top \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const textLink = css.match(/\.gf-text-link \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const aboutBack = css.match(/\.gf-about-back \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
@@ -1532,7 +1531,7 @@ describe("App shell rulers", () => {
     expect(textLink).toContain("min-height: var(--gf-control-height-sm)");
     expect(textLink).toContain("padding: var(--gf-space-4) 0");
     expect(helpLead).toContain("gap: var(--gf-space-8)");
-    expect(helpNav).toContain("justify-content: flex-end");
+    expect(helpTop).toContain("justify-content: space-between");
     expect(aboutBack).toContain("padding: var(--gf-space-4) 0");
   });
 

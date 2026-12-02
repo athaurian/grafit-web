@@ -2082,7 +2082,9 @@ button.gf-text-link {
 .gf-about-reference:hover .gf-about-reference-description {
   color: var(--md-sys-color-on-primary-container);
 }
-.gf-about-theme-row {
+.gf-help-theme-row {
+  flex: 1 1 260px;
+  max-width: 360px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2092,24 +2094,24 @@ button.gf-text-link {
   background: var(--md-sys-color-surface-container-low);
   cursor: pointer;
 }
-.gf-about-theme-copy {
+.gf-help-theme-copy {
   display: flex;
   flex-direction: column;
   gap: var(--gf-space-2);
   min-width: 0;
 }
-.gf-about-theme-label {
+.gf-help-theme-label {
   color: var(--md-sys-color-on-surface);
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
 }
-.gf-about-theme-description {
+.gf-help-theme-description {
   color: var(--md-sys-color-on-surface-variant);
   font-size: 14px;
   line-height: 20px;
 }
-.gf-about-theme-switch {
+.gf-help-theme-switch {
   flex: none;
 }
 .gf-about-fonts {
@@ -3105,9 +3107,12 @@ md-dialog.gf-confirm-dialog {
   flex-direction: column;
   gap: var(--gf-space-8);
 }
-.gf-help-nav {
+.gf-help-top {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gf-space-12) var(--gf-space-16);
 }
 .gf-help-intro {
   max-width: 65ch;

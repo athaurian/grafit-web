@@ -5,9 +5,7 @@ import { AboutPage } from "../src/components/AboutPage";
 import type { Theme } from "../src/theme/theme";
 
 function renderAbout(theme: Theme = "dark"): string {
-  return renderToStaticMarkup(
-    <AboutPage theme={theme} onBack={() => {}} onToggleTheme={() => {}} />,
-  );
+  return renderToStaticMarkup(<AboutPage theme={theme} onBack={() => {}} />);
 }
 
 describe("AboutPage name", () => {
@@ -59,17 +57,12 @@ describe("AboutPage name", () => {
 });
 
 describe("AboutPage appearance", () => {
-  test("offers a light mode switch and swaps the mark with the theme", () => {
+  test("swaps the mark with the theme", () => {
     const dark = renderAbout("dark");
     const light = renderAbout("light");
-    const darkSwitch = dark.match(/<md-switch[^>]*>/)?.[0] ?? "";
-    const lightSwitch = light.match(/<md-switch[^>]*>/)?.[0] ?? "";
 
-    expect(dark).toContain('id="about-appearance-title">Appearance</h2>');
-    expect(dark).toContain('aria-label="Light mode"');
-    expect(dark).toContain("Switch between the dark and light themes.");
-    expect(darkSwitch).not.toContain("selected=");
-    expect(lightSwitch).toContain("selected=");
+    expect(dark).not.toContain('id="about-appearance-title"');
+    expect(dark).not.toContain("gf-help-theme-row");
     expect(dark).toContain("favicon.svg");
     expect(light).toContain("favicon-light.svg");
     expect(dark).not.toContain("favicon-light.svg");

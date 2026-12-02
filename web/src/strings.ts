@@ -263,9 +263,6 @@ export const QUICK_CLOSE = "close";
 // About page
 export const ABOUT_TITLE = "About Grafit";
 export const ABOUT_BACK = "Back to app";
-export const ABOUT_APPEARANCE_TITLE = "Appearance";
-export const ABOUT_THEME_LABEL = "Light mode";
-export const ABOUT_THEME_DESCRIPTION = "Switch between the dark and light themes.";
 export const ABOUT_INTRO =
   "Grafit is a curated study navigator for first-year Fasilkom UI courses.";
 export const ABOUT_MEANING: ReadonlyArray<{
@@ -332,6 +329,8 @@ export const ABOUT_FONTS =
 // Help page
 export const HELP_ARIA = "Help";
 export const HELP_HEADLINE = "Shortcuts and interactions";
+export const HELP_THEME_LABEL = "Light mode";
+export const HELP_THEME_DESCRIPTION = "Switch between the dark and light themes.";
 export const HELP_INTRO =
   "Find keyboard shortcuts, view controls, status meanings, and local progress options.";
 export const HELP_SHORTCUTS_HEADING = "Shortcuts";

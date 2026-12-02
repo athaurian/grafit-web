@@ -37,6 +37,8 @@ import {
   HELP_STUDY_INTERACTIONS,
   HELP_SWITCH_VIEW,
   HELP_SWITCH_VIEW_KEY,
+  HELP_THEME_DESCRIPTION,
+  HELP_THEME_LABEL,
   HELP_TOUCH,
   HELP_TOUCH_INTERACTIONS,
   HELP_VIEWS_GROUP,
@@ -46,12 +48,15 @@ import {
   STATUS_SEARCH_KEY,
   progressDataScope,
 } from "../strings";
+import type { Theme } from "../theme/theme";
 import type { Status } from "../types";
 import { useDismissLayer } from "./DismissalProvider";
 import { Icon } from "./Icon";
 import { StatusIcon } from "./StatusIcon";
 
 interface Props {
+  theme: Theme;
+  onToggleTheme: (theme: Theme) => void;
   onOpenAbout: () => void;
   onClose: () => void;
 }
@@ -138,14 +143,28 @@ function HelpGroup({ title, children }: { title: string; children: ReactNode }) 
   );
 }
 
-export function HelpPage({ onOpenAbout, onClose }: Props) {
+export function HelpPage({ theme, onToggleTheme, onOpenAbout, onClose }: Props) {
   useDismissLayer(true, onClose);
 
   return (
     <div className="gf-scroll" role="region" aria-label={HELP_ARIA}>
       <article className="gf-page gf-help-page">
         <div className="gf-help-lead">
-          <div className="gf-help-nav">
+          <div className="gf-help-top">
+            <label className="gf-help-theme-row">
+              <span className="gf-help-theme-copy">
+                <span className="gf-help-theme-label">{HELP_THEME_LABEL}</span>
+                <span className="gf-help-theme-description">
+                  {HELP_THEME_DESCRIPTION}
+                </span>
+              </span>
+              <md-switch
+                className="gf-help-theme-switch"
+                aria-label={HELP_THEME_LABEL}
+                selected={theme === "light"}
+                onChange={() => onToggleTheme(theme === "light" ? "dark" : "light")}
+              />
+            </label>
             <a
               className="gf-text-link gf-help-about"
               href="#about"
