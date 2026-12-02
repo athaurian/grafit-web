@@ -1,9 +1,19 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { HelpPage } from "../src/components/HelpPage";
 
 function renderHelpPage(): string {
   return renderToStaticMarkup(<HelpPage onOpenAbout={() => {}} onClose={() => {}} />);
+}
+
+function symbolData(markup: string): Array<{ icon: string; label: string }> {
+  return Array.from(
+    markup.matchAll(
+      /<span class="gf-help-symbol" data-icon="([^"]+)">[\s\S]*?<span>([^<]+)<\/span><\/span>/g,
+    ),
+    (match) => ({ icon: match[1], label: match[2] }),
+  );
 }
 
 describe("HelpPage content", () => {
@@ -28,13 +38,19 @@ describe("HelpPage content", () => {
       "Topic statuses",
       "Progress and data",
     ]);
+    const groups = Array.from(
+      markup.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g),
+      (match) => match[1],
+    );
+    expect(groups).toEqual(["Views", "Panels and controls", "Interactions"]);
+    expect(markup.match(/class="gf-help-group"/g)).toHaveLength(3);
     expect(markup).toContain('class="gf-help-section gf-help-shortcuts"');
     expect(markup).toContain('class="gf-help-section gf-help-views"');
     expect(markup).toContain('class="gf-help-section gf-help-status"');
     expect(markup).toContain('class="gf-help-section gf-help-progress"');
   });
 
-  test("keeps the keyboard rows in the mobile-hidden shortcuts section", () => {
+  test("keeps keyboard rows in the mobile-hidden shortcuts section", () => {
     const markup = renderHelpPage();
     const shortcuts = markup.match(
       /<section class="gf-help-section gf-help-shortcuts"[^>]*>([\s\S]*?)<\/section>/,
@@ -49,31 +65,34 @@ describe("HelpPage content", () => {
     for (const key of ["Ctrl K", "Ctrl O", "Ctrl G", "↑", "↓", "Enter", "Esc"]) {
       expect(shortcuts).toContain(`<span class="gf-kbd">${key}</span>`);
     }
-    expect(shortcuts).not.toContain('<span class="gf-kbd">Graph</span>');
-    expect(shortcuts).not.toContain('<span class="gf-kbd">Touch or compact</span>');
+    expect(shortcuts).not.toContain("gf-help-symbol");
+    expect(shortcuts).not.toContain('<span class="gf-kbd">Matrix</span>');
+    expect(shortcuts).not.toContain('<span class="gf-kbd">Touch</span>');
   });
 
-  test("includes Matrix and the existing view interaction guidance", () => {
+  test("shows component icons, labels, and group guidance", () => {
     const markup = renderHelpPage();
     const views = markup.match(
       /<section class="gf-help-section gf-help-views"[^>]*>([\s\S]*?)<\/section>/,
     )?.[1];
 
     expect(views).toBeDefined();
-    const labels = Array.from(
-      views!.matchAll(/<span class="gf-kbd">([^<]+)<\/span>/g),
+    const groups = Array.from(
+      views!.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g),
       (match) => match[1],
     );
-    expect(labels).toEqual([
-      "Matrix",
-      "Click topic",
-      "Focus",
-      "Graph",
-      "Touch or compact",
-      "Study",
-      "Overview",
-      "Details",
+    expect(groups).toEqual(["Views", "Panels and controls", "Interactions"]);
+    expect(symbolData(views!)).toEqual([
+      { icon: "table-view", label: "Matrix" },
+      { icon: "account-tree", label: "Graph" },
+      { icon: "menu-book", label: "Study" },
+      { icon: "dashboard", label: "Overview" },
+      { icon: "right-panel-open", label: "Details" },
+      { icon: "center-focus-strong", label: "Earlier topics" },
+      { icon: "ads-click", label: "Select topic" },
+      { icon: "touch-app", label: "Touch" },
     ]);
+    expect(views).not.toContain("gf-kbd");
     expect(views).toContain("Browse topics by week and track status at a glance");
     expect(views).toContain(
       "Drag to pan, scroll to zoom, or hover to trace. Prerequisites lead in. Unlocks lead out.",
@@ -109,18 +128,51 @@ describe("HelpPage content", () => {
     expect(markup.match(/class="gf-help-status-item"/g)).toHaveLength(3);
   });
 
-  test("explains app-wide data controls and links to About", () => {
+  test("moves About to the page lead and keeps progress data", () => {
     const markup = renderHelpPage();
+    const progress = markup.match(
+      /<section class="gf-help-section gf-help-progress"[^>]*>([\s\S]*?)<\/section>/,
+    )?.[1];
 
-    expect(markup).toContain("Progress and data");
-    expect(markup).toContain("Export, import, and reset apply to every course.");
-    expect(markup).toContain(
+    expect(progress).toBeDefined();
+    expect(progress).toContain("Export, import, and reset apply to every course.");
+    expect(progress).toContain(
       "Progress is stored only in this browser. Use the progress JSON file to move it between browsers or devices.",
     );
+    expect(progress).not.toContain("gf-help-about");
+    expect(markup).toContain('class="gf-help-lead"');
+    expect(markup).toContain('class="gf-help-nav"');
     expect(markup).toContain(
       '<a class="gf-text-link gf-help-about" href="#about">About Grafit',
     );
+    expect(markup.indexOf('class="gf-text-link gf-help-about"')).toBeLessThan(
+      markup.indexOf('<h2 id="help-shortcuts-title">'),
+    );
     expect(markup).toContain('width="16" height="16"');
     expect(markup).not.toContain("<md-text-button");
+  });
+
+  test("styles symbol pills and grouped rows with app tokens", () => {
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const row = css.match(/\.gf-help-row \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const symbol = css.match(/\.gf-help-symbol \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const group = css.match(/\.gf-help-group > h3 \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const lead = css.match(/\.gf-help-lead \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const nav = css.match(/\.gf-help-nav \{([\s\S]*?)\n\}/)?.[1] ?? "";
+
+    expect(row).toContain("grid-template-columns: 160px minmax(0, 1fr)");
+    expect(symbol).toContain("box-sizing: border-box");
+    expect(symbol).toContain("min-height: var(--gf-control-height-sm)");
+    expect(symbol).toContain("justify-self: start");
+    expect(symbol).toContain("padding: 0 var(--gf-space-10)");
+    expect(symbol).toContain("border-radius: var(--md-sys-shape-corner-full)");
+    expect(symbol).toContain("background: var(--md-sys-color-surface-container-high)");
+    expect(symbol).toContain("font-size: 14px");
+    expect(symbol).toContain("font-weight: 500");
+    expect(group).toContain("font-size: 13px");
+    expect(group).toContain("font-weight: 500");
+    expect(lead).toContain("gap: var(--gf-space-8)");
+    expect(nav).toContain("justify-content: flex-end");
+    expect(css).not.toContain(".gf-help-about {");
   });
 });

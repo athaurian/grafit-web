@@ -336,13 +336,15 @@ export const HELP_INTRO =
   "Find keyboard shortcuts, view controls, status meanings, and local progress options.";
 export const HELP_SHORTCUTS_HEADING = "Shortcuts";
 export const HELP_VIEWS_HEADING = "Views and navigation";
+export const HELP_VIEWS_GROUP = "Views";
+export const HELP_PANELS_GROUP = "Panels and controls";
+export const HELP_INTERACTIONS_GROUP = "Interactions";
 export const HELP_PROGRESS_HEADING = "Progress and data";
 export const HELP_ABOUT = "About Grafit";
 export const HELP_CLOSE = "Close Help, a dialog, or a picker";
-export const HELP_MATRIX = "Matrix";
 export const HELP_MATRIX_INTERACTIONS =
   "Browse topics by week and track status at a glance";
-export const HELP_CLICK_TOPIC = "Click topic";
+export const HELP_SELECT_TOPIC = "Select topic";
 export const HELP_OPEN_SEARCH = "Open quick search across topics in all courses";
 export const HELP_SWITCH_VIEW = "Switch between matrix, graph, and study views";
 export const HELP_SEARCH_ALT_KEY = "Ctrl O";
@@ -350,24 +352,21 @@ export const HELP_SWITCH_VIEW_KEY = "Ctrl G";
 export const HELP_MOVE_UP_KEY = "↑";
 export const HELP_MOVE_DOWN_KEY = "↓";
 export const HELP_OPEN_KEY = "Enter";
-export const HELP_FOCUS_KEY = "Focus";
+export const HELP_EARLIER_TOPICS = "Earlier topics";
 export const HELP_MOVE_RESULTS = "Move through search results";
 export const HELP_OPEN_TOPIC = "Open the selected topic";
 export const HELP_SHOW_REFERENCES = "Inspect the selected topic in Details";
 export const HELP_OPEN_IN_STUDY = "Open the selected topic in Study from Details";
-export const HELP_STUDY = "Study";
 export const HELP_STUDY_INTERACTIONS =
   "Open readings, exercises, recommended resources, and materials for the selected topic";
-export const HELP_OVERVIEW = "Overview";
 export const HELP_OVERVIEW_INTERACTIONS =
   "Review combined and per-course coverage, then open a course or manage local progress for every course";
 export const HELP_HIGHLIGHT_CHAIN =
   "Show the selected topic's earlier topics in the matrix or graph";
-export const HELP_GRAPH = "Graph";
 export const HELP_GRAPH_INTERACTIONS =
   "Drag to pan, scroll to zoom, or hover to trace. Prerequisites lead in. Unlocks lead out.";
-export const HELP_GRAPH_COMPACT = "Touch or compact";
-export const HELP_GRAPH_COMPACT_INTERACTIONS =
+export const HELP_TOUCH = "Touch";
+export const HELP_TOUCH_INTERACTIONS =
   "Drag to pan, pinch or double-tap to zoom, and tap to select a topic.";
 export const HELP_STATUS_HEADING = "Topic statuses";
 export const HELP_STATUS_COVERED = "the topic is complete";

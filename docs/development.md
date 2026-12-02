@@ -13,7 +13,7 @@ This guide covers repository work and implementation conventions.
 | `data/courses`      | Course JSON files and the authoritative schema                                             |
 | `scripts`           | Offline dataset builders                                                                   |
 | `tests`             | Backend API, dataset, graph, progress, and validation tests                                |
-| `docs`              | Current guides                                                      |
+| `docs`              | Current guides                                                                             |
 
 ## Commands
 

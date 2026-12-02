@@ -15,4 +15,3 @@ Use the [README](../README.md) for the product overview. This page is the single
 ## Schema
 
 - [Authoritative course schema](../data/courses/course.schema.json) defines the course JSON structure
-

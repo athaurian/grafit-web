@@ -3082,6 +3082,15 @@ md-dialog.gf-confirm-dialog {
   gap: var(--gf-space-24);
   color: var(--md-sys-color-on-surface);
 }
+.gf-help-lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gf-space-8);
+}
+.gf-help-nav {
+  display: flex;
+  justify-content: flex-end;
+}
 .gf-help-intro {
   max-width: 65ch;
   margin: 0;
@@ -3102,9 +3111,19 @@ md-dialog.gf-confirm-dialog {
   margin: 0 0 var(--gf-heading-gap);
   font: var(--gf-type-section-title);
 }
+.gf-help-group + .gf-help-group {
+  margin-top: var(--gf-space-16);
+}
+.gf-help-group > h3 {
+  margin: 0 0 var(--gf-space-4);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
 .gf-help-row {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 160px minmax(0, 1fr);
   align-items: center;
   gap: var(--gf-space-16);
   min-height: 48px;
@@ -3123,6 +3142,33 @@ md-dialog.gf-confirm-dialog {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--gf-space-4);
+}
+.gf-help-symbol {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--gf-control-height-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--gf-space-6);
+  padding: 0 var(--gf-space-10);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.gf-help-symbol svg {
+  flex: none;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.gf-help-symbol > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 @media (max-width: 599px), (hover: none) and (pointer: coarse) {
   .gf-help-shortcuts {
@@ -3164,10 +3210,6 @@ md-dialog.gf-confirm-dialog {
 }
 .gf-help-progress p + p {
   margin-top: var(--gf-space-8);
-}
-.gf-help-about {
-  align-self: flex-start;
-  margin-top: var(--gf-space-16);
 }
 
 /* ---------- status bar ---------- */

@@ -9,6 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const ICON_NAMES = [
   "account-tree",
+  "ads-click",
   "arrow-back",
   "arrow-forward",
   "arrow-outward",
@@ -56,6 +57,7 @@ const ICON_NAMES = [
   "smart-display",
   "sticky-note",
   "table-view",
+  "touch-app",
   "upload",
   "verified-user",
   "warning",

@@ -1518,7 +1518,8 @@ describe("App shell rulers", () => {
         /\.gf-main\.is-matrix \.gf-scroll,\n\.gf-main\.is-graph \.gf-scroll \{([\s\S]*?)\n\}/,
       )?.[1] ?? "",
     ];
-    const helpAbout = css.match(/\.gf-help-about \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const helpLead = css.match(/\.gf-help-lead \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const helpNav = css.match(/\.gf-help-nav \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const textLink = css.match(/\.gf-text-link \{([\s\S]*?)\n\}/)?.[1] ?? "";
     const aboutBack = css.match(/\.gf-about-back \{([\s\S]*?)\n\}/)?.[1] ?? "";
 
@@ -1530,8 +1531,8 @@ describe("App shell rulers", () => {
     }
     expect(textLink).toContain("min-height: var(--gf-control-height-sm)");
     expect(textLink).toContain("padding: var(--gf-space-4) 0");
-    expect(helpAbout).toContain("margin-top: var(--gf-space-16)");
-    expect(helpAbout).not.toContain("padding:");
+    expect(helpLead).toContain("gap: var(--gf-space-8)");
+    expect(helpNav).toContain("justify-content: flex-end");
     expect(aboutBack).toContain("padding: var(--gf-space-4) 0");
   });
 

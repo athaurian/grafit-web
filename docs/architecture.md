@@ -62,6 +62,8 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 ### Help and search
 
 - The Help page includes Shortcuts and Views and navigation sections
+- Views and navigation groups views, panels and controls, and interactions
+- Component rows use the same icons and labels as their controls in static pills, and keyboard shortcuts keep keycaps
 - Separate Help sections explain topic statuses and app-wide progress data
 - Help hides keyboard shortcuts on mobile or touch-only devices and keeps view interactions and topic status meanings
 - Quick search remains a dialog, stays centered on desktop, and anchors near the top on mobile or touch layouts
@@ -271,7 +273,7 @@ Overview is a rail destination that presents browser-local progress across every
 
 ## About
 
-- Help links to About with plain-link styling and an external-link icon
+- Help links to About from a top-right plain link with an external-link icon
 - Back to app is a plain 32px link with 4px vertical padding and an arrow icon
 - Opening About focuses the Back link
 - The Back link or Escape returns focus to the Help control

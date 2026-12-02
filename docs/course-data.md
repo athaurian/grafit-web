@@ -131,7 +131,6 @@ The builders read local inputs at build time. The Discrete Mathematics 1 builder
 
 ## Provenance and licensing
 
-
 - `research/` is gitignored and holds local source material
 - SCELE course material and derived inventories must never be committed or redistributed
 
