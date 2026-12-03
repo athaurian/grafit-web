@@ -138,7 +138,6 @@ export default function App() {
   const sidebarPreference = useRef<boolean | null>(null);
   const detailPreference = useRef<boolean | null>(null);
   const studyDetailDesired = useRef(false);
-  const studyReturnOpen = useRef(false);
   const viewModeRef = useRef(viewMode);
   const detailOpenRef = useRef(detailOpen);
   viewModeRef.current = viewMode;
@@ -156,27 +155,16 @@ export default function App() {
 
   function changeViewMode(next: ViewMode) {
     const current = viewModeRef.current;
+    if (next === "study") {
+      studyDetailDesired.current = false;
+      applyDetailOpen(false);
+    }
     if (current === next) {
       setViewMode(next);
       return;
     }
-    if (next === "study") {
-      studyReturnOpen.current = detailOpenRef.current;
-      studyDetailDesired.current = false;
-      applyDetailOpen(false);
-    } else if (current === "study") {
-      applyDetailOpen(studyReturnOpen.current);
-    }
     viewModeRef.current = next;
     setViewMode(next);
-  }
-
-  function handleOpenStudy() {
-    if (viewModeRef.current === "study") {
-      handleDetailClose();
-      return;
-    }
-    changeViewMode("study");
   }
 
   useLayoutEffect(() => {
@@ -544,7 +532,6 @@ export default function App() {
     detailPreference.current = next;
     if (viewModeRef.current === "study") {
       studyDetailDesired.current = next;
-      studyReturnOpen.current = next;
     }
     applyDetailOpen(next);
   }
@@ -553,7 +540,6 @@ export default function App() {
     detailPreference.current = false;
     if (viewModeRef.current === "study") {
       studyDetailDesired.current = false;
-      studyReturnOpen.current = false;
     }
     applyDetailOpen(false);
   }
@@ -603,7 +589,7 @@ export default function App() {
         onSelectTopic={setSelectedTopic}
         onStatusChange={handleStatus}
         onClose={handleDetailClose}
-        onOpenStudy={handleOpenStudy}
+        onOpenStudy={() => changeViewMode("study")}
       />
     ) : (
       <DetailLoading />

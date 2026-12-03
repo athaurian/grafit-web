@@ -1157,6 +1157,12 @@ describe("App Study navigation", () => {
       expect(detailDock.classList.contains("is-open")).toBe(false);
       expect(detailDock.hasAttribute("inert")).toBe(true);
       expect(runtime.query(".gf-reading-page")).not.toBeNull();
+
+      await selectView(runtime, 0);
+      await settle(runtime);
+
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
     } finally {
       await runtime.cleanup();
     }
@@ -1189,25 +1195,6 @@ describe("App Study navigation", () => {
       expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
       expect(drawer.classList.contains("is-open")).toBe(false);
       expect(drawer.open || drawer.hasAttribute("open")).toBe(false);
-    } finally {
-      await runtime.cleanup();
-    }
-  });
-
-  test("restores the Details pane after leaving Study", async () => {
-    const runtime = await renderApp(1340);
-
-    try {
-      const detailDock = runtime.query(".gf-dock.is-end");
-      expect(detailDock.classList.contains("is-open")).toBe(true);
-
-      await selectView(runtime, 2);
-      await settle(runtime);
-      expect(detailDock.classList.contains("is-open")).toBe(false);
-
-      await selectView(runtime, 0);
-      await settle(runtime);
-      expect(detailDock.classList.contains("is-open")).toBe(true);
     } finally {
       await runtime.cleanup();
     }
