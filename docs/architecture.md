@@ -238,7 +238,7 @@ The Study tab uses the `menu-book` icon. It centers the selected topic and shows
 - Every topic has at least two published readings, two published exercises, and one published recommendation
 - Public study sources are link-only. Archive materials stay unpublished except DDP 1 slide and lab titles
 
-Entering Study collapses the Details panel for the reading measure. Leaving Study restores the state from before entry, and a manual Details toggle in Study takes precedence. Selecting a prerequisite stays in Study.
+Entering Study collapses the Details panel for the reading measure. Leaving Study restores the state from before entry, unless Open in Study was used to close Details while already in Study. A manual Details toggle in Study takes precedence. Selecting a prerequisite stays in Study.
 
 ## Overview
 

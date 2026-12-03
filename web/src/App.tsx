@@ -173,8 +173,7 @@ export default function App() {
 
   function handleOpenStudy() {
     if (viewModeRef.current === "study") {
-      studyDetailDesired.current = false;
-      applyDetailOpen(false);
+      handleDetailClose();
       return;
     }
     changeViewMode("study");

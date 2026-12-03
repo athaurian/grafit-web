@@ -1182,6 +1182,13 @@ describe("App Study navigation", () => {
       expect(runtime.query(".gf-main").classList.contains("is-study")).toBe(true);
       expect(drawer.classList.contains("is-open")).toBe(false);
       expect(drawer.open || drawer.hasAttribute("open")).toBe(false);
+
+      await selectView(runtime, 0);
+      await settle(runtime);
+
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      expect(drawer.classList.contains("is-open")).toBe(false);
+      expect(drawer.open || drawer.hasAttribute("open")).toBe(false);
     } finally {
       await runtime.cleanup();
     }
