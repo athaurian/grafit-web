@@ -1162,6 +1162,31 @@ describe("App Study navigation", () => {
     }
   });
 
+  test("closes the Details drawer when Study is already active", async () => {
+    const runtime = await renderApp(390);
+
+    try {
+      await selectView(runtime, 2);
+      await settle(runtime);
+      expect(runtime.query(".gf-main").classList.contains("is-study")).toBe(true);
+
+      const drawer = runtime.query<HTMLDialogElement>("dialog.gf-drawer.is-end");
+      expect(drawer.open || drawer.hasAttribute("open")).toBe(false);
+
+      await click(runtime, runtime.query("button[aria-label='Details']"));
+      expect(drawer.open || drawer.hasAttribute("open")).toBe(true);
+
+      await click(runtime, runtime.query(".gf-detail-study"));
+      await settle(runtime);
+
+      expect(runtime.query(".gf-main").classList.contains("is-study")).toBe(true);
+      expect(drawer.classList.contains("is-open")).toBe(false);
+      expect(drawer.open || drawer.hasAttribute("open")).toBe(false);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
   test("restores the Details pane after leaving Study", async () => {
     const runtime = await renderApp(1340);
 

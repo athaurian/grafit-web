@@ -293,7 +293,7 @@ Overview is a rail destination that presents browser-local progress across every
 - Detail rows keep the icon, label, and value on one flex line. Values take the remaining width and wrap internally
 - Details shows topic metadata. Prerequisites, unlocks, and transparency have their own sections
 - Prerequisite and unlock rows are full-width buttons. The arrow icon and label share one click target
-- The Open in Study action is below the status row and switches the main pane to Study
+- The Open in Study action is below the status row, switches the main pane to Study, and closes Details even when Study is already active
 - Progress controls are in the always-expanded Overview data section
 - Material pointers and unassigned materials are not shown in Details. Published materials are shown in Study
 - Transparency rows share one label column sized for the widest label

@@ -171,6 +171,15 @@ export default function App() {
     setViewMode(next);
   }
 
+  function handleOpenStudy() {
+    if (viewModeRef.current === "study") {
+      studyDetailDesired.current = false;
+      applyDetailOpen(false);
+      return;
+    }
+    changeViewMode("study");
+  }
+
   useLayoutEffect(() => {
     if (previousSidebarMode.current === sidebarMode) return;
     previousSidebarMode.current = sidebarMode;
@@ -595,7 +604,7 @@ export default function App() {
         onSelectTopic={setSelectedTopic}
         onStatusChange={handleStatus}
         onClose={handleDetailClose}
-        onOpenStudy={() => changeViewMode("study")}
+        onOpenStudy={handleOpenStudy}
       />
     ) : (
       <DetailLoading />
